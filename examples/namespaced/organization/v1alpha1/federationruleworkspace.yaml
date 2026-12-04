@@ -2,8 +2,8 @@
 # scope, so this example uses a ProviderConfig that names a workload identity
 # federation profile.
 #
-# A rule that applies to all workspaces needs no FederationRuleWorkspace: this
-# rule is enabled for one workspace at a time.
+# A rule is created for one workspace, or for all of them. This one starts in
+# one workspace, and the FederationRuleWorkspace enables it in a second.
 apiVersion: organization.anthropic.m.upbound.io/v1alpha1
 kind: FederationRuleWorkspace
 metadata:
@@ -18,9 +18,8 @@ spec:
     federationRuleIdSelector:
       matchLabels:
         testing.upbound.io/example-name: organization-v1alpha1-federationruleworkspace
-    workspaceIdSelector:
-      matchLabels:
-        testing.upbound.io/example-name: organization-v1alpha1-federationruleworkspace
+    workspaceIdRef:
+      name: crossplane-example-frw-second-workspace
   providerConfigRef:
     kind: ClusterProviderConfig
     name: admin-federation
@@ -55,6 +54,10 @@ spec:
           matchLabels:
             testing.upbound.io/example-name: organization-v1alpha1-federationruleworkspace
     tokenLifetimeSeconds: 3600
+    # The API refuses a rule that has neither a workspace nor
+    # appliesToAllWorkspaces.
+    workspaceIdRef:
+      name: crossplane-example-frw-workspace
   providerConfigRef:
     kind: ClusterProviderConfig
     name: admin-federation
@@ -121,6 +124,25 @@ spec:
   forProvider:
     deletionProtection: false
     name: crossplane-example-frw-workspace
+    tags:
+      example: "true"
+  providerConfigRef:
+    kind: ClusterProviderConfig
+    name: admin-federation
+---
+apiVersion: organization.anthropic.m.upbound.io/v1alpha1
+kind: Workspace
+metadata:
+  annotations:
+    meta.upbound.io/example-id: organization/v1alpha1/federationruleworkspace
+  labels:
+    testing.upbound.io/example-name: organization-v1alpha1-federationruleworkspace
+  name: crossplane-example-frw-second-workspace
+  namespace: upbound-system
+spec:
+  forProvider:
+    deletionProtection: false
+    name: crossplane-example-frw-second-workspace
     tags:
       example: "true"
   providerConfigRef:
