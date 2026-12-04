@@ -133,6 +133,16 @@ jobs:
       - name: Vendor Dependencies
         run: make vendor vendor.check
 
+      - name: Restore The Kind Signing Key
+        env:
+          KIND_SA_KEY: ${{ secrets.KIND_SA_KEY }}
+        run: |
+          if [ -n "$KIND_SA_KEY" ]; then
+            mkdir -p cluster/local/pki
+            printf '%s\n' "$KIND_SA_KEY" > cluster/local/pki/sa.key
+            chmod 600 cluster/local/pki/sa.key
+          fi
+
       - name: Run Uptest
         id: run-uptest
         env:
@@ -140,6 +150,7 @@ jobs:
           UPTEST_CLOUD_CREDENTIALS: ${{ secrets.UPTEST_CLOUD_CREDENTIALS }}
           UPTEST_ADMIN_CREDENTIALS: ${{ secrets.UPTEST_ADMIN_CREDENTIALS }}
           UPTEST_ENTERPRISE_ADMIN_CREDENTIALS: ${{ secrets.UPTEST_ENTERPRISE_ADMIN_CREDENTIALS }}
+          UPTEST_FEDERATION_CREDENTIALS: ${{ secrets.UPTEST_FEDERATION_CREDENTIALS }}
           UPTEST_EXAMPLE_LIST: ${{ needs.get-example-list.outputs.example_list }}
           UPTEST_TEST_DIR: ./_output/controlplane-dump
           UPTEST_DATASOURCE_PATH: .work/uptest-datasource.yaml

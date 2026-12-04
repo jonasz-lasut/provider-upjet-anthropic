@@ -251,4 +251,7 @@ cluster's issuer through keys registered once in the Console, and a cluster
 created any other way signs with a new key that the organization doesn't know.
 Never commit or print `cluster/local/pki/sa.key`.
 On a pull request, a maintainer comment `/test-examples="examples/cluster/<group>/v1alpha1/<kind>.yaml"`
-runs the same flow in CI.
+runs the same flow in CI. The workflow takes each `UPTEST_*` variable from the
+repository secret of the same name, writes the `UPTEST_DATASOURCE` secret to
+the data source file, and restores `cluster/local/pki/sa.key` from the
+`KIND_SA_KEY` secret before it creates the cluster.
