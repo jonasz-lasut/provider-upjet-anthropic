@@ -11,9 +11,11 @@ set -aeuo pipefail
 #   UPTEST_CLOUD_CREDENTIALS              {"api_key": "<API key of a workspace>"}    -> default
 #   UPTEST_ADMIN_CREDENTIALS              {"api_key": "<Admin API key>"}             -> admin
 #   UPTEST_ENTERPRISE_ADMIN_CREDENTIALS   {"api_key": "<Enterprise Admin API key>"}  -> enterprise-admin
-#   UPTEST_FEDERATION_RULE_ID             fdrl_... rule granting org:admin           -> admin-federation
-#   UPTEST_FEDERATION_SERVICE_ACCOUNT_ID  optional svac_... the rule targets
-#   UPTEST_FEDERATION_AUDIENCE            optional projected-token audience (default https://api.anthropic.com)
+#   UPTEST_FEDERATION_CREDENTIALS         {"organization_id": "<organization UUID>",
+#                                          "federation_rule_id": "<fdrl_... rule granting org:admin>",
+#                                          "service_account_id": "<optional svac_... the rule targets>",
+#                                          "audience": "<optional projected-token audience,
+#                                                       default https://api.anthropic.com>"}  -> admin-federation
 
 NAMESPACE="${CROSSPLANE_NAMESPACE:-upbound-system}"
 ORGANIZATION_ID="${UPTEST_ORGANIZATION_ID:-unchecked}"
@@ -27,18 +29,18 @@ ${KUBECTL} wait provider.pkg --all --for condition=Healthy --timeout 5m
 echo "Waiting for all pods to come online..."
 ${KUBECTL} -n "${NAMESPACE}" wait --for=condition=Available deployment --all --timeout=5m
 
-# apply_provider_configs NAME CREDENTIALS_SPEC applies the ProviderConfig and
-# the ClusterProviderConfig called NAME with the given spec.credentials block
-# and any further spec fields.
+# apply_provider_configs NAME CREDENTIALS_SPEC [ORGANIZATION_ID] applies the
+# ProviderConfig and the ClusterProviderConfig called NAME with the given
+# spec.credentials block and any further spec fields.
 apply_provider_configs() {
-  local name="$1" spec="$2"
+  local name="$1" spec="$2" organization="${3:-${ORGANIZATION_ID}}"
   cat <<YAML | ${KUBECTL} apply -f -
 apiVersion: anthropic.upbound.io/v1beta1
 kind: ProviderConfig
 metadata:
   name: ${name}
 spec:
-  organizationID: ${ORGANIZATION_ID}
+  organizationID: ${organization}
 ${spec}
 ---
 apiVersion: anthropic.m.upbound.io/v1beta1
@@ -46,7 +48,7 @@ kind: ClusterProviderConfig
 metadata:
   name: ${name}
 spec:
-  organizationID: ${ORGANIZATION_ID}
+  organizationID: ${organization}
 ${spec}
 YAML
 }
@@ -83,9 +85,19 @@ fi
 # The provider reads a federation profile from its Anthropic config directory.
 # The profile names a projected ServiceAccount token, which the Anthropic SDK
 # exchanges for an access token and caches in the credentials directory.
-if [[ -n "${UPTEST_FEDERATION_RULE_ID:-}" ]]; then
-  : "${UPTEST_ORGANIZATION_ID:?UPTEST_ORGANIZATION_ID must be set together with UPTEST_FEDERATION_RULE_ID}"
-  AUDIENCE="${UPTEST_FEDERATION_AUDIENCE:-https://api.anthropic.com}"
+if [[ -n "${UPTEST_FEDERATION_CREDENTIALS:-}" ]]; then
+  federation_field() {
+    jq -r --arg field "$1" '.[$field] // ""' <<<"${UPTEST_FEDERATION_CREDENTIALS}"
+  }
+  FEDERATION_ORGANIZATION_ID="$(federation_field organization_id)"
+  FEDERATION_RULE_ID="$(federation_field federation_rule_id)"
+  FEDERATION_SERVICE_ACCOUNT_ID="$(federation_field service_account_id)"
+  AUDIENCE="$(federation_field audience)"
+  AUDIENCE="${AUDIENCE:-https://api.anthropic.com}"
+  if [[ -z "${FEDERATION_ORGANIZATION_ID}" || -z "${FEDERATION_RULE_ID}" ]]; then
+    echo "UPTEST_FEDERATION_CREDENTIALS must contain organization_id and federation_rule_id" >&2
+    exit 1
+  fi
   CONFIG_DIR=/etc/anthropic
   CREDENTIALS_DIR=/var/run/anthropic/credentials
   TOKEN_DIR=/var/run/secrets/anthropic
@@ -94,9 +106,9 @@ if [[ -n "${UPTEST_FEDERATION_RULE_ID:-}" ]]; then
   # A rule enabled for all workspaces needs a workspace on the exchange or it
   # answers 401; the org:admin endpoints ignore the binding.
   jq -n \
-    --arg org "${UPTEST_ORGANIZATION_ID}" \
-    --arg rule "${UPTEST_FEDERATION_RULE_ID}" \
-    --arg sa "${UPTEST_FEDERATION_SERVICE_ACCOUNT_ID:-}" \
+    --arg org "${FEDERATION_ORGANIZATION_ID}" \
+    --arg rule "${FEDERATION_RULE_ID}" \
+    --arg sa "${FEDERATION_SERVICE_ACCOUNT_ID}" \
     --arg token "${TOKEN_DIR}/token" \
     --arg cache "${CREDENTIALS_DIR}/federation.json" '
       {
@@ -156,7 +168,7 @@ if [[ -n "${UPTEST_FEDERATION_RULE_ID:-}" ]]; then
   echo "Creating the admin-federation provider configs..."
   apply_provider_configs admin-federation "  credentials:
     source: None
-  profile: federation"
+  profile: federation" "${FEDERATION_ORGANIZATION_ID}"
 fi
 
 ${KUBECTL} wait provider.pkg --all --for condition=Healthy --timeout 5m

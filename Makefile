@@ -270,7 +270,7 @@ controlplane.up: kind.up
 # - UPTEST_CLOUD_CREDENTIALS (optional), {"api_key": "..."} with the API key of a workspace
 # - UPTEST_ADMIN_CREDENTIALS (optional), {"api_key": "..."} with an Admin API key
 # - UPTEST_ENTERPRISE_ADMIN_CREDENTIALS (optional), {"api_key": "..."} with an Enterprise Admin API key
-# - UPTEST_FEDERATION_RULE_ID (optional), see cluster/test/setup.sh
+# - UPTEST_FEDERATION_CREDENTIALS (optional), {"organization_id": "...", "federation_rule_id": "fdrl_..."}, see cluster/test/setup.sh
 # - UPTEST_DATASOURCE_PATH (optional), see https://github.com/crossplane/uptest#injecting-dynamic-values-and-datasource
 uptest: $(UPTEST) $(KUBECTL) $(CHAINSAW) $(CROSSPLANE_CLI)
 	@$(INFO) running automated tests

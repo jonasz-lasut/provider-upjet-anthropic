@@ -235,9 +235,11 @@ reference, each as a ProviderConfig and a ClusterProviderConfig, when its
 credentials are set: `default` (`UPTEST_CLOUD_CREDENTIALS`, a workspace API
 key), `admin` (`UPTEST_ADMIN_CREDENTIALS`, an Admin API key),
 `enterprise-admin` (`UPTEST_ENTERPRISE_ADMIN_CREDENTIALS`) and
-`admin-federation` (`UPTEST_FEDERATION_RULE_ID`, a workload identity federation
-profile mounted into the provider pod). `UPTEST_ORGANIZATION_ID` is the
-organization every configuration checks against. `UPTEST_DATASOURCE_PATH`
+`admin-federation` (`UPTEST_FEDERATION_CREDENTIALS`, a JSON object with
+`organization_id`, `federation_rule_id` and optionally `service_account_id` and
+`audience`, from which the script builds a workload identity federation profile
+and mounts it into the provider pod). `UPTEST_ORGANIZATION_ID` is the
+organization the key-based configurations check against. `UPTEST_DATASOURCE_PATH`
 points at a YAML file with `anthropic_user_id: user_...` for the examples that
 need an existing user. Examples that can't run unattended carry
 `upjet.upbound.io/manual-intervention`.
