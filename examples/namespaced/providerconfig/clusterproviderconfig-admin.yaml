@@ -1,0 +1,16 @@
+# Workspaces, workspace members, external keys, telemetry destinations and
+# organization webhooks need an Admin API key.
+apiVersion: anthropic.m.upbound.io/v1beta1
+kind: ClusterProviderConfig
+metadata:
+  name: admin
+spec:
+  credentials:
+    source: Secret
+    secretRef:
+      name: example-admin-creds
+      namespace: upbound-system
+      key: credentials
+  # UUID of the organization, from the Claude Console settings. The provider
+  # stops if the credentials belong to another organization.
+  organizationID: 00000000-0000-0000-0000-000000000000

@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Upbound Inc. <https://upbound.io>
+//
+// SPDX-License-Identifier: Apache-2.0
+
 package v1beta1
 
 import (
@@ -7,7 +11,45 @@ import (
 	"github.com/crossplane/upjet/v2/apis/configuration/v1alpha1"
 )
 
+// AnthropicSettings are the arguments of the Anthropic provider configuration
+// that are not credentials.
+type AnthropicSettings struct {
+	// OrganizationID is the UUID of the Anthropic organization to manage, as
+	// shown in the Claude Console settings. The provider stops if the
+	// credentials belong to another organization. Set it to "unchecked" to skip
+	// the check, which cannot be combined with workspaceID.
+	// +kubebuilder:validation:MinLength=1
+	OrganizationID string `json:"organizationID"`
+
+	// WorkspaceID is the wrkspc_... ID of the workspace to manage. The provider
+	// stops if the credentials are for another workspace. Omit it for an
+	// organization-level credential, such as an Admin API key.
+	// +optional
+	WorkspaceID *string `json:"workspaceID,omitempty"`
+
+	// BaseURL overrides the base URL of the Anthropic API. It cannot be
+	// combined with profile.
+	// +optional
+	BaseURL *string `json:"baseURL,omitempty"`
+
+	// Profile is the name of a workload identity federation profile in the
+	// Anthropic config directory of the provider pod (ANTHROPIC_CONFIG_DIR).
+	// It replaces the credentials: set credentials.source to None.
+	// +optional
+	// +kubebuilder:validation:Pattern=`^[A-Za-z0-9_.-]+$`
+	Profile *string `json:"profile,omitempty"`
+
+	// Betas are sent in the anthropic-beta header for every resource that has
+	// a betas field, in addition to the values of that field.
+	// +optional
+	// +listType=set
+	Betas []string `json:"betas,omitempty"`
+}
+
 // A ProviderConfigSpec defines the desired state of a ProviderConfig.
+// +kubebuilder:validation:XValidation:rule="!(has(self.profile) && has(self.baseURL))",message="baseURL cannot be combined with profile"
+// +kubebuilder:validation:XValidation:rule="!(has(self.workspaceID) && self.organizationID == 'unchecked')",message="workspaceID needs the organization check: set organizationID to the organization UUID"
+// +kubebuilder:validation:XValidation:rule="has(self.profile) == (self.credentials.source == 'None')",message="set credentials.source to None when, and only when, profile is set"
 type ProviderConfigSpec struct {
 	// +optional
 	// +kubebuilder:validation:XValidation:rule="!has(self.exponentialFailureRateLimiter) || !has(self.exponentialFailureRateLimiter.baseDelay) || has(self.exponentialFailureRateLimiter.maxDelay) || duration(self.exponentialFailureRateLimiter.baseDelay) <= duration('60s')",message="when maxDelay is omitted it defaults to 60s; baseDelay must be <= 60s"
@@ -15,6 +57,8 @@ type ProviderConfigSpec struct {
 
 	// Credentials required to authenticate to this provider.
 	Credentials ProviderCredentials `json:"credentials"`
+
+	AnthropicSettings `json:",inline"`
 }
 
 // ProviderCredentials required to authenticate.

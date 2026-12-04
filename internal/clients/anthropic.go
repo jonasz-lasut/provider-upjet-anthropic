@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Upbound Inc. <https://upbound.io>
+//
+// SPDX-License-Identifier: Apache-2.0
+
 package clients
 
 import (
@@ -13,6 +17,7 @@ import (
 	"github.com/crossplane/crossplane-runtime/v2/pkg/resource"
 	xpv2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 	"k8s.io/apimachinery/pkg/types"
+	"k8s.io/utils/ptr"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 
 	upjetresource "github.com/crossplane/upjet/v2/pkg/resource"
@@ -29,6 +34,7 @@ const (
 	errTrackUsage           = "cannot track ProviderConfig usage"
 	errExtractCredentials   = "cannot extract credentials"
 	errUnmarshalCredentials = "cannot unmarshal anthropic credentials as JSON"
+	errCredentialSource     = "exactly one credential is needed: api_key or auth_token in the credentials secret, or spec.profile"
 	errConfigureSDKProvider = "cannot configure the Anthropic SDKv2 provider"
 )
 
@@ -48,18 +54,17 @@ func TerraformSetupBuilder(sdkProvider *schema.Provider, fwProvider fwprovider.P
 			return terraform.Setup{}, errors.Wrap(err, "cannot resolve provider config")
 		}
 
-		data, err := resource.CommonCredentialExtractor(ctx, pcSpec.Credentials.Source, client, pcSpec.Credentials.CommonCredentialSelectors)
+		creds, err := extractCredentials(ctx, client, pcSpec.Credentials)
 		if err != nil {
-			return terraform.Setup{}, errors.Wrap(err, errExtractCredentials)
+			return terraform.Setup{}, err
 		}
-
-		creds := map[string]any{}
-		if err := json.Unmarshal(data, &creds); err != nil {
-			return terraform.Setup{}, errors.Wrap(err, errUnmarshalCredentials)
+		cfg, err := buildConfiguration(creds, pcSpec.AnthropicSettings)
+		if err != nil {
+			return terraform.Setup{}, err
 		}
 
 		setup := terraform.Setup{
-			Configuration:     buildConfiguration(creds),
+			Configuration:     cfg,
 			FrameworkProvider: fwProvider,
 		}
 		if isSDKv2Resource(sdkProvider, mg) {
@@ -73,21 +78,79 @@ func TerraformSetupBuilder(sdkProvider *schema.Provider, fwProvider fwprovider.P
 	}
 }
 
-// buildConfiguration maps the credentials JSON onto the upstream provider's
-// configuration block. Every key with a non-empty value is passed through
-// verbatim, so the keys and value types of the credentials secret must match
-// the provider block's arguments. Narrow this down to the arguments the
-// upstream provider accepts, and validate the required ones, once the
-// provider is wired in.
-func buildConfiguration(creds map[string]any) map[string]any {
-	cfg := make(map[string]any, len(creds))
-	for k, v := range creds {
-		if v == nil || v == "" {
-			continue
-		}
-		cfg[k] = v
+// credentials is the JSON document a ProviderConfig credentials secret holds.
+// Exactly one of the two keys is set, unless the ProviderConfig names a
+// profile instead.
+type credentials struct {
+	// APIKey is an API key or an Admin API key.
+	APIKey string `json:"api_key,omitempty"`
+	// AuthToken is a bearer token.
+	AuthToken string `json:"auth_token,omitempty"`
+}
+
+// The arguments of the upstream provider configuration block.
+const (
+	keyAPIKey         = "api_key"
+	keyAuthToken      = "auth_token"
+	keyProfile        = "profile"
+	keyOrganizationID = "organization_id"
+	keyWorkspaceID    = "workspace_id"
+	keyBaseURL        = "base_url"
+	keyBetas          = "betas"
+)
+
+// extractCredentials reads the credentials of a ProviderConfig. A
+// ProviderConfig that authenticates with a profile has source None and no
+// credentials document.
+func extractCredentials(ctx context.Context, kube client.Client, pc namespacedv1beta1.ProviderCredentials) (credentials, error) {
+	creds := credentials{}
+	if pc.Source == xpv2.CredentialsSourceNone {
+		return creds, nil
 	}
-	return cfg
+	data, err := resource.CommonCredentialExtractor(ctx, pc.Source, kube, pc.CommonCredentialSelectors)
+	if err != nil {
+		return creds, errors.Wrap(err, errExtractCredentials)
+	}
+	if err := json.Unmarshal(data, &creds); err != nil {
+		return creds, errors.Wrap(err, errUnmarshalCredentials)
+	}
+	return creds, nil
+}
+
+// buildConfiguration maps the credentials and the ProviderConfig settings onto
+// the upstream provider's configuration block.
+//
+// It insists on exactly one credential. With none in its block, the upstream
+// provider falls back to the environment of the process (ANTHROPIC_API_KEY,
+// ANTHROPIC_AUTH_TOKEN, the active `ant` profile), which would let a
+// ProviderConfig without credentials act as whatever identity the provider pod
+// happens to carry.
+func buildConfiguration(creds credentials, settings namespacedv1beta1.AnthropicSettings) (map[string]any, error) {
+	cfg := map[string]any{}
+	setNonEmpty(cfg, keyAPIKey, creds.APIKey)
+	setNonEmpty(cfg, keyAuthToken, creds.AuthToken)
+	setNonEmpty(cfg, keyProfile, ptr.Deref(settings.Profile, ""))
+	if len(cfg) != 1 {
+		return nil, errors.New(errCredentialSource)
+	}
+
+	cfg[keyOrganizationID] = settings.OrganizationID
+	setNonEmpty(cfg, keyWorkspaceID, ptr.Deref(settings.WorkspaceID, ""))
+	setNonEmpty(cfg, keyBaseURL, ptr.Deref(settings.BaseURL, ""))
+	if len(settings.Betas) > 0 {
+		betas := make([]any, len(settings.Betas))
+		for i, b := range settings.Betas {
+			betas[i] = b
+		}
+		cfg[keyBetas] = betas
+	}
+	return cfg, nil
+}
+
+func setNonEmpty(cfg map[string]any, key, value string) {
+	if value != "" {
+		cfg[key] = value
+	}
 }
 
 // isSDKv2Resource reports whether the managed resource is implemented by the
@@ -160,6 +223,7 @@ func resolveLegacy(ctx context.Context, client client.Client, mg resource.Legacy
 func resolveNamespacedSpec(spec namespacedv1beta1.NamespacedProviderConfigSpec, namespace string) namespacedv1beta1.ProviderConfigSpec {
 	resolved := namespacedv1beta1.ProviderConfigSpec{
 		ReconciliationPolicy: spec.ReconciliationPolicy,
+		AnthropicSettings:    spec.AnthropicSettings,
 		Credentials: namespacedv1beta1.ProviderCredentials{
 			Source: spec.Credentials.Source,
 			CommonCredentialSelectors: xpv2.CommonCredentialSelectors{

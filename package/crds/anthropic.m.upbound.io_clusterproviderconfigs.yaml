@@ -56,6 +56,19 @@ spec:
               namespace. The namespaced ProviderConfig uses NamespacedProviderConfigSpec
               instead, which omits the namespace.
             properties:
+              baseURL:
+                description: |-
+                  BaseURL overrides the base URL of the Anthropic API. It cannot be
+                  combined with profile.
+                type: string
+              betas:
+                description: |-
+                  Betas are sent in the anthropic-beta header for every resource that has
+                  a betas field, in addition to the values of that field.
+                items:
+                  type: string
+                type: array
+                x-kubernetes-list-type: set
               credentials:
                 description: Credentials required to authenticate to this provider.
                 properties:
@@ -112,6 +125,21 @@ spec:
                 required:
                 - source
                 type: object
+              organizationID:
+                description: |-
+                  OrganizationID is the UUID of the Anthropic organization to manage, as
+                  shown in the Claude Console settings. The provider stops if the
+                  credentials belong to another organization. Set it to "unchecked" to skip
+                  the check, which cannot be combined with workspaceID.
+                minLength: 1
+                type: string
+              profile:
+                description: |-
+                  Profile is the name of a workload identity federation profile in the
+                  Anthropic config directory of the provider pod (ANTHROPIC_CONFIG_DIR).
+                  It replaces the credentials: set credentials.source to None.
+                pattern: ^[A-Za-z0-9_.-]+$
+                type: string
               reconciliationPolicy:
                 description: |-
                   ReconciliationPolicy configures how a managed resource is reconciled.
@@ -148,9 +176,25 @@ spec:
                   rule: '!has(self.exponentialFailureRateLimiter) || !has(self.exponentialFailureRateLimiter.baseDelay)
                     || has(self.exponentialFailureRateLimiter.maxDelay) || duration(self.exponentialFailureRateLimiter.baseDelay)
                     <= duration(''60s'')'
+              workspaceID:
+                description: |-
+                  WorkspaceID is the wrkspc_... ID of the workspace to manage. The provider
+                  stops if the credentials are for another workspace. Omit it for an
+                  organization-level credential, such as an Admin API key.
+                type: string
             required:
             - credentials
+            - organizationID
             type: object
+            x-kubernetes-validations:
+            - message: baseURL cannot be combined with profile
+              rule: '!(has(self.profile) && has(self.baseURL))'
+            - message: 'workspaceID needs the organization check: set organizationID
+                to the organization UUID'
+              rule: '!(has(self.workspaceID) && self.organizationID == ''unchecked'')'
+            - message: set credentials.source to None when, and only when, profile
+                is set
+              rule: has(self.profile) == (self.credentials.source == 'None')
           status:
             description: A ProviderConfigStatus reflects the observed state of a ProviderConfig.
             properties:

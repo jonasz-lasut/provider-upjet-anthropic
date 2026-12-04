@@ -1,0 +1,14 @@
+# Service accounts, federation and MCP tunnels accept only a workload identity
+# federation token. The profile is a file in the Anthropic config directory of
+# the provider pod: see "Workload identity federation" in the README.
+apiVersion: anthropic.m.upbound.io/v1beta1
+kind: ClusterProviderConfig
+metadata:
+  name: admin-federation
+spec:
+  credentials:
+    source: None
+  # UUID of the organization, from the Claude Console settings. The provider
+  # stops if the credentials belong to another organization.
+  organizationID: 00000000-0000-0000-0000-000000000000
+  profile: federation

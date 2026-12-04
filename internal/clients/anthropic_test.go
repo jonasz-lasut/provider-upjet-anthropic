@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Upbound Inc. <https://upbound.io>
+//
+// SPDX-License-Identifier: Apache-2.0
+
 package clients
 
 import (
@@ -7,6 +11,7 @@ import (
 	rtfake "github.com/crossplane/crossplane-runtime/v2/pkg/resource/fake"
 	xpv2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 	"github.com/google/go-cmp/cmp"
+	"github.com/google/go-cmp/cmp/cmpopts"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime"
 	"sigs.k8s.io/controller-runtime/pkg/client/fake"
@@ -17,6 +22,9 @@ import (
 const (
 	exampleNamespace          = "team-a"
 	defaultProviderConfigName = "default"
+	exampleOrganizationID     = "00000000-0000-0000-0000-000000000000"
+	exampleAPIKey             = "example-api-key"
+	exampleAuthToken          = "example-auth-token"
 )
 
 func TestResolveNamespacedSpec(t *testing.T) {
@@ -104,31 +112,103 @@ func TestResolveNamespacedSpec(t *testing.T) {
 
 func TestBuildConfiguration(t *testing.T) {
 	type args struct {
-		creds map[string]any
+		creds    credentials
+		settings namespacedv1beta1.AnthropicSettings
+	}
+	type want struct {
+		cfg map[string]any
+		err error
 	}
 
 	cases := map[string]struct {
 		args args
-		want map[string]any
+		want want
 	}{
-		"NonEmptyValuesPassThrough": {
-			args: args{creds: map[string]any{"token": "t-1", "insecure": true, "retries": float64(3)}},
-			want: map[string]any{"token": "t-1", "insecure": true, "retries": float64(3)},
+		"APIKey": {
+			args: args{
+				creds:    credentials{APIKey: exampleAPIKey},
+				settings: namespacedv1beta1.AnthropicSettings{OrganizationID: exampleOrganizationID},
+			},
+			want: want{cfg: map[string]any{
+				keyAPIKey:         exampleAPIKey,
+				keyOrganizationID: exampleOrganizationID,
+			}},
 		},
-		"EmptyAndNilValuesDropped": {
-			args: args{creds: map[string]any{"token": "t-1", "endpoint": "", "region": nil}},
-			want: map[string]any{"token": "t-1"},
+		"AuthTokenWithEverySetting": {
+			args: args{
+				creds: credentials{AuthToken: exampleAuthToken},
+				settings: namespacedv1beta1.AnthropicSettings{
+					OrganizationID: exampleOrganizationID,
+					WorkspaceID:    new("wrkspc_example"),
+					BaseURL:        new("https://anthropic.example.org"),
+					Betas:          []string{"beta-a", "beta-b"},
+				},
+			},
+			want: want{cfg: map[string]any{
+				keyAuthToken:      exampleAuthToken,
+				keyOrganizationID: exampleOrganizationID,
+				keyWorkspaceID:    "wrkspc_example",
+				keyBaseURL:        "https://anthropic.example.org",
+				keyBetas:          []any{"beta-a", "beta-b"},
+			}},
 		},
-		"NoCredentials": {
-			args: args{creds: map[string]any{}},
-			want: map[string]any{},
+		"ProfileWithoutCredentials": {
+			args: args{
+				settings: namespacedv1beta1.AnthropicSettings{
+					OrganizationID: exampleOrganizationID,
+					Profile:        new("federation"),
+				},
+			},
+			want: want{cfg: map[string]any{
+				keyProfile:        "federation",
+				keyOrganizationID: exampleOrganizationID,
+			}},
+		},
+		"EmptyOptionalSettingsDropped": {
+			args: args{
+				creds: credentials{APIKey: exampleAPIKey},
+				settings: namespacedv1beta1.AnthropicSettings{
+					OrganizationID: exampleOrganizationID,
+					WorkspaceID:    new(""),
+					BaseURL:        new(""),
+					Betas:          []string{},
+				},
+			},
+			want: want{cfg: map[string]any{
+				keyAPIKey:         exampleAPIKey,
+				keyOrganizationID: exampleOrganizationID,
+			}},
+		},
+		"NoCredential": {
+			args: args{settings: namespacedv1beta1.AnthropicSettings{OrganizationID: exampleOrganizationID}},
+			want: want{err: cmpopts.AnyError},
+		},
+		"APIKeyAndAuthToken": {
+			args: args{
+				creds:    credentials{APIKey: exampleAPIKey, AuthToken: exampleAuthToken},
+				settings: namespacedv1beta1.AnthropicSettings{OrganizationID: exampleOrganizationID},
+			},
+			want: want{err: cmpopts.AnyError},
+		},
+		"APIKeyAndProfile": {
+			args: args{
+				creds: credentials{APIKey: exampleAPIKey},
+				settings: namespacedv1beta1.AnthropicSettings{
+					OrganizationID: exampleOrganizationID,
+					Profile:        new("federation"),
+				},
+			},
+			want: want{err: cmpopts.AnyError},
 		},
 	}
 
 	for name, tc := range cases {
 		t.Run(name, func(t *testing.T) {
-			got := buildConfiguration(tc.args.creds)
-			if diff := cmp.Diff(tc.want, got); diff != "" {
+			got, err := buildConfiguration(tc.args.creds, tc.args.settings)
+			if diff := cmp.Diff(tc.want.err, err, cmpopts.EquateErrors()); diff != "" {
+				t.Errorf("buildConfiguration() error mismatch (-want +got):\n%s", diff)
+			}
+			if diff := cmp.Diff(tc.want.cfg, got); diff != "" {
 				t.Errorf("buildConfiguration() mismatch (-want +got):\n%s", diff)
 			}
 		})

@@ -9,3 +9,6 @@ spec:
       name: example-creds
       namespace: upbound-system
       key: credentials
+  # UUID of the organization, from the Claude Console settings. The provider
+  # stops if the credentials belong to another organization.
+  organizationID: 00000000-0000-0000-0000-000000000000
