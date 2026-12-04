@@ -1,4 +1,4 @@
-module github.com/upbound/provider-template
+module github.com/upbound/provider-anthropic
 
 go 1.27.4
 

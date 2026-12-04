@@ -4,18 +4,18 @@ kind: CustomResourceDefinition
 metadata:
   annotations:
     controller-gen.kubebuilder.io/version: v0.23.0
-  name: providerconfigs.template.upbound.io
+  name: clusterproviderconfigs.anthropic.m.upbound.io
 spec:
-  group: template.upbound.io
+  group: anthropic.m.upbound.io
   names:
     categories:
     - crossplane
     - provider
-    - template
-    kind: ProviderConfig
-    listKind: ProviderConfigList
-    plural: providerconfigs
-    singular: providerconfig
+    - anthropic
+    kind: ClusterProviderConfig
+    listKind: ClusterProviderConfigList
+    plural: clusterproviderconfigs
+    singular: clusterproviderconfig
   scope: Cluster
   versions:
   - additionalPrinterColumns:
@@ -29,7 +29,7 @@ spec:
     name: v1beta1
     schema:
       openAPIV3Schema:
-        description: A ProviderConfig configures a Template provider.
+        description: A ClusterProviderConfig configures a Anthropic provider.
         properties:
           apiVersion:
             description: |-
@@ -49,7 +49,12 @@ spec:
           metadata:
             type: object
           spec:
-            description: A ProviderConfigSpec defines the desired state of a ProviderConfig.
+            description: |-
+              A ProviderConfigSpec defines the desired state of a cluster-scoped
+              ClusterProviderConfig. Its credential secret references carry an explicit
+              namespace, because a cluster-scoped config can reference secrets in any
+              namespace. The namespaced ProviderConfig uses NamespacedProviderConfigSpec
+              instead, which omits the namespace.
             properties:
               credentials:
                 description: Credentials required to authenticate to this provider.

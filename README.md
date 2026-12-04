@@ -1,77 +1,33 @@
-# provider-tpl
+# provider-anthropic
 
-A scaffold for a new [Crossplane](https://crossplane.io/) provider generated
-with [Upjet](https://github.com/crossplane/upjet). It mirrors the layout, CI,
-Renovate configuration and dependency set of Upbound's current Upjet providers
-(it was cut from `provider-upjet-nebius`), with every provider-specific part
-reduced to a placeholder.
+`provider-anthropic` is a [Crossplane](https://crossplane.io/) provider for
+Anthropic, built with [Upjet](https://github.com/crossplane/upjet) on top of
+the Anthropic Terraform provider.
 
-What it gives you, before any resource is configured:
+Every resource is available in two flavors: cluster-scoped
+(`*.anthropic.upbound.io`) and namespaced
+(`*.anthropic.m.upbound.io`).
 
-- a buildable provider binary with both the cluster-scoped and the namespaced
-  `ProviderConfig` APIs, their controllers, conversion webhooks, SafeStart,
-  the Secret-cache switch and the `ReconciliationPolicy` wiring,
-- the in-process Terraform plugin wiring for both plugin libraries
-  (terraform-plugin-sdk/v2 and terraform-plugin-framework), with no terraform
-  CLI in the runtime image,
-- the `make generate` pipeline (schema scrape, docs scrape, upjet generator,
-  controller-gen, angryjet) proven against a placeholder Terraform provider,
-- CI (lint, check-diff, unit tests, local deploy, example lint, CRD diff),
-  the `/test-examples` e2e workflow, package publishing and tagging workflows,
-  and the fleet Renovate configuration.
+## Getting started
 
-## Usage
+Install the provider with [`examples/install.yaml`](examples/install.yaml),
+create a credentials Secret and a ProviderConfig as shown in
+[`examples/cluster/providerconfig/`](examples/cluster/providerconfig/) or
+[`examples/namespaced/providerconfig/`](examples/namespaced/providerconfig/),
+then apply any example under `examples/`.
 
-1. Clone this directory to `provider-upjet-<name>`, start a fresh history and
-   re-add the `build` submodule at the commit this scaffold pins
-   (`git submodule status` here shows it):
+## Developing
 
-   ```console
-   git clone <provider-tpl> provider-upjet-acme
-   cd provider-upjet-acme
-   rm -rf .git build && git init -b main
-   git submodule add https://github.com/crossplane/build build
-   git -C build checkout <build commit pinned by provider-tpl>
-   git add -A && git commit -s -m "chore: bootstrap from provider-tpl"
-   ```
+```console
+make generate   # regenerate APIs, controllers, CRDs and examples from the Terraform provider
+make reviewable # generate, lint and test; run before opening a pull request
+make run        # run the provider out-of-cluster against the current kubeconfig
+make e2e        # deploy to a kind cluster and run the uptest end-to-end tests
+```
 
-   Do not clone with `--recurse-submodules` and then delete `.git`: the
-   submodule's `.git` file points into the deleted directory and
-   `git submodule add` fails with `'build' already exists and is not a valid
-   git repo`.
+See [CLAUDE.md](CLAUDE.md) for the repository layout and the steps to add a resource.
 
-2. Rename every placeholder:
+## Reporting issues
 
-   ```console
-   PROVIDER_NAME_LOWER=acme PROVIDER_NAME_NORMAL=Acme ./hack/prepare.sh
-   ```
-
-   `ORGANIZATION_NAME` (default `upbound`) and `CRD_ROOT_GROUP` (default
-   `upbound.io`) can be set the same way. The script prints the remaining
-   manual steps; in short: point the `TERRAFORM_PROVIDER_*` variables in the
-   `Makefile` at the upstream provider, return its constructor(s) from
-   `config/terraform_provider.go`, map the credentials in
-   `internal/clients/<name>.go`, then add resources.
-
-3. Verify:
-
-   ```console
-   make generate
-   make reviewable
-   ```
-
-## Layout
-
-See [CLAUDE.md](CLAUDE.md) for the directory layout, the generation pipeline
-and the steps to add a resource. The same conventions apply after the rename.
-
-## Placeholder names
-
-| Placeholder | Where | Becomes |
-|---|---|---|
-| `template` | `PROVIDER_NAME`, `resourcePrefix`, CRD categories, identifiers | `<name>` |
-| `Template` | Go doc comments, CLI description | `<Name>` |
-| `provider-template` | module path, package name, image name | `provider-<name>` |
-| `provider-upjet-template` | repository name | `provider-upjet-<name>` |
-| `template.upbound.io`, `template.m.upbound.io` | API root groups | `<name>.<root>`, `<name>.m.<root>` |
-| `hashicorp/null` | `TERRAFORM_PROVIDER_*` in the `Makefile` | the upstream Terraform provider (manual) |
+Please open an [issue](https://github.com/upbound/provider-upjet-anthropic/issues)
+for bug reports, feature requests, or questions.

@@ -1,18 +1,18 @@
 apiVersion: meta.pkg.crossplane.io/v1
 kind: Provider
 metadata:
-  name: provider-template
+  name: provider-anthropic
   annotations:
     meta.crossplane.io/maintainer: Upbound <support@upbound.io>
-    meta.crossplane.io/source: github.com/upbound/provider-upjet-template
+    meta.crossplane.io/source: github.com/upbound/provider-upjet-anthropic
     meta.crossplane.io/license: Apache-2.0
     meta.crossplane.io/description: |
-      Upbound's official Crossplane provider to manage Template services in Kubernetes.
+      Upbound's official Crossplane provider to manage Anthropic services in Kubernetes.
     meta.crossplane.io/readme: |
-      Provider Template is a Crossplane provider for Template developed and
+      Provider Anthropic is a Crossplane provider for Anthropic developed and
       supported by Upbound.
       Available resources and their fields can be found in the [Upbound
-      Marketplace](https://marketplace.upbound.io/providers/upbound/provider-template).
+      Marketplace](https://marketplace.upbound.io/providers/upbound/provider-anthropic).
       If you encounter an issue please reach out on support@upbound.io email
       address.
 spec:

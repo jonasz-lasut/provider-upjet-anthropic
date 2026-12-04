@@ -9,7 +9,7 @@ import (
 
 	"github.com/crossplane/upjet/v2/pkg/controller"
 
-	providerconfig "github.com/upbound/provider-template/internal/controller/namespaced/providerconfig"
+	providerconfig "github.com/upbound/provider-anthropic/internal/controller/namespaced/providerconfig"
 )
 
 // Setup creates all controllers with the supplied logger and adds them to

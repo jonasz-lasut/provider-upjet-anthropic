@@ -18,8 +18,8 @@ import (
 	upjetresource "github.com/crossplane/upjet/v2/pkg/resource"
 	"github.com/crossplane/upjet/v2/pkg/terraform"
 
-	clusterv1beta1 "github.com/upbound/provider-template/apis/cluster/v1beta1"
-	namespacedv1beta1 "github.com/upbound/provider-template/apis/namespaced/v1beta1"
+	clusterv1beta1 "github.com/upbound/provider-anthropic/apis/cluster/v1beta1"
+	namespacedv1beta1 "github.com/upbound/provider-anthropic/apis/namespaced/v1beta1"
 )
 
 const (
@@ -28,8 +28,8 @@ const (
 	errGetProviderConfig    = "cannot get referenced ProviderConfig"
 	errTrackUsage           = "cannot track ProviderConfig usage"
 	errExtractCredentials   = "cannot extract credentials"
-	errUnmarshalCredentials = "cannot unmarshal template credentials as JSON"
-	errConfigureSDKProvider = "cannot configure the Template SDKv2 provider"
+	errUnmarshalCredentials = "cannot unmarshal anthropic credentials as JSON"
+	errConfigureSDKProvider = "cannot configure the Anthropic SDKv2 provider"
 )
 
 // sdkConfigureMu serializes configuration of the shared SDKv2 provider, whose

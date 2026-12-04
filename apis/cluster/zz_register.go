@@ -10,8 +10,8 @@ package cluster
 import (
 	"k8s.io/apimachinery/pkg/runtime"
 
-	v1alpha1 "github.com/upbound/provider-template/apis/cluster/v1alpha1"
-	v1beta1 "github.com/upbound/provider-template/apis/cluster/v1beta1"
+	v1alpha1 "github.com/upbound/provider-anthropic/apis/cluster/v1alpha1"
+	v1beta1 "github.com/upbound/provider-anthropic/apis/cluster/v1beta1"
 )
 
 func init() {

@@ -1,7 +1,7 @@
-# provider-template - Architecture
+# provider-anthropic - Architecture
 
-A Crossplane provider for Template, built with [Upjet](https://github.com/crossplane/upjet)
-on top of the Template Terraform provider. Upjet ingests the Terraform
+A Crossplane provider for Anthropic, built with [Upjet](https://github.com/crossplane/upjet)
+on top of the Anthropic Terraform provider. Upjet ingests the Terraform
 provider's schema and docs and code-generates Crossplane CRDs and controllers.
 
 This document describes only the project's structure and conventions so an agent
@@ -10,8 +10,8 @@ can quickly find the files and configuration involved in common tasks
 
 ## Key facts
 
-- **Provider name:** `template` (Makefile `PROVIDER_NAME`). Module path:
-  `github.com/upbound/provider-template`.
+- **Provider name:** `anthropic` (Makefile `PROVIDER_NAME`). Module path:
+  `github.com/upbound/provider-anthropic`.
 - **Upstream TF provider:** pinned in the `Makefile` (`TERRAFORM_PROVIDER_SOURCE`,
   `TERRAFORM_PROVIDER_REPO`, `TERRAFORM_PROVIDER_VERSION`). Its Go module is
   linked into the binary and driven in-process; there is no terraform binary or
@@ -97,7 +97,7 @@ Adding a TF resource requires touching, in order:
 
 2. **`config/groups.go`**: add to `GroupMap` when the default derivation (first
    word after the prefix is the group, the rest is the Kind) is wrong.
-   `ReplaceGroupWords(group, count)` strips the `template_` prefix, drops the
+   `ReplaceGroupWords(group, count)` strips the `anthropic_` prefix, drops the
    first `count` words and camel-cases the remainder into the Kind.
 
 3. **`config/cluster/<group>/config.go` AND `config/namespaced/<group>/config.go`**
@@ -106,7 +106,7 @@ Adding a TF resource requires touching, in order:
    `Configure` in both `provider.go` files. Each reference:
    ```go
    r.References["<dotted_snake_case_tf_path>"] = config.Reference{
-       TerraformName: "template_<target>",
+       TerraformName: "anthropic_<target>",
        Extractor:     `github.com/crossplane/upjet/v2/pkg/resource.ExtractParamPath("id",true)`,
    }
    ```
@@ -118,8 +118,8 @@ After editing config, run `make generate`, then curate `examples/`.
 
 ## Naming and convention reference
 
-- **Group/Kind**: `<group>.template.upbound.io` (cluster) and
-  `<group>.template.m.upbound.io` (namespaced); version is `v1beta1` (set by
+- **Group/Kind**: `<group>.anthropic.upbound.io` (cluster) and
+  `<group>.anthropic.m.upbound.io` (namespaced); version is `v1beta1` (set by
   `ExternalNameConfigurations`).
 - **Examples**: `examples/<scope>/<group>/<version>/<kind-lowercase>.yaml`.
   Cross-resource fields use `<field>Selector.matchLabels` against
@@ -131,7 +131,7 @@ After editing config, run `make generate`, then curate `examples/`.
   `spec.forProvider.name` uses the same value as its `metadata.name`.
 - **Credentials**: the ProviderConfig secret holds a JSON object whose keys
   map onto the Terraform provider configuration block in
-  `internal/clients/template.go`.
+  `internal/clients/anthropic.go`.
 
 ## E2E testing
 

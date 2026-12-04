@@ -4,14 +4,14 @@ kind: CustomResourceDefinition
 metadata:
   annotations:
     controller-gen.kubebuilder.io/version: v0.23.0
-  name: providerconfigs.template.m.upbound.io
+  name: providerconfigs.anthropic.m.upbound.io
 spec:
-  group: template.m.upbound.io
+  group: anthropic.m.upbound.io
   names:
     categories:
     - crossplane
     - provider
-    - template
+    - anthropic
     kind: ProviderConfig
     listKind: ProviderConfigList
     plural: providerconfigs
@@ -29,7 +29,7 @@ spec:
     name: v1beta1
     schema:
       openAPIV3Schema:
-        description: A ProviderConfig configures a Template provider.
+        description: A ProviderConfig configures a Anthropic provider.
         properties:
           apiVersion:
             description: |-

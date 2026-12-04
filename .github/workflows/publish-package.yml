@@ -106,7 +106,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.UPBOUND_BOT_GITHUB_TOKEN }}
         run: |
-          RELEASE_BODY=$(gh release view ${{ inputs.version }} --repo upbound/provider-upjet-template --json body -q .body 2>/dev/null || true)
+          RELEASE_BODY=$(gh release view ${{ inputs.version }} --repo upbound/provider-upjet-anthropic --json body -q .body 2>/dev/null || true)
           if [ -n "$RELEASE_BODY" ]; then
             echo "$RELEASE_BODY" >> "release_notes.md"
           fi
@@ -136,4 +136,4 @@ jobs:
             cp ./release_notes.md $extensions_dir/release-notes/
           fi
 
-          /tmp/up alpha xpkg append xpkg.upbound.io/upbound/provider-template:${{ inputs.version }} --extensions-root $extensions_dir
+          /tmp/up alpha xpkg append xpkg.upbound.io/upbound/provider-anthropic:${{ inputs.version }} --extensions-root $extensions_dir

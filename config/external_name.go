@@ -16,14 +16,14 @@ import (
 // resource here is what makes the generator emit it, with the in-process SDK
 // client; its provider meta is configured in internal/clients.
 var terraformPluginSDKExternalNameConfigs = map[string]config.ExternalName{
-	// "template_instance": config.IdentifierFromProvider,
+	// "anthropic_instance": config.IdentifierFromProvider,
 }
 
 // terraformPluginFrameworkExternalNameConfigs is the same registry for the
 // resources the upstream provider implements with terraform-plugin-framework.
 // A resource must appear in at most one of the two maps.
 var terraformPluginFrameworkExternalNameConfigs = map[string]config.ExternalName{
-	// "template_network": config.FrameworkResourceWithComputedIdentifier("id", "00000000-0000-0000-0000-000000000000"),
+	// "anthropic_network": config.FrameworkResourceWithComputedIdentifier("id", "00000000-0000-0000-0000-000000000000"),
 }
 
 // ExternalNameConfigurations applies all external name configs listed in the

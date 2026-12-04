@@ -29,7 +29,7 @@ type GroupKindCalculator func(resource string) (string, string)
 // a number of words in resource name before calculating the kind of the resource.
 func ReplaceGroupWords(group string, count int) GroupKindCalculator {
 	return func(resource string) (string, string) {
-		// "template_vpc_subnet" with ("vpc", 1) -> (vpc, Subnet)
+		// "anthropic_vpc_subnet" with ("vpc", 1) -> (vpc, Subnet)
 		words := strings.Split(strings.TrimPrefix(resource, resourcePrefix+"_"), "_")
 		snakeKind := strings.Join(words[count:], "_")
 		return group, name.NewFromSnake(snakeKind).Camel
@@ -46,5 +46,5 @@ func KnownGroupKind(group, kind string) GroupKindCalculator {
 // Without an entry, upjet derives the group from the first word after the
 // resource prefix and the kind from the rest.
 var GroupMap = map[string]GroupKindCalculator{
-	// "template_vpc_subnet": ReplaceGroupWords("vpc", 1),
+	// "anthropic_vpc_subnet": ReplaceGroupWords("vpc", 1),
 }

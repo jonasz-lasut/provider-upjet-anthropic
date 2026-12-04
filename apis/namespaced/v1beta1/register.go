@@ -10,7 +10,7 @@ import (
 
 // Package type metadata.
 const (
-	Group   = "template.m.upbound.io"
+	Group   = "anthropic.m.upbound.io"
 	Version = "v1beta1"
 )
 

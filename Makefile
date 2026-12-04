@@ -1,7 +1,7 @@
 # ====================================================================================
 # Setup Project
 
-PROVIDER_NAME := template
+PROVIDER_NAME := anthropic
 PROJECT_NAME ?= provider-$(PROVIDER_NAME)
 PROJECT_REPO ?= github.com/upbound/$(PROJECT_NAME)
 

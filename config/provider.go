@@ -11,13 +11,13 @@ import (
 
 	ujconfig "github.com/crossplane/upjet/v2/pkg/config"
 
-	"github.com/upbound/provider-template/config/cluster"
-	"github.com/upbound/provider-template/config/templates"
+	"github.com/upbound/provider-anthropic/config/cluster"
+	"github.com/upbound/provider-anthropic/config/templates"
 )
 
 const (
-	resourcePrefix = "template"
-	modulePath     = "github.com/upbound/provider-template"
+	resourcePrefix = "anthropic"
+	modulePath     = "github.com/upbound/provider-anthropic"
 	versionV1Beta1 = "v1beta1"
 )
 
@@ -31,7 +31,7 @@ var providerMetadata string
 func GetProvider(_ context.Context) (*ujconfig.Provider, error) {
 	pc := ujconfig.NewProvider(
 		[]byte(providerSchema), resourcePrefix, modulePath, []byte(providerMetadata),
-		ujconfig.WithRootGroup("template.upbound.io"),
+		ujconfig.WithRootGroup("anthropic.upbound.io"),
 		ujconfig.WithIncludeList([]string{}),
 		ujconfig.WithControllerTemplate(templates.ControllerTemplate),
 		ujconfig.WithTerraformProvider(sdkProvider()),

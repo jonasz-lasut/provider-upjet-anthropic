@@ -6,7 +6,7 @@ package cluster
 
 // Register one Configure function per API group package, for example:
 //
-//	import "github.com/upbound/provider-template/config/cluster/vpc"
+//	import "github.com/upbound/provider-anthropic/config/cluster/vpc"
 //
 //	func init() {
 //		ProviderConfiguration.AddConfig(vpc.Configure)

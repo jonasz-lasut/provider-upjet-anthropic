@@ -6,7 +6,7 @@ package namespaced
 
 // Register one Configure function per API group package, for example:
 //
-//	import "github.com/upbound/provider-template/config/namespaced/vpc"
+//	import "github.com/upbound/provider-anthropic/config/namespaced/vpc"
 //
 //	func init() {
 //		ProviderConfiguration.AddConfig(vpc.Configure)
