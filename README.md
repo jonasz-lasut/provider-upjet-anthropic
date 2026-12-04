@@ -101,6 +101,24 @@ gitignored `xpprovider/` directory and adds a small package that re-exports the
 constructor; `go.mod` replaces the upstream module with that directory. Every
 target that compiles Go runs it first.
 
+### Planning changes offline
+
+`provider internal diff-server` serves Upjet's plan service over gRPC. It
+computes the change between two versions of a managed resource from the
+manifests in the request, without a cluster and without calling the Anthropic
+API:
+
+```console
+go run ./cmd/provider internal diff-server --network unix --address /tmp/diff.sock
+```
+
+The tests in `cmd/provider/diffserver_test.go` plan the manifests in
+`cmd/provider/testdata/observed/` against themselves. Each one is a resource as
+the provider left it once it was Ready and Synced, so a plan that changes it is
+a diff the provider would apply on every reconcile. To cover another kind, save
+`kubectl get <kind> <name> -o yaml` of a settled resource there, without the
+fields the API server adds and with example IDs.
+
 See [CLAUDE.md](CLAUDE.md) for the repository layout and the steps to add a
 resource.
 

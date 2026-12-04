@@ -52,6 +52,8 @@ config/                       Upjet provider configuration (hand-written): the h
   terraform_provider.go       sdkProvider() / frameworkProvider(): the upstream provider constructors
   external_name.go            SDK and framework external-name maps: TF resource -> external-name strategy
   groups.go                   GroupMap: TF resource -> (ShortGroup, Kind), one entry per resource
+  write_only.go               Write-only secrets: SecretRef in spec, digest-derived version in status
+  late_init.go                Arguments late initialization must skip
   <group>/config.go           Per-group AddResourceConfigurator calls: cross-resource references live here
   provider.go                 GetProvider() (cluster); embeds schema.json + provider-metadata.yaml
   provider_namespaced.go      GetProviderNamespaced()
@@ -72,13 +74,15 @@ internal/
   controller/{cluster,namespaced}/<group>/<resource>/   Generated controllers (one dir per resource)
   controller/{cluster,namespaced}/providerconfig/       Hand-written ProviderConfig controllers
   controller/{cluster,namespaced}/zz_setup.go           Generated controller registration
-  clients/                    TerraformSetupBuilder: ProviderConfig -> credentials -> provider configuration
+  clients/                    TerraformSetupBuilder: ProviderConfig -> credentials -> provider configuration;
+                              offline.go: the same without credentials or network, for the diff server
   upstream/                   Wrapper around the upstream provider (placeholder read guard, Configure cache)
   features/                   Feature flags
 
 cmd/
   generator/main.go           Codegen entrypoint (run by `make generate`)
-  provider/main.go            Hand-written provider binary entrypoint
+  provider/main.go            Hand-written provider binary entrypoint: `start` (default) and `internal diff-server`
+  provider/testdata/observed/ Settled managed resources the diff tests plan against themselves
 
 hack/                         boilerplate.go.txt (license header injected into generated code),
                               xpshim.go.tmpl (package injected into the extracted upstream module)
@@ -161,6 +165,15 @@ After editing config, run `make generate`, then curate `examples/`.
   nested attributes are objects, not one-element lists, whatever
   `examples-generated/` shows. `inputSchema` and inline JWKS `keys` are JSON
   documents in a string.
+- **Late initialization**: `config/late_init.go` excludes every argument that
+  can hold an object without attributes (`execution_identity.service_account`
+  of an agent). upjet's late initializer leaves the parent of such an object in
+  the spec as `{}`, the provider plans to unset the object, and the resource
+  updates on every reconcile. The exclusions are generated into
+  `zz_*_terraformed.go` (`resource.WithNameFilter`), so run `make generate`
+  after a change. An argument that late-initializes to `{}` for another reason
+  needs an entry of its own in `r.LateInitializer.IgnoredFields`: always the
+  whole top-level argument, never a nested field.
 - **Credentials**: the ProviderConfig secret holds `{"api_key": "..."}` or
   `{"auth_token": "..."}`. `spec.organizationID` is required; `workspaceID`,
   `baseURL`, `betas` and `profile` are optional. `internal/clients/anthropic.go`
@@ -179,6 +192,37 @@ After editing config, run `make generate`, then curate `examples/`.
   digest when the API drops the secret on their change (`endpoint_url` for
   telemetry destination headers). `config/write_only_upstream_test.go` fails
   when an upstream bump adds a write-only attribute this doesn't cover.
+
+## Offline diffs
+
+`provider internal diff-server --network unix --address <socket>` serves
+upjet's `PlanService` (`upjet.diff.v1alpha1.PlanService/Plan`). A request holds
+the desired resource, the actual one and the objects it reads (provider
+configuration, Secrets); the answer is the plan, computed from
+`status.atProvider` with no cluster and no API call.
+`clients.OfflineTerraformSetupBuilder` configures the Terraform provider with a
+placeholder key and `organization_id = "unchecked"`, and
+`clients.EnableOfflineHTTPTransport` replaces `http.DefaultTransport`, which is
+what the upstream client is built on, with one that refuses every request.
+
+`cmd/provider/diffserver_test.go` is where to reproduce and pin a diff:
+
+- `TestObservedResourcesAreUpToDate` plans every manifest in
+  `cmd/provider/testdata/observed/` against itself, with the diff server and
+  with the `Observe` of the reconciler (twice, so late initialization is
+  replayed). A resource that loops on updates in a cluster fails here once its
+  manifest is added: save `kubectl get <kind> <name> -o yaml`, drop the fields
+  the API server adds, and replace the IDs with example ones. Documents after
+  the first one in a file are what the resource reads, such as its Secret.
+- `TestDiffServerPlan` plans changes to those manifests: update, replace, a
+  rotated write-only secret.
+- `TestExamplesPlanAsCreate` plans every example as a create.
+
+Two things the diff server can't show. It names fields after the Terraform
+attribute, so a rotated write-only secret appears as `...tokenWoVersion`, not
+`tokenSecretRef`. And it doesn't report a plan that only unsets an object
+without attributes, which the reconciler does act on: that is why the observed
+test asks both.
 
 ## E2E testing
 
