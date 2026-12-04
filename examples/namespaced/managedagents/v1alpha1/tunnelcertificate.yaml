@@ -5,6 +5,7 @@ kind: TunnelCertificate
 metadata:
   annotations:
     meta.upbound.io/example-id: managedagents/v1alpha1/tunnelcertificate
+    upjet.upbound.io/manual-intervention: "Needs MCP tunnels, a research preview, enabled for the organization: without it the API answers 403."
   labels:
     testing.upbound.io/example-name: managedagents-v1alpha1-tunnelcertificate
   name: example-tunnelcertificate
@@ -44,6 +45,7 @@ kind: Tunnel
 metadata:
   annotations:
     meta.upbound.io/example-id: managedagents/v1alpha1/tunnelcertificate
+    upjet.upbound.io/manual-intervention: "Needs MCP tunnels, a research preview, enabled for the organization: without it the API answers 403."
   labels:
     testing.upbound.io/example-name: managedagents-v1alpha1-tunnelcertificate
   name: example-tunnel
