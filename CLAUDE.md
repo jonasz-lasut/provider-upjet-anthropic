@@ -12,17 +12,34 @@ can quickly find the files and configuration involved in common tasks
 
 - **Provider name:** `anthropic` (Makefile `PROVIDER_NAME`). Module path:
   `github.com/upbound/provider-anthropic`.
-- **Upstream TF provider:** pinned in the `Makefile` (`TERRAFORM_PROVIDER_SOURCE`,
-  `TERRAFORM_PROVIDER_REPO`, `TERRAFORM_PROVIDER_VERSION`). Its Go module is
+- **Upstream TF provider:** `anthropics/terraform-provider-anthropic`, pinned in
+  the `Makefile` (`TERRAFORM_PROVIDER_SOURCE`, `TERRAFORM_PROVIDER_REPO`,
+  `TERRAFORM_PROVIDER_VERSION`, `TERRAFORM_PROVIDER_SHA`). Its Go module is
   linked into the binary and driven in-process; there is no terraform binary or
   provider mirror in the runtime image.
-- **Two plugin libraries:** resources implemented upstream with
-  terraform-plugin-sdk/v2 are listed in `terraformPluginSDKExternalNameConfigs`,
-  resources implemented with terraform-plugin-framework in
-  `terraformPluginFrameworkExternalNameConfigs` (both in `config/external_name.go`).
-  A resource belongs to exactly one list; the list decides which upjet client
-  reconciles it. `config/terraform_provider.go` returns the upstream provider
-  instance(s).
+- **`xpprovider/` and the shim:** the upstream constructor lives in an
+  `internal` package. `make provider-source` clones the pinned tag into the
+  gitignored `xpprovider/terraform-provider-anthropic/`, checks that the tag
+  still points at `TERRAFORM_PROVIDER_SHA`, and copies `hack/xpshim.go.tmpl` in
+  as the `xpshim` package, which re-exports the constructor. `go.mod` replaces
+  the upstream module with that directory. Nothing compiles until it has run;
+  the build, generate, lint, test and module targets depend on it. To bump the
+  upstream provider, change the version and the SHA together.
+- **`internal/upstream`:** wraps the upstream provider for the way upjet drives
+  it. It answers a read of the placeholder identifier with "not found" without
+  calling the API (the API answers a malformed ID with 400, not 404), and it
+  configures the provider once per distinct configuration instead of once per
+  reconcile. `config/terraform_provider.go` returns the wrapped provider.
+- **One plugin library:** every upstream resource is implemented with
+  terraform-plugin-framework, so all of them are listed in
+  `terraformPluginFrameworkExternalNameConfigs` (`config/external_name.go`) and
+  `terraformPluginSDKExternalNameConfigs` is empty.
+- **Not generated:** the `anthropic_beta_*` twins of generally available
+  resources (`skill`, `rbac_group`, `rbac_group_member`), and the three
+  `anthropic_beta_bedrock_*` resources. The latter need another `platform`,
+  which upstream records in Terraform private state; upjet doesn't keep private
+  state, so every read after the create would be refused. For the same reason
+  the ProviderConfig doesn't expose `platform`.
 - **Dual scope:** every resource is generated twice: once **cluster-scoped**
   (group suffix `.upbound.io`) and once **namespaced** (group suffix
   `.m.upbound.io`). Configuration is mirrored under `config/cluster/` and
@@ -34,7 +51,8 @@ can quickly find the files and configuration involved in common tasks
 config/                       Upjet provider configuration (hand-written): the heart of resource setup
   terraform_provider.go       sdkProvider() / frameworkProvider(): the upstream provider constructors
   external_name.go            SDK and framework external-name maps: TF resource -> external-name strategy
-  groups.go                   GroupMap + ReplaceGroupWords: TF resource -> (ShortGroup, Kind)
+  groups.go                   GroupMap: TF resource -> (ShortGroup, Kind), one entry per resource
+  <group>/config.go           Per-group AddResourceConfigurator calls: cross-resource references live here
   provider.go                 GetProvider() (cluster); embeds schema.json + provider-metadata.yaml
   provider_namespaced.go      GetProviderNamespaced()
   generated.lst               JSON array of TF resource names with a generated CRD (kept in sync by codegen)
@@ -44,8 +62,7 @@ config/                       Upjet provider configuration (hand-written): the h
   cluster/
     provider.go               init(): registers each group's Configure into ProviderConfiguration
     configuration.go          Configurator registry type + global ProviderConfiguration var
-    <group>/config.go         Per-group AddResourceConfigurator calls: cross-resource references live here
-  namespaced/                 Mirror of cluster/ for the namespaced provider (<group>/config.go is duplicated)
+  namespaced/                 Mirror of cluster/ for the namespaced provider
 
 apis/                         Go API types. Hand-written: {cluster,namespaced}/v1beta1 (ProviderConfig)
   cluster/<group>/<version>/  Generated zz_<resource>_types.go, zz_<resource>_terraformed.go, zz_generated.*.go
@@ -56,25 +73,29 @@ internal/
   controller/{cluster,namespaced}/providerconfig/       Hand-written ProviderConfig controllers
   controller/{cluster,namespaced}/zz_setup.go           Generated controller registration
   clients/                    TerraformSetupBuilder: ProviderConfig -> credentials -> provider configuration
+  upstream/                   Wrapper around the upstream provider (placeholder read guard, Configure cache)
   features/                   Feature flags
 
 cmd/
   generator/main.go           Codegen entrypoint (run by `make generate`)
   provider/main.go            Hand-written provider binary entrypoint
 
-hack/                         boilerplate.go.txt (license header injected into generated code), prepare.sh (scaffold rename)
+hack/                         boilerplate.go.txt (license header injected into generated code),
+                              xpshim.go.tmpl (package injected into the extracted upstream module)
+xpprovider/                   Extracted upstream provider source (gitignored; `make provider-source`)
 package/crds/                 Generated CRD YAML (one file per resource per scope)
 examples/                     Hand-curated examples (the source of truth shipped to users / used by uptest)
 examples-generated/           Codegen output from provider-metadata.yaml examples (copy into examples/, then edit)
-.work/                        Scratch: cloned TF provider docs, terraform workdir, schema generation
+.work/                        Scratch: terraform workdir, schema generation
 ```
 
 ## Generation pipeline (`make generate`)
 
 1. `generate.init` runs `$(TERRAFORM_PROVIDER_SCHEMA)`: installs terraform 1.5.7,
    `terraform providers schema -json`, writes `config/schema.json`.
-2. `pull-docs` sparse-checks-out `$(TERRAFORM_DOCS_PATH)` from the upstream TF
-   provider repo at the pinned tag into `.work/<source>/`.
+2. `provider-source` extracts the upstream provider at the pinned tag into
+   `xpprovider/`, which is also where the docs are read from
+   (`$(XPPROVIDER_DIR)/$(TERRAFORM_DOCS_PATH)`).
 3. `apis/generate.go` scrapes the docs into `config/provider-metadata.yaml`,
    runs `cmd/generator` (which loads `GetProvider` + `GetProviderNamespaced`,
    applies the config in `config/`, and writes `apis/`, `internal/controller/`,
@@ -87,56 +108,84 @@ block in `provider-metadata.yaml`; otherwise build the example from the CRD sche
 
 Adding a TF resource requires touching, in order:
 
-1. **`config/external_name.go`**: add to the map matching the plugin library the
-   upstream provider implements the resource with. The maps drive both the
-   external-name behavior and the upjet include lists (only listed resources are
-   generated). Typical choices: `config.IdentifierFromProvider` for SDKv2
-   resources whose id the API assigns,
-   `config.FrameworkResourceWithComputedIdentifier("id", "<placeholder>")` for
-   framework resources, `config.NameAsIdentifier` when the name is the id.
+1. **`config/external_name.go`**: add to
+   `terraformPluginFrameworkExternalNameConfigs`. The map drives both the
+   external-name behavior and the upjet include list (only listed resources are
+   generated). Use `identifierFromAPI()` when the API assigns the `id`, which is
+   the case for almost every resource: the external name is the API ID
+   (`agent_...`, `wrkspc_...`). Use `config.ParameterAsIdentifier("id")` when the
+   user supplies the ID, and `organizationSingleton()` for a resource an
+   organization has exactly one of.
 
-2. **`config/groups.go`**: add to `GroupMap` when the default derivation (first
-   word after the prefix is the group, the rest is the Kind) is wrong.
-   `ReplaceGroupWords(group, count)` strips the `anthropic_` prefix, drops the
-   first `count` words and camel-cases the remainder into the Kind.
+2. **`config/groups.go`**: add an entry to `GroupMap` for **every** resource.
+   The groups are `managedagents`, `organization` and `claudetag`. Never derive
+   a group from the `beta_` prefix: upstream drops it when an API becomes
+   generally available, and a kind must not move to another group then. When a
+   resource has both a GA and a `beta_` variant, generate only the GA one.
 
-3. **`config/cluster/<group>/config.go` AND `config/namespaced/<group>/config.go`**
-   (keep them identical) - add an `AddResourceConfigurator` block **only if the
-   resource has ID references to other resources**, and register the group's
-   `Configure` in both `provider.go` files. Each reference:
+3. **`config/<group>/config.go`**: add an `AddResourceConfigurator` block
+   **only if the resource has ID references to other resources**. The same
+   `Configure` function is registered for both scopes in
+   `config/cluster/provider.go` and `config/namespaced/provider.go`. Each
+   reference:
    ```go
-   r.References["<dotted_snake_case_tf_path>"] = config.Reference{
-       TerraformName: "anthropic_<target>",
-       Extractor:     `github.com/crossplane/upjet/v2/pkg/resource.ExtractParamPath("id",true)`,
-   }
+   r.References["<dotted_snake_case_tf_path>"] = config.Reference{TerraformName: "anthropic_<target>"}
    ```
-   Reference keys are the **dotted snake_case Terraform attribute paths**
-   (e.g. `network_id`, `ipv4_private_pools.pools.id`). Do **not** use `[*]` for
-   list elements: Upjet silently drops such references.
+   No extractor is needed: the default one resolves to the external name of the
+   target, which is its API ID. Reference keys are the **dotted snake_case
+   Terraform attribute paths** (e.g. `vault_id`, `agent.agent.id`). Do **not**
+   use `[*]` for list elements: Upjet silently drops such references.
 
 After editing config, run `make generate`, then curate `examples/`.
 
 ## Naming and convention reference
 
 - **Group/Kind**: `<group>.anthropic.upbound.io` (cluster) and
-  `<group>.anthropic.m.upbound.io` (namespaced); version is `v1beta1` (set by
-  `ExternalNameConfigurations`).
+  `<group>.anthropic.m.upbound.io` (namespaced). Managed resources are
+  `v1alpha1` (set by `ExternalNameConfigurations`); the ProviderConfig types are
+  `v1beta1`.
 - **Examples**: `examples/<scope>/<group>/<version>/<kind-lowercase>.yaml`.
   Cross-resource fields use `<field>Selector.matchLabels` against
   `testing.upbound.io/example-name`, whose value is the file's
   `meta.upbound.io/example-id` with `/` replaced by `-` (e.g.
-  `vpc-v1beta1-subnet`) so files applied together never cross-select.
-  Two resources of the same kind in one file link by `<field>Ref.name`
-  instead of a selector. Every managed resource that sets
-  `spec.forProvider.name` uses the same value as its `metadata.name`.
-- **Credentials**: the ProviderConfig secret holds a JSON object whose keys
-  map onto the Terraform provider configuration block in
-  `internal/clients/anthropic.go`.
+  `managedagents-v1alpha1-vaultcredential`) so files applied together never
+  cross-select. Two resources of the same kind in one file link by
+  `<field>Ref.name` instead of a selector. A managed resource that sets
+  `spec.forProvider.name` uses the same value as its `metadata.name`, except
+  where the API keeps names unique across archived objects (service accounts,
+  federation issuers and rules): those use `${Rand.RFC1123Subdomain}` so that
+  repeated E2E runs don't collide. Keep the cluster and namespaced variant of
+  an example identical apart from scope.
+- **Example gotchas**: set `deletionProtection: false` on every kind that has
+  the field, or the delete step fails (upstream defaults it to `true`). Single
+  nested attributes are objects, not one-element lists, whatever
+  `examples-generated/` shows. `inputSchema` and inline JWKS `keys` are JSON
+  documents in a string.
+- **Credentials**: the ProviderConfig secret holds `{"api_key": "..."}` or
+  `{"auth_token": "..."}`. `spec.organizationID` is required; `workspaceID`,
+  `baseURL`, `betas` and `profile` are optional. `internal/clients/anthropic.go`
+  maps all of it onto the Terraform provider configuration block and insists on
+  exactly one credential, so the provider never falls back to `ANTHROPIC_*`
+  variables of its own environment. upjet drops configuration keys the provider
+  schema doesn't have; `internal/clients/upstream_test.go` catches a renamed
+  upstream argument.
+- **Write-only attributes**: upstream `*_wo` arguments appear as
+  `<field>WoSecretRef` with a `<field>WoVersion` companion that must change to
+  resend the value.
 
 ## E2E testing
 
 `make uptest` / `make e2e` drive examples through a live control plane.
-`cluster/test/setup.sh` creates the credentials secret and a default
-ProviderConfig of each scope. `UPTEST_DATASOURCE_PATH` injects dynamic values.
-On a pull request, a maintainer comment `/test-examples="examples/cluster/<group>/v1beta1/<kind>.yaml"`
+`cluster/test/setup.sh` creates the provider configurations the examples
+reference, each as a ProviderConfig and a ClusterProviderConfig, when its
+credentials are set: `default` (`UPTEST_CLOUD_CREDENTIALS`, a workspace API
+key), `admin` (`UPTEST_ADMIN_CREDENTIALS`, an Admin API key),
+`enterprise-admin` (`UPTEST_ENTERPRISE_ADMIN_CREDENTIALS`) and
+`admin-federation` (`UPTEST_FEDERATION_RULE_ID`, a workload identity federation
+profile mounted into the provider pod). `UPTEST_ORGANIZATION_ID` is the
+organization every configuration checks against. `UPTEST_DATASOURCE_PATH`
+points at a YAML file with `anthropic_user_id: user_...` for the examples that
+need an existing user. Examples that can't run unattended carry
+`upjet.upbound.io/manual-intervention`.
+On a pull request, a maintainer comment `/test-examples="examples/cluster/<group>/v1alpha1/<kind>.yaml"`
 runs the same flow in CI.
