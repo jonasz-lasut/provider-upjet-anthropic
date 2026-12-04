@@ -62,6 +62,7 @@ func defaultResourceOptions() []ujconfig.ResourceOption {
 		GroupKindOverrides(),
 		ExternalNameConfigurations(),
 		WriteOnlySecrets(),
+		SkipLateInitOfEmptyObjects(),
 	}
 }
 
