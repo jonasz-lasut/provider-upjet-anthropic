@@ -1,0 +1,16 @@
+apiVersion: organization.anthropic.upbound.io/v1alpha1
+kind: FederationRuleWorkspace
+metadata:
+  annotations:
+    meta.upbound.io/example-id: organization/v1alpha1/federationruleworkspace
+  labels:
+    testing.upbound.io/example-name: example_federation_rule_workspace
+  name: example-federation-rule-workspace
+spec:
+  forProvider:
+    federationRuleIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example_federation_rule
+    workspaceIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example

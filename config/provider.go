@@ -1,6 +1,6 @@
-// SPDX-FileCopyrightText: 2026 The Crossplane Authors <https://crossplane.io>
+// SPDX-FileCopyrightText: 2026 Upbound Inc. <https://upbound.io>
 //
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: Apache-2.0
 
 package config
 
@@ -16,9 +16,9 @@ import (
 )
 
 const (
-	resourcePrefix = "anthropic"
-	modulePath     = "github.com/upbound/provider-anthropic"
-	versionV1Beta1 = "v1beta1"
+	resourcePrefix  = "anthropic"
+	modulePath      = "github.com/upbound/provider-anthropic"
+	versionV1Alpha1 = "v1alpha1"
 )
 
 //go:embed schema.json

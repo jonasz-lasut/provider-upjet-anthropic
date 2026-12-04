@@ -1,0 +1,16 @@
+apiVersion: claudetag.anthropic.m.upbound.io/v1alpha1
+kind: BundleTarget
+metadata:
+  annotations:
+    meta.upbound.io/example-id: claudetag/v1alpha1/bundletarget
+  labels:
+    testing.upbound.io/example-name: example_beta_claude_tag_bundle_target
+  name: example-beta-claude-tag-bundle-target
+  namespace: upbound-system
+spec:
+  forProvider:
+    bundleId: capp_011CZkZjLP1cWxj5EtMmdgbq
+    slackChannelIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+    type: slack_channel

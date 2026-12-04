@@ -1,0 +1,14 @@
+apiVersion: claudetag.anthropic.m.upbound.io/v1alpha1
+kind: SlackWorkspace
+metadata:
+  annotations:
+    meta.upbound.io/example-id: claudetag/v1alpha1/slackworkspace
+  labels:
+    testing.upbound.io/example-name: example_beta_claude_tag_slack_workspace
+  name: example-beta-claude-tag-slack-workspace
+  namespace: upbound-system
+spec:
+  forProvider:
+    settings:
+      enabled: true
+      instructions: Keep replies short.

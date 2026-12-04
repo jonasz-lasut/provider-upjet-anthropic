@@ -1,0 +1,14 @@
+apiVersion: organization.anthropic.upbound.io/v1alpha1
+kind: RBACGroupMember
+metadata:
+  annotations:
+    meta.upbound.io/example-id: organization/v1alpha1/rbacgroupmember
+  labels:
+    testing.upbound.io/example-name: example_rbac_group_member
+  name: example-rbac-group-member
+spec:
+  forProvider:
+    rbacGroupIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example_rbac_group
+    userId: user_01WxYzAbCdEfGhJkMnPqRsTu

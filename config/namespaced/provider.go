@@ -1,16 +1,20 @@
-// SPDX-FileCopyrightText: 2026 The Crossplane Authors <https://crossplane.io>
+// SPDX-FileCopyrightText: 2026 Upbound Inc. <https://upbound.io>
 //
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: Apache-2.0
 
 package namespaced
 
-// Register one Configure function per API group package, for example:
-//
-//	import "github.com/upbound/provider-anthropic/config/namespaced/vpc"
-//
-//	func init() {
-//		ProviderConfiguration.AddConfig(vpc.Configure)
-//	}
-//
-// Keep this list identical to config/cluster/provider.go.
-func init() {}
+import (
+	"github.com/upbound/provider-anthropic/config/claudetag"
+	"github.com/upbound/provider-anthropic/config/managedagents"
+	"github.com/upbound/provider-anthropic/config/organization"
+)
+
+// The resource configuration does not depend on the scope, so both scopes
+// register the same Configure function of every API group package. Keep this
+// list identical in config/cluster/provider.go and config/namespaced/provider.go.
+func init() {
+	ProviderConfiguration.AddConfig(claudetag.Configure)
+	ProviderConfiguration.AddConfig(managedagents.Configure)
+	ProviderConfiguration.AddConfig(organization.Configure)
+}

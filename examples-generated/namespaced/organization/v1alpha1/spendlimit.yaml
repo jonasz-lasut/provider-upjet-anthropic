@@ -1,0 +1,16 @@
+apiVersion: organization.anthropic.m.upbound.io/v1alpha1
+kind: SpendLimit
+metadata:
+  annotations:
+    meta.upbound.io/example-id: organization/v1alpha1/spendlimit
+  labels:
+    testing.upbound.io/example-name: example_beta_spend_limit
+  name: example-beta-spend-limit
+  namespace: upbound-system
+spec:
+  forProvider:
+    amount: "50000"
+    period: monthly
+    scope:
+      user:
+        userId: user_01WxYzAbCdEfGhJkMnPqRsTu

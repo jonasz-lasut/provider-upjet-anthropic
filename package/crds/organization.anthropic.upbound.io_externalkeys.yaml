@@ -1,0 +1,492 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.23.0
+  name: externalkeys.organization.anthropic.upbound.io
+spec:
+  group: organization.anthropic.upbound.io
+  names:
+    categories:
+    - crossplane
+    - managed
+    - anthropic
+    kind: ExternalKey
+    listKind: ExternalKeyList
+    plural: externalkeys
+    singular: externalkey
+  scope: Cluster
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=='Synced')].status
+      name: SYNCED
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].status
+      name: READY
+      type: string
+    - jsonPath: .metadata.annotations.crossplane\.io/external-name
+      name: EXTERNAL-NAME
+      type: string
+    - jsonPath: .metadata.creationTimestamp
+      name: AGE
+      type: date
+    name: v1alpha1
+    schema:
+      openAPIV3Schema:
+        description: ExternalKey is the Schema for the ExternalKeys API. CMEK external
+          key config belonging to the caller's organization. Configs are organization-scoped.
+          Workspaces attach to a config; once any workspace references it, the provider
+          fields become effectively immutable (existing encrypted data needs the config
+          for decrypt).
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            description: ExternalKeySpec defines the desired state of ExternalKey
+            properties:
+              deletionPolicy:
+                default: Delete
+                description: |-
+                  DeletionPolicy specifies what will happen to the underlying external
+                  when this managed resource is deleted - either "Delete" or "Orphan" the
+                  external resource.
+                  This field is planned to be deprecated in favor of the ManagementPolicies
+                  field in a future release. Currently, both could be set independently and
+                  non-default values would be honored if the feature flag is enabled.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                enum:
+                - Orphan
+                - Delete
+                type: string
+              forProvider:
+                properties:
+                  displayName:
+                    description: |-
+                      friendly display name.
+                      Human-friendly display name.
+                    type: string
+                  geo:
+                    description: |-
+                      (String) Data residency geo. Only us is supported.
+                      Data residency geo. Only `us` is supported.
+
+                      It can be changed only while no workspace, active or archived, has this key as its `external_key_id`. After that the plan still shows an update, but the API refuses it and the apply fails.
+                      Available values: "us".
+                    type: string
+                  providerConfig:
+                    description: (Attributes) KMS provider identity and auth coordinates.
+                    properties:
+                      aws:
+                        description: (Attributes) (see below for nested schema)
+                        properties:
+                          kmsArn:
+                            description: |-
+                              Region key.
+                              Full ARN of the AWS KMS key. On Claude Platform on AWS, alias ARNs are rejected, and your organization's own key must be a single-Region key.
+                            type: string
+                          region:
+                            description: |-
+                              (String) AWS region. Derived from kms_arn if omitted.
+                              AWS region. Derived from `kms_arn` if omitted.
+                            type: string
+                        type: object
+                      azure:
+                        description: (Attributes) (see below for nested schema)
+                        properties:
+                          clientId:
+                            description: |-
+                              tenant app registration in the customer's directory.
+                              Azure AD application (client) ID. Omit to use Anthropic's multitenant app. Provide only if using a single-tenant app registration in the customer's directory.
+                            type: string
+                          keyName:
+                            description: |-
+                              (String) Name of the key within the vault.
+                              Name of the key within the vault.
+                            type: string
+                          tenantId:
+                            description: |-
+                              (String) Azure AD tenant ID.
+                              Azure AD tenant ID.
+                            type: string
+                          vaultUri:
+                            description: |-
+                              plane URI — https://{vault-name}.vault.azure.net or https://{hsm-name}.managedhsm.azure.net.
+                              Key Vault data-plane URI — `https://{vault-name}.vault.azure.net` or `https://{hsm-name}.managedhsm.azure.net`.
+                            type: string
+                        type: object
+                      gcp:
+                        description: (Attributes) (see below for nested schema)
+                        properties:
+                          keyName:
+                            description: |-
+                              (String) Name of the key within the vault.
+                              Full resource name of the Cloud KMS key.
+                            type: string
+                        type: object
+                    type: object
+                  userProfileId:
+                    description: |-
+                      (String) ID of a user profile to bind the key to. A user profile represents one of your customers: bind a customer's key to that customer's user profile. A key bound to a user profile can only be attached to a Workspace that has the same user profile, and the binding cannot be changed later. Omit this field only for your organization's own key, never a customer's. A key created without a user profile ID can't be attached to a Workspace that has a user profile, and you can't add one to the key later.
+                      ID of a user profile to bind the key to. A user profile represents one of your customers: bind a customer's key to that customer's user profile. A key bound to a user profile can only be attached to a Workspace that has the same user profile, and the binding cannot be changed later. Omit this field only for your organization's own key, never a customer's. A key created without a user profile ID can't be attached to a Workspace that has a user profile, and you can't add one to the key later.
+
+                      Changing it replaces the key, and the API refuses to delete a key that a workspace, active or archived, has as its `external_key_id`. For such a key the plan still shows a replacement, but the apply fails at the delete, and the key and the workspace stay as they are. For another user profile, declare another `anthropic_external_key` resource.
+                      Cannot be updated in place: changing it replaces (destroys and re-creates) the resource.
+                    type: string
+                type: object
+              initProvider:
+                description: |-
+                  THIS IS A BETA FIELD. It will be honored
+                  unless the Management Policies feature flag is disabled.
+                  InitProvider holds the same fields as ForProvider, with the exception
+                  of Identifier and other resource reference fields. The fields that are
+                  in InitProvider are merged into ForProvider when the resource is created.
+                  The same fields are also added to the terraform ignore_changes hook, to
+                  avoid updating them after creation. This is useful for fields that are
+                  required on creation, but we do not desire to update them after creation,
+                  for example because of an external controller is managing them, like an
+                  autoscaler.
+                properties:
+                  displayName:
+                    description: |-
+                      friendly display name.
+                      Human-friendly display name.
+                    type: string
+                  geo:
+                    description: |-
+                      (String) Data residency geo. Only us is supported.
+                      Data residency geo. Only `us` is supported.
+
+                      It can be changed only while no workspace, active or archived, has this key as its `external_key_id`. After that the plan still shows an update, but the API refuses it and the apply fails.
+                      Available values: "us".
+                    type: string
+                  providerConfig:
+                    description: (Attributes) KMS provider identity and auth coordinates.
+                    properties:
+                      aws:
+                        description: (Attributes) (see below for nested schema)
+                        properties:
+                          kmsArn:
+                            description: |-
+                              Region key.
+                              Full ARN of the AWS KMS key. On Claude Platform on AWS, alias ARNs are rejected, and your organization's own key must be a single-Region key.
+                            type: string
+                          region:
+                            description: |-
+                              (String) AWS region. Derived from kms_arn if omitted.
+                              AWS region. Derived from `kms_arn` if omitted.
+                            type: string
+                        type: object
+                      azure:
+                        description: (Attributes) (see below for nested schema)
+                        properties:
+                          clientId:
+                            description: |-
+                              tenant app registration in the customer's directory.
+                              Azure AD application (client) ID. Omit to use Anthropic's multitenant app. Provide only if using a single-tenant app registration in the customer's directory.
+                            type: string
+                          keyName:
+                            description: |-
+                              (String) Name of the key within the vault.
+                              Name of the key within the vault.
+                            type: string
+                          tenantId:
+                            description: |-
+                              (String) Azure AD tenant ID.
+                              Azure AD tenant ID.
+                            type: string
+                          vaultUri:
+                            description: |-
+                              plane URI — https://{vault-name}.vault.azure.net or https://{hsm-name}.managedhsm.azure.net.
+                              Key Vault data-plane URI — `https://{vault-name}.vault.azure.net` or `https://{hsm-name}.managedhsm.azure.net`.
+                            type: string
+                        type: object
+                      gcp:
+                        description: (Attributes) (see below for nested schema)
+                        properties:
+                          keyName:
+                            description: |-
+                              (String) Name of the key within the vault.
+                              Full resource name of the Cloud KMS key.
+                            type: string
+                        type: object
+                    type: object
+                  userProfileId:
+                    description: |-
+                      (String) ID of a user profile to bind the key to. A user profile represents one of your customers: bind a customer's key to that customer's user profile. A key bound to a user profile can only be attached to a Workspace that has the same user profile, and the binding cannot be changed later. Omit this field only for your organization's own key, never a customer's. A key created without a user profile ID can't be attached to a Workspace that has a user profile, and you can't add one to the key later.
+                      ID of a user profile to bind the key to. A user profile represents one of your customers: bind a customer's key to that customer's user profile. A key bound to a user profile can only be attached to a Workspace that has the same user profile, and the binding cannot be changed later. Omit this field only for your organization's own key, never a customer's. A key created without a user profile ID can't be attached to a Workspace that has a user profile, and you can't add one to the key later.
+
+                      Changing it replaces the key, and the API refuses to delete a key that a workspace, active or archived, has as its `external_key_id`. For such a key the plan still shows a replacement, but the apply fails at the delete, and the key and the workspace stay as they are. For another user profile, declare another `anthropic_external_key` resource.
+                      Cannot be updated in place: changing it replaces (destroys and re-creates) the resource.
+                    type: string
+                type: object
+              managementPolicies:
+                default:
+                - '*'
+                description: |-
+                  THIS IS A BETA FIELD. It is on by default but can be opted out
+                  through a Crossplane feature flag.
+                  ManagementPolicies specify the array of actions Crossplane is allowed to
+                  take on the managed and external resources.
+                  This field is planned to replace the DeletionPolicy field in a future
+                  release. Currently, both could be set independently and non-default
+                  values would be honored if the feature flag is enabled. If both are
+                  custom, the DeletionPolicy field will be ignored.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                  and this one: https://github.com/crossplane/crossplane/blob/444267e84783136daa93568b364a5f01228cacbe/design/one-pager-ignore-changes.md
+                items:
+                  description: |-
+                    A ManagementAction represents an action that the Crossplane controllers
+                    can take on an external resource.
+                  enum:
+                  - Observe
+                  - Create
+                  - Update
+                  - Delete
+                  - LateInitialize
+                  - '*'
+                  type: string
+                type: array
+              providerConfigRef:
+                default:
+                  name: default
+                description: |-
+                  ProviderConfigReference specifies how the provider that will be used to
+                  create, observe, update, and delete this managed resource should be
+                  configured.
+                properties:
+                  name:
+                    description: Name of the referenced object.
+                    type: string
+                  policy:
+                    description: Policies for referencing.
+                    properties:
+                      resolution:
+                        default: Required
+                        description: |-
+                          Resolution specifies whether resolution of this reference is required.
+                          The default is 'Required', which means the reconcile will fail if the
+                          reference cannot be resolved. 'Optional' means this reference will be
+                          a no-op if it cannot be resolved.
+                        enum:
+                        - Required
+                        - Optional
+                        type: string
+                      resolve:
+                        description: |-
+                          Resolve specifies when this reference should be resolved. The default
+                          is 'IfNotPresent', which will attempt to resolve the reference only when
+                          the corresponding field is not present. Use 'Always' to resolve the
+                          reference on every reconcile.
+                        enum:
+                        - Always
+                        - IfNotPresent
+                        type: string
+                    type: object
+                required:
+                - name
+                type: object
+              writeConnectionSecretToRef:
+                description: |-
+                  WriteConnectionSecretToReference specifies the namespace and name of a
+                  Secret to which any connection details for this managed resource should
+                  be written. Connection details frequently include the endpoint, username,
+                  and password required to connect to the managed resource.
+                properties:
+                  name:
+                    description: Name of the secret.
+                    type: string
+                  namespace:
+                    description: Namespace of the secret.
+                    type: string
+                required:
+                - name
+                - namespace
+                type: object
+            required:
+            - forProvider
+            type: object
+            x-kubernetes-validations:
+            - message: spec.forProvider.providerConfig is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.providerConfig)
+                || (has(self.initProvider) && has(self.initProvider.providerConfig))'
+          status:
+            description: ExternalKeyStatus defines the observed state of ExternalKey.
+            properties:
+              atProvider:
+                properties:
+                  attachment:
+                    description: |-
+                      (String) Whether any workspace uses this config to encrypt its data — counting live and archived workspaces (an archived workspace's data remains encrypted under the config), excluding deleted ones. Only an attached config is used by the encryption path; an unattached config is inert and can be deleted.
+                      Available values: "attached", "unattached".
+                      Whether any workspace uses this config to encrypt its data — counting live and archived workspaces (an archived workspace's data remains encrypted under the config), excluding deleted ones. Only an attached config is used by the encryption path; an `unattached` config is inert and can be deleted.
+                      Available values: "attached", "unattached".
+                    type: string
+                  createdAt:
+                    description: (String)
+                    type: string
+                  displayName:
+                    description: |-
+                      friendly display name.
+                      Human-friendly display name.
+                    type: string
+                  geo:
+                    description: |-
+                      (String) Data residency geo. Only us is supported.
+                      Data residency geo. Only `us` is supported.
+
+                      It can be changed only while no workspace, active or archived, has this key as its `external_key_id`. After that the plan still shows an update, but the API refuses it and the apply fails.
+                      Available values: "us".
+                    type: string
+                  id:
+                    description: '(String) Identifier of the external key config:
+                      a tagged ID prefixed ekey_, or, on Claude Platform on AWS, an
+                      AWS KMS key''s ARN.'
+                    type: string
+                  providerConfig:
+                    description: (Attributes) KMS provider identity and auth coordinates.
+                    properties:
+                      aws:
+                        description: (Attributes) (see below for nested schema)
+                        properties:
+                          kmsArn:
+                            description: |-
+                              Region key.
+                              Full ARN of the AWS KMS key. On Claude Platform on AWS, alias ARNs are rejected, and your organization's own key must be a single-Region key.
+                            type: string
+                          region:
+                            description: |-
+                              (String) AWS region. Derived from kms_arn if omitted.
+                              AWS region. Derived from `kms_arn` if omitted.
+                            type: string
+                        type: object
+                      azure:
+                        description: (Attributes) (see below for nested schema)
+                        properties:
+                          clientId:
+                            description: |-
+                              tenant app registration in the customer's directory.
+                              Azure AD application (client) ID. Omit to use Anthropic's multitenant app. Provide only if using a single-tenant app registration in the customer's directory.
+                            type: string
+                          keyName:
+                            description: |-
+                              (String) Name of the key within the vault.
+                              Name of the key within the vault.
+                            type: string
+                          tenantId:
+                            description: |-
+                              (String) Azure AD tenant ID.
+                              Azure AD tenant ID.
+                            type: string
+                          vaultUri:
+                            description: |-
+                              plane URI — https://{vault-name}.vault.azure.net or https://{hsm-name}.managedhsm.azure.net.
+                              Key Vault data-plane URI — `https://{vault-name}.vault.azure.net` or `https://{hsm-name}.managedhsm.azure.net`.
+                            type: string
+                        type: object
+                      gcp:
+                        description: (Attributes) (see below for nested schema)
+                        properties:
+                          keyName:
+                            description: |-
+                              (String) Name of the key within the vault.
+                              Full resource name of the Cloud KMS key.
+                            type: string
+                        type: object
+                    type: object
+                  updatedAt:
+                    description: (String)
+                    type: string
+                  userProfileId:
+                    description: |-
+                      (String) ID of a user profile to bind the key to. A user profile represents one of your customers: bind a customer's key to that customer's user profile. A key bound to a user profile can only be attached to a Workspace that has the same user profile, and the binding cannot be changed later. Omit this field only for your organization's own key, never a customer's. A key created without a user profile ID can't be attached to a Workspace that has a user profile, and you can't add one to the key later.
+                      ID of a user profile to bind the key to. A user profile represents one of your customers: bind a customer's key to that customer's user profile. A key bound to a user profile can only be attached to a Workspace that has the same user profile, and the binding cannot be changed later. Omit this field only for your organization's own key, never a customer's. A key created without a user profile ID can't be attached to a Workspace that has a user profile, and you can't add one to the key later.
+
+                      Changing it replaces the key, and the API refuses to delete a key that a workspace, active or archived, has as its `external_key_id`. For such a key the plan still shows a replacement, but the apply fails at the delete, and the key and the workspace stay as they are. For another user profile, declare another `anthropic_external_key` resource.
+                      Cannot be updated in place: changing it replaces (destroys and re-creates) the resource.
+                    type: string
+                type: object
+              conditions:
+                description: Conditions of the resource.
+                items:
+                  description: A Condition that may apply to a resource.
+                  properties:
+                    lastTransitionTime:
+                      description: |-
+                        LastTransitionTime is the last time this condition transitioned from one
+                        status to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: |-
+                        A Message containing details about this condition's last transition from
+                        one status to another, if any.
+                      type: string
+                    observedGeneration:
+                      description: |-
+                        ObservedGeneration represents the .metadata.generation that the condition was set based upon.
+                        For instance, if .metadata.generation is currently 12, but the .status.conditions[x].observedGeneration is 9, the condition is out of date
+                        with respect to the current state of the instance.
+                      format: int64
+                      type: integer
+                    reason:
+                      description: A Reason for this condition's last transition from
+                        one status to another.
+                      type: string
+                    status:
+                      description: Status of this condition; is it currently True,
+                        False, or Unknown?
+                      type: string
+                    type:
+                      description: |-
+                        Type of this condition. At most one of each condition type may apply to
+                        a resource at any point in time.
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+                x-kubernetes-list-map-keys:
+                - type
+                x-kubernetes-list-type: map
+              lastHandledReconcileAt:
+                description: |-
+                  LastHandledReconcileAt holds the value of the most recent
+                  reconcile-requested-at annotation token that the controller has
+                  processed. Users can compare this to the annotation to determine
+                  whether a reconcile request has been handled.
+                type: string
+              observedGeneration:
+                description: |-
+                  ObservedGeneration is the latest metadata.generation
+                  which resulted in either a ready state, or stalled due to error
+                  it can not recover from without human intervention.
+                format: int64
+                type: integer
+            type: object
+        required:
+        - spec
+        type: object
+    served: true
+    storage: true
+    subresources:
+      status: {}

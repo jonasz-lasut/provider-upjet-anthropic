@@ -1,0 +1,14 @@
+apiVersion: organization.anthropic.m.upbound.io/v1alpha1
+kind: TelemetryDestination
+metadata:
+  annotations:
+    meta.upbound.io/example-id: organization/v1alpha1/telemetrydestination
+  labels:
+    testing.upbound.io/example-name: example_beta_telemetry_destination
+  name: example-beta-telemetry-destination
+  namespace: upbound-system
+spec:
+  forProvider:
+    endpointUrl: https://gateway.example.com
+    workspaces:
+      all: {}

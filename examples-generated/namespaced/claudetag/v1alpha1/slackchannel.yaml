@@ -1,0 +1,19 @@
+apiVersion: claudetag.anthropic.m.upbound.io/v1alpha1
+kind: SlackChannel
+metadata:
+  annotations:
+    meta.upbound.io/example-id: claudetag/v1alpha1/slackchannel
+  labels:
+    testing.upbound.io/example-name: example_beta_claude_tag_slack_channel
+  name: example-beta-claude-tag-slack-channel
+  namespace: upbound-system
+spec:
+  forProvider:
+    settings:
+      enabled: true
+      instructions: Keep replies short.
+    slack:
+      channelId: C0456EFGH
+      workspaceIdSelector:
+        matchLabels:
+          testing.upbound.io/example-name: example

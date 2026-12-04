@@ -1,0 +1,12 @@
+apiVersion: managedagents.anthropic.m.upbound.io/v1alpha1
+kind: Tunnel
+metadata:
+  annotations:
+    meta.upbound.io/example-id: managedagents/v1alpha1/tunnel
+  labels:
+    testing.upbound.io/example-name: example_beta_tunnel
+  name: example-beta-tunnel
+  namespace: upbound-system
+spec:
+  forProvider:
+    displayName: Internal MCP servers

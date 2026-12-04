@@ -1,0 +1,16 @@
+apiVersion: organization.anthropic.m.upbound.io/v1alpha1
+kind: Workspace
+metadata:
+  annotations:
+    meta.upbound.io/example-id: organization/v1alpha1/workspace
+  labels:
+    testing.upbound.io/example-name: example_workspace
+  name: example-workspace
+  namespace: upbound-system
+spec:
+  forProvider:
+    displayColor: '#6C5BB9'
+    name: Workspace Name
+    tags:
+      env: prod
+      team: platform

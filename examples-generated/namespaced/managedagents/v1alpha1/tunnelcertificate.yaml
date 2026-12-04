@@ -1,0 +1,15 @@
+apiVersion: managedagents.anthropic.m.upbound.io/v1alpha1
+kind: TunnelCertificate
+metadata:
+  annotations:
+    meta.upbound.io/example-id: managedagents/v1alpha1/tunnelcertificate
+  labels:
+    testing.upbound.io/example-name: example_beta_tunnel_certificate
+  name: example-beta-tunnel-certificate
+  namespace: upbound-system
+spec:
+  forProvider:
+    caCertificatePem: ${var.tunnel_ca_pem}
+    tunnelIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example_beta_tunnel

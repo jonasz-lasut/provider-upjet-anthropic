@@ -1,0 +1,30 @@
+apiVersion: organization.anthropic.m.upbound.io/v1alpha1
+kind: FederationRule
+metadata:
+  annotations:
+    meta.upbound.io/example-id: organization/v1alpha1/federationrule
+  labels:
+    testing.upbound.io/example-name: example_federation_rule
+  name: example-federation-rule
+  namespace: upbound-system
+spec:
+  forProvider:
+    issuerIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+    match:
+      claims:
+        event_name: push
+        ref: refs/heads/main
+        repository_id: "123456789"
+        repository_owner_id: "987654321"
+    name: prod-deploy-pipeline
+    oauthScope: workspace:developer
+    target:
+      serviceAccount:
+        serviceAccountIdSelector:
+          matchLabels:
+            testing.upbound.io/example-name: example
+    workspaceIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example

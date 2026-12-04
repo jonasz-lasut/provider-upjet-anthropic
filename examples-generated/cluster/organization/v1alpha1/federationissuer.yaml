@@ -1,0 +1,12 @@
+apiVersion: organization.anthropic.upbound.io/v1alpha1
+kind: FederationIssuer
+metadata:
+  annotations:
+    meta.upbound.io/example-id: organization/v1alpha1/federationissuer
+  labels:
+    testing.upbound.io/example-name: example_federation_issuer
+  name: example-federation-issuer
+spec:
+  forProvider:
+    issuerUrl: https://token.actions.githubusercontent.com
+    name: github-actions

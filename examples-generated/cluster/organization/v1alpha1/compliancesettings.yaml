@@ -1,0 +1,11 @@
+apiVersion: organization.anthropic.upbound.io/v1alpha1
+kind: ComplianceSettings
+metadata:
+  annotations:
+    meta.upbound.io/example-id: organization/v1alpha1/compliancesettings
+  labels:
+    testing.upbound.io/example-name: example_compliance_settings
+  name: example-compliance-settings
+spec:
+  forProvider:
+    state: enabled
