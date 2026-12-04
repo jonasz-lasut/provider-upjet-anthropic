@@ -5,6 +5,7 @@ kind: SpendLimit
 metadata:
   annotations:
     meta.upbound.io/example-id: organization/v1alpha1/spendlimit
+    upjet.upbound.io/manual-intervention: "Needs spend limits through the Admin API enabled for the organization: without it the API answers 403."
   labels:
     testing.upbound.io/example-name: organization-v1alpha1-spendlimit
   name: example-spend-limit
@@ -28,6 +29,7 @@ kind: Workspace
 metadata:
   annotations:
     meta.upbound.io/example-id: organization/v1alpha1/spendlimit
+    upjet.upbound.io/manual-intervention: "Needs spend limits through the Admin API enabled for the organization: without it the API answers 403."
   labels:
     testing.upbound.io/example-name: organization-v1alpha1-spendlimit
   name: crossplane-example-limit-workspace
