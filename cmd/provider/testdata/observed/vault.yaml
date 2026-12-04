@@ -1,0 +1,27 @@
+apiVersion: managedagents.anthropic.upbound.io/v1alpha1
+kind: Vault
+metadata:
+  annotations:
+    crossplane.io/external-name: vlt_01Example000000000000008
+  name: example-vault
+spec:
+  deletionPolicy: Delete
+  forProvider:
+    deletionProtection: false
+    displayName: example-vault
+    metadata:
+      example: "true"
+  initProvider: {}
+  managementPolicies:
+    - '*'
+  providerConfigRef:
+    name: default
+status:
+  atProvider:
+    createdAt: "2026-12-04T13:42:25.390084Z"
+    deletionProtection: false
+    displayName: example-vault
+    id: vlt_01Example000000000000008
+    metadata:
+      example: "true"
+    updatedAt: "2026-12-04T13:42:25.390084Z"

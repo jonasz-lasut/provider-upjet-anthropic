@@ -1,0 +1,46 @@
+apiVersion: managedagents.anthropic.upbound.io/v1alpha1
+kind: Environment
+metadata:
+  annotations:
+    crossplane.io/external-name: env_01Example000000000000004
+  name: example-environment
+spec:
+  deletionPolicy: Delete
+  forProvider:
+    config:
+      cloud:
+        networking:
+          unrestricted: {}
+        packages:
+          pip:
+            - requests
+    deletionProtection: false
+    description: Example environment for E2E testing.
+    metadata:
+      example: "true"
+    name: example-environment
+    scope: organization
+  initProvider: {}
+  managementPolicies:
+    - '*'
+  providerConfigRef:
+    name: default
+status:
+  atProvider:
+    config:
+      cloud:
+        networking:
+          unrestricted: {}
+        packages:
+          pip:
+            - requests
+          type: packages
+    createdAt: "2026-12-04T13:42:25.513702Z"
+    deletionProtection: false
+    description: Example environment for E2E testing.
+    id: env_01Example000000000000004
+    metadata:
+      example: "true"
+    name: example-environment
+    scope: organization
+    updatedAt: "2026-12-04T13:42:25.513702Z"

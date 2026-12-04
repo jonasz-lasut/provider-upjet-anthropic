@@ -1,0 +1,80 @@
+apiVersion: managedagents.anthropic.upbound.io/v1alpha1
+kind: Skill
+metadata:
+  annotations:
+    crossplane.io/external-name: skill_01Example000000000000007
+  name: pdf-processing
+spec:
+  deletionPolicy: Delete
+  forProvider:
+    deletionProtection: false
+    displayName: Example PDF Processing Skill
+    file:
+      - content: |
+          ---
+          name: pdf-processing
+          description: Extracts text and tables from PDF files, fills forms, and merges documents. Use when working with PDF files or when the user mentions PDFs, forms, or document extraction.
+          ---
+
+          # PDF Processing
+
+          ## Quick start
+
+          Extract text with pdfplumber:
+          ```python
+          import pdfplumber
+          with pdfplumber.open("file.pdf") as pdf:
+              text = pdf.pages[0].extract_text()
+          ```
+
+          ## Advanced features
+
+          **Form filling**: See [FORMS.md](FORMS.md) for complete guide
+        path: pdf-processing/SKILL.md
+      - content: |
+          # Forms
+
+          Fill a form field by name with pypdf, then write the result to a new file.
+        path: pdf-processing/FORMS.md
+  initProvider: {}
+  managementPolicies:
+    - '*'
+  providerConfigRef:
+    name: default
+status:
+  atProvider:
+    createdAt: "2026-12-04T13:42:26.155533Z"
+    deletionProtection: false
+    displayName: Example PDF Processing Skill
+    file:
+      - content: |
+          ---
+          name: pdf-processing
+          description: Extracts text and tables from PDF files, fills forms, and merges documents. Use when working with PDF files or when the user mentions PDFs, forms, or document extraction.
+          ---
+
+          # PDF Processing
+
+          ## Quick start
+
+          Extract text with pdfplumber:
+          ```python
+          import pdfplumber
+          with pdfplumber.open("file.pdf") as pdf:
+              text = pdf.pages[0].extract_text()
+          ```
+
+          ## Advanced features
+
+          **Form filling**: See [FORMS.md](FORMS.md) for complete guide
+        path: pdf-processing/SKILL.md
+      - content: |
+          # Forms
+
+          Fill a form field by name with pypdf, then write the result to a new file.
+        path: pdf-processing/FORMS.md
+    id: skill_01Example000000000000007
+    latestVersionId: skver_0113ffaigNuLWuy8rEC56oTr
+    source: custom
+    type: skill
+    updatedAt: "2026-12-04T13:42:26.155533Z"

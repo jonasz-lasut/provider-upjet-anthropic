@@ -1,0 +1,29 @@
+apiVersion: managedagents.anthropic.upbound.io/v1alpha1
+kind: MemoryStore
+metadata:
+  annotations:
+    crossplane.io/external-name: memstore_01Example000000000000005
+  name: example-memorystore
+spec:
+  deletionPolicy: Delete
+  forProvider:
+    deletionProtection: false
+    description: Example memory store for E2E testing.
+    metadata:
+      example: "true"
+    name: example-memorystore
+  initProvider: {}
+  managementPolicies:
+    - '*'
+  providerConfigRef:
+    name: default
+status:
+  atProvider:
+    createdAt: "2026-12-04T13:42:25.477862Z"
+    deletionProtection: false
+    description: Example memory store for E2E testing.
+    id: memstore_01Example000000000000005
+    metadata:
+      example: "true"
+    name: example-memorystore
+    updatedAt: "2026-12-04T13:42:25.477862Z"

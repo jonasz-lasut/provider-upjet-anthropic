@@ -1,0 +1,60 @@
+apiVersion: managedagents.anthropic.upbound.io/v1alpha1
+kind: Agent
+metadata:
+  annotations:
+    crossplane.io/external-name: agent_01Example000000000000002
+  name: example-agent-coordinator
+spec:
+  deletionPolicy: Delete
+  forProvider:
+    deletionProtection: false
+    description: Example coordinator agent for multiagent E2E testing.
+    metadata:
+      example: "true"
+    model:
+      id: claude-opus-5-5
+    multiagent:
+      coordinator:
+        agents:
+          - agent:
+              id: agent_01Example000000000000003
+              idRef:
+                name: example-agent-worker
+          - self: {}
+    name: example-agent-coordinator
+    tools:
+      - agentToolset20260401: {}
+  initProvider: {}
+  managementPolicies:
+    - '*'
+  providerConfigRef:
+    name: default
+status:
+  atProvider:
+    createdAt: "2026-12-04T13:42:28.610249Z"
+    deletionProtection: false
+    description: Example coordinator agent for multiagent E2E testing.
+    executionIdentity:
+      serviceAccount: {}
+    id: agent_01Example000000000000002
+    metadata:
+      example: "true"
+    model:
+      effort: medium
+      id: claude-opus-5-5
+      speed: standard
+    multiagent:
+      coordinator:
+        agents:
+          - agent:
+              id: agent_01Example000000000000003
+              version: 1
+          - self: {}
+    name: example-agent-coordinator
+    tools:
+      - agentToolset20260401:
+          defaultConfig:
+            enabled: true
+            permissionPolicy: always_allow
+    updatedAt: "2026-12-04T13:42:28.610249Z"
+    version: 1

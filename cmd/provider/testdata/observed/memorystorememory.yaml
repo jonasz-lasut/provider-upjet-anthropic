@@ -1,0 +1,35 @@
+apiVersion: managedagents.anthropic.upbound.io/v1alpha1
+kind: MemoryStoreMemory
+metadata:
+  annotations:
+    crossplane.io/external-name: mem_01Example000000000000006
+  name: example-memorystorememory
+spec:
+  deletionPolicy: Delete
+  forProvider:
+    content: |
+      Example memory content for E2E testing.
+    memoryStoreId: memstore_01Example000000000000005
+    memoryStoreIdRef:
+      name: example-memorystore
+    memoryStoreIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: managedagents-v1alpha1-memorystorememory
+    path: /projects/example/notes.md
+  initProvider: {}
+  managementPolicies:
+    - '*'
+  providerConfigRef:
+    name: default
+status:
+  atProvider:
+    content: |
+      Example memory content for E2E testing.
+    contentSha256: 9a3b0d78ff96550b22c5a01c29cea1d969045dbd2e2664033691980360e64217
+    contentSizeBytes: 40
+    createdAt: "2026-12-04T13:42:26.517029Z"
+    id: mem_01Example000000000000006
+    memoryStoreId: memstore_01Example000000000000005
+    memoryVersionId: memver_01W2FYpEJq35nkbxnYD5EbG7
+    path: /projects/example/notes.md
+    updatedAt: "2026-12-04T13:42:26.517029Z"
