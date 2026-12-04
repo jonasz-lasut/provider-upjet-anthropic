@@ -25,6 +25,7 @@ const (
 	exampleOrganizationID     = "00000000-0000-0000-0000-000000000000"
 	exampleAPIKey             = "example-api-key"
 	exampleAuthToken          = "example-auth-token"
+	credentialsKey            = "credentials"
 )
 
 func TestResolveNamespacedSpec(t *testing.T) {
@@ -45,7 +46,7 @@ func TestResolveNamespacedSpec(t *testing.T) {
 						Source: xpv2.CredentialsSourceSecret,
 						SecretRef: &xpv2.LocalSecretKeySelector{
 							LocalSecretReference: xpv2.LocalSecretReference{Name: "creds"},
-							Key:                  "credentials",
+							Key:                  credentialsKey,
 						},
 					},
 				},
@@ -56,7 +57,7 @@ func TestResolveNamespacedSpec(t *testing.T) {
 					CommonCredentialSelectors: xpv2.CommonCredentialSelectors{
 						SecretRef: &xpv2.SecretKeySelector{
 							SecretReference: xpv2.SecretReference{Name: "creds", Namespace: exampleNamespace},
-							Key:             "credentials",
+							Key:             credentialsKey,
 						},
 					},
 				},
@@ -268,7 +269,7 @@ func TestResolveModern(t *testing.T) {
 							CommonCredentialSelectors: xpv2.CommonCredentialSelectors{
 								SecretRef: &xpv2.SecretKeySelector{
 									SecretReference: xpv2.SecretReference{Name: clusterSecret, Namespace: "crossplane-system"},
-									Key:             "credentials",
+									Key:             credentialsKey,
 								},
 							},
 						},
@@ -281,7 +282,7 @@ func TestResolveModern(t *testing.T) {
 							Source: xpv2.CredentialsSourceSecret,
 							SecretRef: &xpv2.LocalSecretKeySelector{
 								LocalSecretReference: xpv2.LocalSecretReference{Name: namespacedSecret},
-								Key:                  "credentials",
+								Key:                  credentialsKey,
 							},
 						},
 					},

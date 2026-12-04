@@ -51,7 +51,7 @@ func TerraformSetupBuilder(sdkProvider *schema.Provider, fwProvider fwprovider.P
 	return func(ctx context.Context, client client.Client, mg resource.Managed) (terraform.Setup, error) {
 		pcSpec, err := resolveProviderConfig(ctx, client, mg)
 		if err != nil {
-			return terraform.Setup{}, errors.Wrap(err, "cannot resolve provider config")
+			return terraform.Setup{}, errors.Wrap(err, errResolveProviderConfig)
 		}
 
 		creds, err := extractCredentials(ctx, client, pcSpec.Credentials)
