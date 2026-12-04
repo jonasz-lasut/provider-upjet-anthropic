@@ -234,6 +234,36 @@ CROSSPLANE_NAMESPACE = upbound-system
 -include build/makelib/local.xpkg.mk
 -include build/makelib/controlplane.mk
 
+# The Kind cluster signs ServiceAccount tokens with a keypair kept outside the
+# cluster, so its OIDC issuer and JWKS are the same after every recreation and
+# an Anthropic federation issuer registered once keeps trusting the provider
+# (see "Workload identity federation" in the README). The private key can mint
+# tokens the organization trusts: it's gitignored.
+KIND_SA_KEY_DIR ?= cluster/local/pki
+KIND_CONFIG_TEMPLATE ?= cluster/local/kind.yaml
+
+$(KIND_SA_KEY_DIR)/sa.key:
+	@$(INFO) generating the Kind ServiceAccount signing key in $(KIND_SA_KEY_DIR)
+	@mkdir -p $(KIND_SA_KEY_DIR)
+	@openssl genrsa -out $@ 2048 2>/dev/null
+	@chmod 600 $@
+	@$(OK) generating the Kind ServiceAccount signing key in $(KIND_SA_KEY_DIR)
+
+$(KIND_SA_KEY_DIR)/sa.pub: $(KIND_SA_KEY_DIR)/sa.key
+	@openssl rsa -in $< -pubout -out $@ 2>/dev/null
+
+# Runs before the controlplane.up of the build submodule, which creates a
+# cluster only when none exists and so only installs Crossplane.
+kind.up: $(KIND) $(KIND_SA_KEY_DIR)/sa.pub
+	@$(KIND) get kubeconfig --name $(KIND_CLUSTER_NAME) >/dev/null 2>&1 || { \
+		$(INFO) creating Kind cluster $(KIND_CLUSTER_NAME) with the persistent signing keypair; \
+		mkdir -p $(WORK_DIR); \
+		sed "s|__PKI_DIR__|$(abspath $(KIND_SA_KEY_DIR))|g" $(KIND_CONFIG_TEMPLATE) > $(WORK_DIR)/kind.yaml; \
+		$(KIND) create cluster --name=$(KIND_CLUSTER_NAME) --config $(WORK_DIR)/kind.yaml; \
+	}
+
+controlplane.up: kind.up
+
 # This target requires the following environment variables to be set:
 # - UPTEST_EXAMPLE_LIST, a comma-separated list of examples to test
 # - UPTEST_ORGANIZATION_ID (optional), UUID of the organization the credentials must belong to
@@ -326,7 +356,7 @@ example-lint: $(KUBECTL_VALIDATE)
 	rm -rf "$$tmpdir"; \
 	[ "$$failed" -eq 0 ] && $(OK) linted example manifests || $(FAIL)
 
-.PHONY: cobertura submodules fallthrough run crds.clean schema-version-diff example-lint
+.PHONY: cobertura submodules fallthrough run crds.clean schema-version-diff example-lint kind.up
 
 # ====================================================================================
 # Special Targets

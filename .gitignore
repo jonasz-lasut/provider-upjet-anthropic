@@ -3,6 +3,8 @@
 /_output
 # upstream Terraform provider source, extracted by `make provider-source`
 /xpprovider
+# ServiceAccount signing keypair of the local Kind cluster
+/cluster/local/pki/
 cover.out
 /vendor
 /.vendor-new

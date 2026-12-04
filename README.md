@@ -68,6 +68,15 @@ shows one way to provide it: a ConfigMap with the profile, a projected
 ServiceAccount token the profile points at, and a writable directory for the
 access token the SDK caches.
 
+The organization has to trust the cluster first. That takes a federation issuer
+for the cluster's OIDC issuer, with inline keys from
+`kubectl get --raw /openid/v1/jwks` when Anthropic can't reach the cluster, and
+a federation rule whose subject matches the provider's ServiceAccount
+(`system:serviceaccount:<namespace>:provider-anthropic-*`) and whose audience
+is the one of the projected token. A rule with the `org:admin` scope, which the
+service account and federation kinds need, can only be created in the Claude
+Console, under Workload identity.
+
 ## Behavior to know about
 
 - `deletionProtection` defaults to `true` on the kinds that have it, and the
@@ -100,6 +109,13 @@ The Terraform provider keeps its constructor in an `internal` package.
 gitignored `xpprovider/` directory and adds a small package that re-exports the
 constructor; `go.mod` replaces the upstream module with that directory. Every
 target that compiles Go runs it first.
+
+`make local-deploy` and `make e2e` create the kind cluster with a
+ServiceAccount signing keypair kept in the gitignored `cluster/local/pki/` and
+generated on first use. The cluster's OIDC issuer and keys are then the same
+after `make controlplane.down`, so a federation issuer registered for them
+keeps working. The private key can mint tokens the organization trusts: don't
+share it.
 
 ### Planning changes offline
 
