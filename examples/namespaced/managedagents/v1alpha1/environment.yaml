@@ -1,0 +1,23 @@
+apiVersion: managedagents.anthropic.m.upbound.io/v1alpha1
+kind: Environment
+metadata:
+  annotations:
+    meta.upbound.io/example-id: managedagents/v1alpha1/environment
+  labels:
+    testing.upbound.io/example-name: managedagents-v1alpha1-environment
+  name: example-environment
+  namespace: upbound-system
+spec:
+  forProvider:
+    config:
+      cloud:
+        networking:
+          unrestricted: {}
+        packages:
+          pip:
+            - requests
+    deletionProtection: false
+    description: Example environment for E2E testing.
+    metadata:
+      example: "true"
+    name: example-environment

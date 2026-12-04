@@ -1,0 +1,46 @@
+apiVersion: managedagents.anthropic.upbound.io/v1alpha1
+kind: Agent
+metadata:
+  annotations:
+    meta.upbound.io/example-id: managedagents/v1alpha1/agent-multiagent
+  labels:
+    testing.upbound.io/example-name: managedagents-v1alpha1-agent-multiagent
+  name: example-agent-coordinator
+spec:
+  forProvider:
+    deletionProtection: false
+    description: Example coordinator agent for multiagent E2E testing.
+    metadata:
+      example: "true"
+    model:
+      id: claude-opus-5-5
+    multiagent:
+      coordinator:
+        agents:
+          - agent:
+              idRef:
+                name: example-agent-worker
+          - self: {}
+    name: example-agent-coordinator
+    tools:
+      - agentToolset20260401: {}
+---
+apiVersion: managedagents.anthropic.upbound.io/v1alpha1
+kind: Agent
+metadata:
+  annotations:
+    meta.upbound.io/example-id: managedagents/v1alpha1/agent-multiagent
+  labels:
+    testing.upbound.io/example-name: managedagents-v1alpha1-agent-multiagent
+  name: example-agent-worker
+spec:
+  forProvider:
+    deletionProtection: false
+    description: Example worker agent spawned by the coordinator roster.
+    metadata:
+      example: "true"
+    model:
+      id: claude-opus-5-5
+    name: example-agent-worker
+    tools:
+      - agentToolset20260401: {}

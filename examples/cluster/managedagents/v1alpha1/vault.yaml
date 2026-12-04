@@ -1,0 +1,14 @@
+apiVersion: managedagents.anthropic.upbound.io/v1alpha1
+kind: Vault
+metadata:
+  annotations:
+    meta.upbound.io/example-id: managedagents/v1alpha1/vault
+  labels:
+    testing.upbound.io/example-name: managedagents-v1alpha1-vault
+  name: example-vault
+spec:
+  forProvider:
+    deletionProtection: false
+    displayName: example-vault
+    metadata:
+      example: "true"

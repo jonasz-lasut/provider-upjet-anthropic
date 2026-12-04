@@ -1,0 +1,21 @@
+apiVersion: organization.anthropic.upbound.io/v1alpha1
+kind: Workspace
+metadata:
+  annotations:
+    meta.upbound.io/example-id: organization/v1alpha1/workspace
+  labels:
+    testing.upbound.io/example-name: organization-v1alpha1-workspace
+  name: crossplane-example-workspace
+spec:
+  forProvider:
+    dataResidency:
+      allowedInferenceGeos:
+        - unrestricted
+      defaultInferenceGeo: global
+      workspaceGeo: us
+    deletionProtection: false
+    name: crossplane-example-workspace
+    tags:
+      example: "true"
+  providerConfigRef:
+    name: admin

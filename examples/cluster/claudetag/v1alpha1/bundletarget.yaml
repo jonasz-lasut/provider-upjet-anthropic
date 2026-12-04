@@ -1,0 +1,61 @@
+# Claude Tag needs an Enterprise Admin API key with the Claude Tag scopes.
+apiVersion: claudetag.anthropic.upbound.io/v1alpha1
+kind: BundleTarget
+metadata:
+  annotations:
+    meta.upbound.io/example-id: claudetag/v1alpha1/bundletarget
+    upjet.upbound.io/manual-intervention: "Needs a Claude Enterprise organization with a connected Slack workspace; replace the Slack IDs and apply by hand."
+  labels:
+    testing.upbound.io/example-name: claudetag-v1alpha1-bundletarget
+  name: example-bundle-target
+spec:
+  forProvider:
+    bundleId: capp_011CZkZjLP1cWxj5EtMmdgbq
+    slackChannelIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: claudetag-v1alpha1-bundletarget
+    type: slack_channel
+  providerConfigRef:
+    name: enterprise-admin
+---
+apiVersion: claudetag.anthropic.upbound.io/v1alpha1
+kind: SlackChannel
+metadata:
+  annotations:
+    meta.upbound.io/example-id: claudetag/v1alpha1/bundletarget
+    upjet.upbound.io/manual-intervention: "Needs a Claude Enterprise organization with a connected Slack workspace; replace the Slack IDs and apply by hand."
+  labels:
+    testing.upbound.io/example-name: claudetag-v1alpha1-bundletarget
+  name: example-target-slack-channel
+spec:
+  forProvider:
+    deletionProtection: false
+    settings:
+      enabled: true
+      instructions: Keep replies short.
+      replyMode: mention_only
+    slack:
+      channelId: C0456EFGH
+      workspaceIdSelector:
+        matchLabels:
+          testing.upbound.io/example-name: claudetag-v1alpha1-bundletarget
+  providerConfigRef:
+    name: enterprise-admin
+---
+apiVersion: claudetag.anthropic.upbound.io/v1alpha1
+kind: SlackWorkspace
+metadata:
+  annotations:
+    meta.upbound.io/example-id: claudetag/v1alpha1/bundletarget
+    crossplane.io/external-name: T0123ABCD
+    upjet.upbound.io/manual-intervention: "Needs a Claude Enterprise organization with a connected Slack workspace; replace the Slack IDs and apply by hand."
+  labels:
+    testing.upbound.io/example-name: claudetag-v1alpha1-bundletarget
+  name: example-target-slack-workspace
+spec:
+  forProvider:
+    settings:
+      enabled: true
+      instructions: Keep replies short.
+  providerConfigRef:
+    name: enterprise-admin

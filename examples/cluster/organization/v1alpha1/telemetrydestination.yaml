@@ -1,0 +1,34 @@
+apiVersion: organization.anthropic.upbound.io/v1alpha1
+kind: TelemetryDestination
+metadata:
+  annotations:
+    meta.upbound.io/example-id: organization/v1alpha1/telemetrydestination
+  labels:
+    testing.upbound.io/example-name: organization-v1alpha1-telemetrydestination
+  name: example-telemetry-destination
+spec:
+  forProvider:
+    displayName: example-telemetry-destination
+    endpointUrl: https://otel.example.com
+    # Every key of the Secret becomes a request header.
+    headersWoSecretRef:
+      name: example-telemetry-destination-headers
+      namespace: upbound-system
+    # The API never returns header values, so a changed Secret is not noticed.
+    # Change this number whenever the headers change to send them again.
+    headersWoVersion: 1
+    workspaces:
+      all: {}
+  providerConfigRef:
+    name: admin
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  labels:
+    testing.upbound.io/example-name: organization-v1alpha1-telemetrydestination
+  name: example-telemetry-destination-headers
+  namespace: upbound-system
+type: Opaque
+stringData:
+  authorization: Bearer REPLACE_WITH_COLLECTOR_TOKEN

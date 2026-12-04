@@ -1,0 +1,104 @@
+apiVersion: managedagents.anthropic.upbound.io/v1alpha1
+kind: Deployment
+metadata:
+  annotations:
+    meta.upbound.io/example-id: managedagents/v1alpha1/deployment
+  labels:
+    testing.upbound.io/example-name: managedagents-v1alpha1-deployment
+  name: example-deployment
+spec:
+  forProvider:
+    agent:
+      agent:
+        idSelector:
+          matchLabels:
+            testing.upbound.io/example-name: managedagents-v1alpha1-deployment
+    description: Example deployment for E2E testing.
+    environmentIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: managedagents-v1alpha1-deployment
+    # A system message must be the final event and immediately follow a user
+    # message.
+    initialEvents:
+      - userDefineOutcome:
+          description: Produce a concise summary of repository changes.
+          maxIterations: 3
+          rubric:
+            text:
+              content: The summary is accurate, concise, and lists the key changes.
+      - userMessage:
+          content:
+            - text:
+                text: Summarize the latest changes in the repository.
+      - systemMessage:
+          content:
+            - text:
+                text: You are an example agent for E2E testing.
+    metadata:
+      example: "true"
+    name: example-deployment
+    schedule:
+      cron:
+        expression: 0 9 * * 1-5
+        timezone: UTC
+    vaultIdsSelector:
+      matchLabels:
+        testing.upbound.io/example-name: managedagents-v1alpha1-deployment
+---
+apiVersion: managedagents.anthropic.upbound.io/v1alpha1
+kind: Agent
+metadata:
+  annotations:
+    meta.upbound.io/example-id: managedagents/v1alpha1/deployment
+  labels:
+    testing.upbound.io/example-name: managedagents-v1alpha1-deployment
+  name: example-agent
+spec:
+  forProvider:
+    deletionProtection: false
+    description: Example agent for E2E testing.
+    metadata:
+      example: "true"
+    model:
+      id: claude-opus-5-5
+    name: example-agent
+    tools:
+      - agentToolset20260401: {}
+---
+apiVersion: managedagents.anthropic.upbound.io/v1alpha1
+kind: Environment
+metadata:
+  annotations:
+    meta.upbound.io/example-id: managedagents/v1alpha1/deployment
+  labels:
+    testing.upbound.io/example-name: managedagents-v1alpha1-deployment
+  name: example-environment
+spec:
+  forProvider:
+    config:
+      cloud:
+        networking:
+          unrestricted: {}
+        packages:
+          pip:
+            - requests
+    deletionProtection: false
+    description: Example environment for E2E testing.
+    metadata:
+      example: "true"
+    name: example-environment
+---
+apiVersion: managedagents.anthropic.upbound.io/v1alpha1
+kind: Vault
+metadata:
+  annotations:
+    meta.upbound.io/example-id: managedagents/v1alpha1/deployment
+  labels:
+    testing.upbound.io/example-name: managedagents-v1alpha1-deployment
+  name: example-vault
+spec:
+  forProvider:
+    deletionProtection: false
+    displayName: example-vault
+    metadata:
+      example: "true"

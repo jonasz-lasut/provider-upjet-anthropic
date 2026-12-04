@@ -1,0 +1,43 @@
+# An organization has one limit per scope and period: if one already exists, the
+# managed resource takes it over, and deleting the managed resource deletes it.
+apiVersion: organization.anthropic.m.upbound.io/v1alpha1
+kind: SpendLimit
+metadata:
+  annotations:
+    meta.upbound.io/example-id: organization/v1alpha1/spendlimit
+  labels:
+    testing.upbound.io/example-name: organization-v1alpha1-spendlimit
+  name: example-spend-limit
+  namespace: upbound-system
+spec:
+  forProvider:
+    # In the minor unit of the organization's billing currency: 50000 is $500.00.
+    amount: "50000"
+    period: monthly
+    scope:
+      workspace:
+        workspaceIdSelector:
+          matchLabels:
+            testing.upbound.io/example-name: organization-v1alpha1-spendlimit
+  providerConfigRef:
+    kind: ClusterProviderConfig
+    name: admin
+---
+apiVersion: organization.anthropic.m.upbound.io/v1alpha1
+kind: Workspace
+metadata:
+  annotations:
+    meta.upbound.io/example-id: organization/v1alpha1/spendlimit
+  labels:
+    testing.upbound.io/example-name: organization-v1alpha1-spendlimit
+  name: crossplane-example-limit-workspace
+  namespace: upbound-system
+spec:
+  forProvider:
+    deletionProtection: false
+    name: crossplane-example-limit-workspace
+    tags:
+      example: "true"
+  providerConfigRef:
+    kind: ClusterProviderConfig
+    name: admin

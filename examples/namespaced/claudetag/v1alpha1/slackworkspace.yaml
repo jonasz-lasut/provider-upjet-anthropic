@@ -1,0 +1,23 @@
+# Claude Tag needs an Enterprise Admin API key with the Claude Tag scopes.
+#
+# The external name is the ID of a Slack workspace the organization has already
+# connected. The managed resource takes over the settings stored for it.
+apiVersion: claudetag.anthropic.m.upbound.io/v1alpha1
+kind: SlackWorkspace
+metadata:
+  annotations:
+    meta.upbound.io/example-id: claudetag/v1alpha1/slackworkspace
+    crossplane.io/external-name: T0123ABCD
+    upjet.upbound.io/manual-intervention: "Needs a Claude Enterprise organization with a connected Slack workspace; replace the Slack IDs and apply by hand."
+  labels:
+    testing.upbound.io/example-name: claudetag-v1alpha1-slackworkspace
+  name: example-slack-workspace
+  namespace: upbound-system
+spec:
+  forProvider:
+    settings:
+      enabled: true
+      instructions: Keep replies short.
+  providerConfigRef:
+    kind: ClusterProviderConfig
+    name: enterprise-admin

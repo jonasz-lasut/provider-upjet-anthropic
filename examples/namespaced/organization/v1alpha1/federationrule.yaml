@@ -1,0 +1,85 @@
+# Service accounts and federation accept only an OAuth token with the org:admin
+# scope, so this example uses a ProviderConfig that names a workload identity
+# federation profile.
+apiVersion: organization.anthropic.m.upbound.io/v1alpha1
+kind: FederationRule
+metadata:
+  annotations:
+    meta.upbound.io/example-id: organization/v1alpha1/federationrule
+  labels:
+    testing.upbound.io/example-name: organization-v1alpha1-federationrule
+  name: example-federation-rule
+  namespace: upbound-system
+spec:
+  forProvider:
+    appliesToAllWorkspaces: true
+    deletionProtection: false
+    description: Lets the example workload act as the example service account
+    issuerIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: organization-v1alpha1-federationrule
+    match:
+      audience: https://api.anthropic.com
+      subjectPrefix: "system:serviceaccount:upbound-system:*"
+    name: crossplane-example-${Rand.RFC1123Subdomain}
+    # Rules created through the API may grant workspace:developer or
+    # workspace:inference; org:admin rules are created in the Console.
+    oauthScope: workspace:developer
+    target:
+      serviceAccount:
+        serviceAccountIdSelector:
+          matchLabels:
+            testing.upbound.io/example-name: organization-v1alpha1-federationrule
+    tokenLifetimeSeconds: 3600
+  providerConfigRef:
+    kind: ClusterProviderConfig
+    name: admin-federation
+---
+apiVersion: organization.anthropic.m.upbound.io/v1alpha1
+kind: FederationIssuer
+metadata:
+  annotations:
+    meta.upbound.io/example-id: organization/v1alpha1/federationrule
+  labels:
+    testing.upbound.io/example-name: organization-v1alpha1-federationrule
+  name: example-rule-issuer
+  namespace: upbound-system
+spec:
+  forProvider:
+    checkJti: true
+    deletionProtection: false
+    # Names are unique per organization, archived issuers included, so the
+    # example randomises them for repeated E2E runs.
+    issuerUrl: https://crossplane-example-rule-${Rand.RFC1123Subdomain}.example.com
+    # Inline keys let Anthropic verify tokens from an issuer it cannot reach,
+    # such as a private Kubernetes cluster (kubectl get --raw /openid/v1/jwks).
+    # The value is a JSON array of JWK objects; this key is a throwaway.
+    jwks:
+      inline:
+        keys: '[{"alg":"RS256","e":"AQAB","kid":"example","kty":"RSA","n":"p6_HxQ5VTmcOurMS1KAVp7TN2DTzr_s6XX51Atr1SQwJPQPB-P-jES742GvUedOagz9_cG8YuavVS3_zMELAORYmkhF7mphq-8Qz0-7BO3f0-KiWf9X2r6p1L-6TxUSzuKx_a57vIQetZtNYdlrvdRc_9jdzg-XCEkohfVJTc5etfSwEUCKYVH0ueQn2eUn-ZGs_M8E4bDuMM0xnak_gE2OmZL1fmh-r0FsaMDrdyq_I_mDMEMdiR8XVh1Kw-P88b9abg3U8ZFiy8fO3m6OKyKYD-JwcE2k3-mn-7dIlKAGqueC7QUTyaSk4pZZPRgj3DHhLwOYhppdcmeQHPNBOgQ","use":"sig"}]'
+    maxJwtLifetimeSeconds: 3600
+    name: crossplane-example-rule-${Rand.RFC1123Subdomain}
+  providerConfigRef:
+    kind: ClusterProviderConfig
+    name: admin-federation
+---
+apiVersion: organization.anthropic.m.upbound.io/v1alpha1
+kind: ServiceAccount
+metadata:
+  annotations:
+    meta.upbound.io/example-id: organization/v1alpha1/federationrule
+  labels:
+    testing.upbound.io/example-name: organization-v1alpha1-federationrule
+  name: example-rule-service-account
+  namespace: upbound-system
+spec:
+  forProvider:
+    deletionProtection: false
+    description: Created by the provider-anthropic example
+    # Names are unique per organization, archived service accounts included, so
+    # the example randomises them for repeated E2E runs.
+    name: crossplane-example-rule-${Rand.RFC1123Subdomain}
+    organizationRole: developer
+  providerConfigRef:
+    kind: ClusterProviderConfig
+    name: admin-federation

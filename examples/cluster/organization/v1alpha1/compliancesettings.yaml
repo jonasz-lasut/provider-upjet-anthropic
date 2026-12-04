@@ -1,0 +1,16 @@
+# An organization has exactly one of these, so the managed resource adopts the
+# existing setting instead of creating one.
+apiVersion: organization.anthropic.upbound.io/v1alpha1
+kind: ComplianceSettings
+metadata:
+  annotations:
+    meta.upbound.io/example-id: organization/v1alpha1/compliancesettings
+    upjet.upbound.io/manual-intervention: "Switches the Compliance API on for the whole organization, and deleting the managed resource does not switch it off: set state to disabled first."
+  labels:
+    testing.upbound.io/example-name: organization-v1alpha1-compliancesettings
+  name: example-compliance-settings
+spec:
+  forProvider:
+    state: enabled
+  providerConfigRef:
+    name: admin

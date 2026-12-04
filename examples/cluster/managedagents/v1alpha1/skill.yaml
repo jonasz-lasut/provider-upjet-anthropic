@@ -1,0 +1,40 @@
+apiVersion: managedagents.anthropic.upbound.io/v1alpha1
+kind: Skill
+metadata:
+  annotations:
+    meta.upbound.io/example-id: managedagents/v1alpha1/skill
+  labels:
+    testing.upbound.io/example-name: managedagents-v1alpha1-skill
+  name: pdf-processing
+spec:
+  forProvider:
+    deletionProtection: false
+    displayName: Example PDF Processing Skill
+    # Every path starts with the skill directory, which is the name in SKILL.md.
+    file:
+      - content: |
+          ---
+          name: pdf-processing
+          description: Extracts text and tables from PDF files, fills forms, and merges documents. Use when working with PDF files or when the user mentions PDFs, forms, or document extraction.
+          ---
+
+          # PDF Processing
+
+          ## Quick start
+
+          Extract text with pdfplumber:
+          ```python
+          import pdfplumber
+          with pdfplumber.open("file.pdf") as pdf:
+              text = pdf.pages[0].extract_text()
+          ```
+
+          ## Advanced features
+
+          **Form filling**: See [FORMS.md](FORMS.md) for complete guide
+        path: pdf-processing/SKILL.md
+      - content: |
+          # Forms
+
+          Fill a form field by name with pypdf, then write the result to a new file.
+        path: pdf-processing/FORMS.md

@@ -1,0 +1,15 @@
+# RBAC groups need an Enterprise Admin API key with the RBAC scopes.
+apiVersion: organization.anthropic.upbound.io/v1alpha1
+kind: RBACGroup
+metadata:
+  annotations:
+    meta.upbound.io/example-id: organization/v1alpha1/rbacgroup
+  labels:
+    testing.upbound.io/example-name: organization-v1alpha1-rbacgroup
+  name: crossplane-example-group
+spec:
+  forProvider:
+    deletionProtection: false
+    name: crossplane-example-group
+  providerConfigRef:
+    name: enterprise-admin

@@ -1,0 +1,53 @@
+# MCP tunnels accept only a workload identity federation token with the
+# workspace:manage_tunnels or org:admin scope.
+apiVersion: managedagents.anthropic.upbound.io/v1alpha1
+kind: TunnelCertificate
+metadata:
+  annotations:
+    meta.upbound.io/example-id: managedagents/v1alpha1/tunnelcertificate
+  labels:
+    testing.upbound.io/example-name: managedagents-v1alpha1-tunnelcertificate
+  name: example-tunnelcertificate
+spec:
+  forProvider:
+    # A throwaway self-signed CA certificate. The server certificate of the
+    # gateway in your network must chain to the one you attach.
+    caCertificatePem: |
+      -----BEGIN CERTIFICATE-----
+      MIIC+DCCAeCgAwIBAgIUVbf2GtA4I2hPvDdCh+hFZ8AF0JswDQYJKoZIhvcNAQEL
+      BQAwHDEaMBgGA1UEAwwRZXhhbXBsZS10dW5uZWwtY2EwHhcNMjYxMjA0MTIyMDM5
+      WhcNMzYxMjAxMTIyMDM5WjAcMRowGAYDVQQDDBFleGFtcGxlLXR1bm5lbC1jYTCC
+      ASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBANVZxMXJtL9bQGGKYDmV5U1k
+      wSA3koPCN1d4aZlxBezZt15YmK1lNRip0d93mlPa/aAf1tJfdt6ICvY3zBtJBRJ7
+      6xTZ/aShI0beOfHsSPBfZ+c9YlAb9qrRSeoKe8AdIU1c8KRLYY06hCMjBYirdO+U
+      3qgw8FfRq5VUQ5lbJBJFVoqTGHwr5DaCDU947QVIMiO/CVT/nZMQENCBMoPp9QGW
+      zP2Ud+CUMLL36zNPHp2hzk4rxoppGReRD2GxBmKJKFZjymdIaWy37I6hWDCqmAvt
+      xutgQEH4+1Lp1xB51FHd/9k+aWzhMomeXIfDzXy+BxbD6wlkF1k5+tG95GKVjvsC
+      AwEAAaMyMDAwHQYDVR0OBBYEFLFeC4LghpHb6Ii2vk8flbxJpjydMA8GA1UdEwEB
+      /wQFMAMBAf8wDQYJKoZIhvcNAQELBQADggEBAA0llEwkeUorB08ekdU2rvXMDipt
+      hZu4LR+LcIKrADA2JG3aBbb62OzgwqC/uGBDS8Nv+gpDRu49ouOEaanNnTXrg/VR
+      lDZ6K9MKl9akIxRkWiznXDHJFzap8BkJl+YsdRS1vANBzH3iUXDktm6plhPwKpct
+      +IBcQTTyTXnd8eXNluk28ewbUHiRe9v/VVsyRid/Y3t9iFGbvlgBB7PxdzZGG/f3
+      nP/Ba0DA/bnZssX3FjSzsilhwpFVt+wiW+4IrA11DdwAGLEU1TkC+QMundmrKqZd
+      eCTJZ3vrWkKDNAjb0UsHNhjNzJ14PnhtgutGomipwXmLEy+UBxszZmrScBM=
+      -----END CERTIFICATE-----
+    tunnelIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: managedagents-v1alpha1-tunnelcertificate
+  providerConfigRef:
+    name: admin-federation
+---
+apiVersion: managedagents.anthropic.upbound.io/v1alpha1
+kind: Tunnel
+metadata:
+  annotations:
+    meta.upbound.io/example-id: managedagents/v1alpha1/tunnelcertificate
+  labels:
+    testing.upbound.io/example-name: managedagents-v1alpha1-tunnelcertificate
+  name: example-tunnel
+spec:
+  forProvider:
+    deletionProtection: false
+    displayName: example-tunnel
+  providerConfigRef:
+    name: admin-federation

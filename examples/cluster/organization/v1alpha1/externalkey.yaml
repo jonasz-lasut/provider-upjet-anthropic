@@ -1,0 +1,19 @@
+apiVersion: organization.anthropic.upbound.io/v1alpha1
+kind: ExternalKey
+metadata:
+  annotations:
+    meta.upbound.io/example-id: organization/v1alpha1/externalkey
+    upjet.upbound.io/manual-intervention: "Needs customer-managed encryption keys (CMEK) enabled for the organization and a real KMS key the organization can reach; replace spec.forProvider.providerConfig and apply by hand."
+  labels:
+    testing.upbound.io/example-name: organization-v1alpha1-externalkey
+  name: example-external-key
+spec:
+  forProvider:
+    displayName: example-cmek
+    geo: us
+    providerConfig:
+      aws:
+        kmsArn: arn:aws:kms:us-east-1:123456789012:key/00000000-0000-0000-0000-000000000000
+        region: us-east-1
+  providerConfigRef:
+    name: admin

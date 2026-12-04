@@ -1,0 +1,46 @@
+# Claude Tag needs an Enterprise Admin API key with the Claude Tag scopes.
+apiVersion: claudetag.anthropic.m.upbound.io/v1alpha1
+kind: SlackChannel
+metadata:
+  annotations:
+    meta.upbound.io/example-id: claudetag/v1alpha1/slackchannel
+    upjet.upbound.io/manual-intervention: "Needs a Claude Enterprise organization with a connected Slack workspace; replace the Slack IDs and apply by hand."
+  labels:
+    testing.upbound.io/example-name: claudetag-v1alpha1-slackchannel
+  name: example-slack-channel
+  namespace: upbound-system
+spec:
+  forProvider:
+    deletionProtection: false
+    settings:
+      enabled: true
+      instructions: Keep replies short.
+      replyMode: mention_only
+    slack:
+      channelId: C0456EFGH
+      workspaceIdSelector:
+        matchLabels:
+          testing.upbound.io/example-name: claudetag-v1alpha1-slackchannel
+  providerConfigRef:
+    kind: ClusterProviderConfig
+    name: enterprise-admin
+---
+apiVersion: claudetag.anthropic.m.upbound.io/v1alpha1
+kind: SlackWorkspace
+metadata:
+  annotations:
+    meta.upbound.io/example-id: claudetag/v1alpha1/slackchannel
+    crossplane.io/external-name: T0123ABCD
+    upjet.upbound.io/manual-intervention: "Needs a Claude Enterprise organization with a connected Slack workspace; replace the Slack IDs and apply by hand."
+  labels:
+    testing.upbound.io/example-name: claudetag-v1alpha1-slackchannel
+  name: example-channel-slack-workspace
+  namespace: upbound-system
+spec:
+  forProvider:
+    settings:
+      enabled: true
+      instructions: Keep replies short.
+  providerConfigRef:
+    kind: ClusterProviderConfig
+    name: enterprise-admin

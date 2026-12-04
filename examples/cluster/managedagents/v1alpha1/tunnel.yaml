@@ -1,0 +1,16 @@
+# MCP tunnels accept only a workload identity federation token with the
+# workspace:manage_tunnels or org:admin scope.
+apiVersion: managedagents.anthropic.upbound.io/v1alpha1
+kind: Tunnel
+metadata:
+  annotations:
+    meta.upbound.io/example-id: managedagents/v1alpha1/tunnel
+  labels:
+    testing.upbound.io/example-name: managedagents-v1alpha1-tunnel
+  name: example-tunnel
+spec:
+  forProvider:
+    deletionProtection: false
+    displayName: example-tunnel
+  providerConfigRef:
+    name: admin-federation

@@ -1,0 +1,15 @@
+apiVersion: managedagents.anthropic.upbound.io/v1alpha1
+kind: MemoryStore
+metadata:
+  annotations:
+    meta.upbound.io/example-id: managedagents/v1alpha1/memorystore
+  labels:
+    testing.upbound.io/example-name: managedagents-v1alpha1-memorystore
+  name: example-memorystore
+spec:
+  forProvider:
+    deletionProtection: false
+    description: Example memory store for E2E testing.
+    metadata:
+      example: "true"
+    name: example-memorystore
