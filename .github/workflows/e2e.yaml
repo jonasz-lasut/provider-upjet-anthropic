@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2025 The Crossplane Authors <https://crossplane.io>
+# SPDX-FileCopyrightText: 2026 Upbound Inc. <https://upbound.io>
 #
 # SPDX-License-Identifier: CC0-1.0
 
@@ -136,7 +136,10 @@ jobs:
       - name: Run Uptest
         id: run-uptest
         env:
+          UPTEST_ORGANIZATION_ID: ${{ secrets.UPTEST_ORGANIZATION_ID }}
           UPTEST_CLOUD_CREDENTIALS: ${{ secrets.UPTEST_CLOUD_CREDENTIALS }}
+          UPTEST_ADMIN_CREDENTIALS: ${{ secrets.UPTEST_ADMIN_CREDENTIALS }}
+          UPTEST_ENTERPRISE_ADMIN_CREDENTIALS: ${{ secrets.UPTEST_ENTERPRISE_ADMIN_CREDENTIALS }}
           UPTEST_EXAMPLE_LIST: ${{ needs.get-example-list.outputs.example_list }}
           UPTEST_TEST_DIR: ./_output/controlplane-dump
           UPTEST_DATASOURCE_PATH: .work/uptest-datasource.yaml
