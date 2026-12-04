@@ -12,7 +12,7 @@ and namespaced (`*.anthropic.m.upbound.io`).
 | API group | Kinds |
 | --- | --- |
 | `managedagents` | `Agent`, `Deployment`, `Environment`, `MemoryStore`, `MemoryStoreMemory`, `Skill`, `Tunnel`, `TunnelCertificate`, `Vault`, `VaultCredential` |
-| `organization` | `ComplianceSettings`, `ExternalKey`, `FederationIssuer`, `FederationRule`, `FederationRuleWorkspace`, `RBACGroup`, `RBACGroupMember`, `ServiceAccount`, `SpendLimit`, `TelemetryDestination`, `Webhook`, `Workspace`, `WorkspaceMember`, `WorkspaceServiceAccount` |
+| `organization` | `ComplianceSettings`, `ExternalKey`, `FederationIssuer`, `FederationRule`, `FederationRuleWorkspace`, `RBACGroup`, `RBACGroupMember`, `ServiceAccount`, `SpendLimit`, `TelemetryDestination`, `Workspace`, `WorkspaceMember`, `WorkspaceServiceAccount` |
 | `claudetag` | `BundleTarget`, `SlackChannel`, `SlackWorkspace` |
 
 A group names a product area, never the maturity of an API, so a kind keeps its
@@ -54,7 +54,7 @@ Which credential a resource needs depends on its API:
 | Resources | Credential |
 | --- | --- |
 | `managedagents`, except tunnels | An API key of the workspace |
-| `Workspace`, `WorkspaceMember`, `ExternalKey`, `TelemetryDestination`, `Webhook` | An Admin API key |
+| `Workspace`, `WorkspaceMember`, `ExternalKey`, `TelemetryDestination` | An Admin API key |
 | `ServiceAccount`, `WorkspaceServiceAccount`, `FederationIssuer`, `FederationRule`, `FederationRuleWorkspace`, `Tunnel`, `TunnelCertificate` | A workload identity federation profile |
 | `RBACGroup`, `RBACGroupMember`, `claudetag` | An Enterprise Admin API key with the feature's scopes |
 

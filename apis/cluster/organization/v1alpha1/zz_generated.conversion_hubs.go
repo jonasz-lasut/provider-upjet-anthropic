@@ -37,9 +37,6 @@ func (tr *SpendLimit) Hub() {}
 func (tr *TelemetryDestination) Hub() {}
 
 // Hub marks this type as a conversion hub.
-func (tr *Webhook) Hub() {}
-
-// Hub marks this type as a conversion hub.
 func (tr *Workspace) Hub() {}
 
 // Hub marks this type as a conversion hub.

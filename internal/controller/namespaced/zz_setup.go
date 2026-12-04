@@ -32,7 +32,6 @@ import (
 	serviceaccount "github.com/upbound/provider-anthropic/internal/controller/namespaced/organization/serviceaccount"
 	spendlimit "github.com/upbound/provider-anthropic/internal/controller/namespaced/organization/spendlimit"
 	telemetrydestination "github.com/upbound/provider-anthropic/internal/controller/namespaced/organization/telemetrydestination"
-	webhook "github.com/upbound/provider-anthropic/internal/controller/namespaced/organization/webhook"
 	workspace "github.com/upbound/provider-anthropic/internal/controller/namespaced/organization/workspace"
 	workspacemember "github.com/upbound/provider-anthropic/internal/controller/namespaced/organization/workspacemember"
 	workspaceserviceaccount "github.com/upbound/provider-anthropic/internal/controller/namespaced/organization/workspaceserviceaccount"
@@ -66,7 +65,6 @@ func Setup(mgr ctrl.Manager, o controller.Options) error {
 		serviceaccount.Setup,
 		spendlimit.Setup,
 		telemetrydestination.Setup,
-		webhook.Setup,
 		workspace.Setup,
 		workspacemember.Setup,
 		workspaceserviceaccount.Setup,
@@ -106,7 +104,6 @@ func SetupGated(mgr ctrl.Manager, o controller.Options) error {
 		serviceaccount.SetupGated,
 		spendlimit.SetupGated,
 		telemetrydestination.SetupGated,
-		webhook.SetupGated,
 		workspace.SetupGated,
 		workspacemember.SetupGated,
 		workspaceserviceaccount.SetupGated,
@@ -145,7 +142,6 @@ func SetupWebhookWithManager(mgr ctrl.Manager) error {
 		serviceaccount.SetupWebhookWithManager,
 		spendlimit.SetupWebhookWithManager,
 		telemetrydestination.SetupWebhookWithManager,
-		webhook.SetupWebhookWithManager,
 		workspace.SetupWebhookWithManager,
 		workspacemember.SetupWebhookWithManager,
 		workspaceserviceaccount.SetupWebhookWithManager,

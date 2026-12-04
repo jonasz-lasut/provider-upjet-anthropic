@@ -58,7 +58,6 @@ var GroupMap = map[string]GroupKindCalculator{
 	"anthropic_beta_vault_credential":   KnownGroupKind(groupManagedAgents, "VaultCredential"),
 	"anthropic_skill":                   KnownGroupKind(groupManagedAgents, "Skill"),
 
-	"anthropic_beta_organization_webhook":  KnownGroupKind(groupOrganization, "Webhook"),
 	"anthropic_beta_spend_limit":           KnownGroupKind(groupOrganization, "SpendLimit"),
 	"anthropic_beta_telemetry_destination": KnownGroupKind(groupOrganization, "TelemetryDestination"),
 	"anthropic_compliance_settings":        KnownGroupKind(groupOrganization, "ComplianceSettings"),

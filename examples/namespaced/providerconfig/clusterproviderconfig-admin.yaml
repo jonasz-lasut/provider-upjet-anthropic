@@ -1,5 +1,5 @@
-# Workspaces, workspace members, external keys, telemetry destinations and
-# organization webhooks need an Admin API key.
+# Workspaces, workspace members, external keys and telemetry destinations need
+# an Admin API key.
 apiVersion: anthropic.m.upbound.io/v1beta1
 kind: ClusterProviderConfig
 metadata:
