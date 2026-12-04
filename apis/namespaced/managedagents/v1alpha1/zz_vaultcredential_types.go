@@ -54,58 +54,48 @@ type AuthParameters struct {
 
 type ClientSecretBasicInitParameters struct {
 
-	// only) The OAuth client secret, sent to token_endpoint with HTTP Basic authentication.
 	// The OAuth client secret, sent to `token_endpoint` with HTTP Basic authentication.
-	ClientSecretWoSecretRef *v2.LocalSecretKeySelector `json:"clientSecretWoSecretRef,omitempty" tf:"-"`
-
-	// Set this to any number and change it whenever client_secret_wo changes: a change sends the configured client_secret_wo to the API in place. It is not sent to the API itself. Set this to any number and change it whenever `client_secret_wo` changes: a change sends the configured `client_secret_wo` to the API in place. It is not sent to the API itself.
-	ClientSecretWoVersion *float64 `json:"clientSecretWoVersion,omitempty" tf:"client_secret_wo_version,omitempty"`
+	//
+	// The API never returns the value. The provider sends it again when it changes.
+	ClientSecretSecretRef *v2.LocalSecretKeySelector `json:"clientSecretSecretRef,omitempty" tf:"-"`
 }
 
 type ClientSecretBasicObservation struct {
 
-	// Set this to any number and change it whenever client_secret_wo changes: a change sends the configured client_secret_wo to the API in place. It is not sent to the API itself. Set this to any number and change it whenever `client_secret_wo` changes: a change sends the configured `client_secret_wo` to the API in place. It is not sent to the API itself.
-	ClientSecretWoVersion *float64 `json:"clientSecretWoVersion,omitempty" tf:"client_secret_wo_version,omitempty"`
+	// A number derived from the value that was last sent to the API. A value with another number is sent again.
+	ClientSecretVersion *float64 `json:"clientSecretVersion,omitempty" tf:"client_secret_version,omitempty"`
 }
 
 type ClientSecretBasicParameters struct {
 
-	// only) The OAuth client secret, sent to token_endpoint with HTTP Basic authentication.
 	// The OAuth client secret, sent to `token_endpoint` with HTTP Basic authentication.
+	//
+	// The API never returns the value. The provider sends it again when it changes.
 	// +kubebuilder:validation:Optional
-	ClientSecretWoSecretRef *v2.LocalSecretKeySelector `json:"clientSecretWoSecretRef,omitempty" tf:"-"`
-
-	// Set this to any number and change it whenever client_secret_wo changes: a change sends the configured client_secret_wo to the API in place. It is not sent to the API itself. Set this to any number and change it whenever `client_secret_wo` changes: a change sends the configured `client_secret_wo` to the API in place. It is not sent to the API itself.
-	// +kubebuilder:validation:Optional
-	ClientSecretWoVersion *float64 `json:"clientSecretWoVersion,omitempty" tf:"client_secret_wo_version,omitempty"`
+	ClientSecretSecretRef *v2.LocalSecretKeySelector `json:"clientSecretSecretRef,omitempty" tf:"-"`
 }
 
 type ClientSecretPostInitParameters struct {
 
-	// only) The OAuth client secret, sent to token_endpoint with HTTP Basic authentication.
 	// The OAuth client secret, sent to `token_endpoint` in the POST body.
-	ClientSecretWoSecretRef *v2.LocalSecretKeySelector `json:"clientSecretWoSecretRef,omitempty" tf:"-"`
-
-	// Set this to any number and change it whenever client_secret_wo changes: a change sends the configured client_secret_wo to the API in place. It is not sent to the API itself. Set this to any number and change it whenever `client_secret_wo` changes: a change sends the configured `client_secret_wo` to the API in place. It is not sent to the API itself.
-	ClientSecretWoVersion *float64 `json:"clientSecretWoVersion,omitempty" tf:"client_secret_wo_version,omitempty"`
+	//
+	// The API never returns the value. The provider sends it again when it changes.
+	ClientSecretSecretRef *v2.LocalSecretKeySelector `json:"clientSecretSecretRef,omitempty" tf:"-"`
 }
 
 type ClientSecretPostObservation struct {
 
-	// Set this to any number and change it whenever client_secret_wo changes: a change sends the configured client_secret_wo to the API in place. It is not sent to the API itself. Set this to any number and change it whenever `client_secret_wo` changes: a change sends the configured `client_secret_wo` to the API in place. It is not sent to the API itself.
-	ClientSecretWoVersion *float64 `json:"clientSecretWoVersion,omitempty" tf:"client_secret_wo_version,omitempty"`
+	// A number derived from the value that was last sent to the API. A value with another number is sent again.
+	ClientSecretVersion *float64 `json:"clientSecretVersion,omitempty" tf:"client_secret_version,omitempty"`
 }
 
 type ClientSecretPostParameters struct {
 
-	// only) The OAuth client secret, sent to token_endpoint with HTTP Basic authentication.
 	// The OAuth client secret, sent to `token_endpoint` in the POST body.
+	//
+	// The API never returns the value. The provider sends it again when it changes.
 	// +kubebuilder:validation:Optional
-	ClientSecretWoSecretRef *v2.LocalSecretKeySelector `json:"clientSecretWoSecretRef,omitempty" tf:"-"`
-
-	// Set this to any number and change it whenever client_secret_wo changes: a change sends the configured client_secret_wo to the API in place. It is not sent to the API itself. Set this to any number and change it whenever `client_secret_wo` changes: a change sends the configured `client_secret_wo` to the API in place. It is not sent to the API itself.
-	// +kubebuilder:validation:Optional
-	ClientSecretWoVersion *float64 `json:"clientSecretWoVersion,omitempty" tf:"client_secret_wo_version,omitempty"`
+	ClientSecretSecretRef *v2.LocalSecretKeySelector `json:"clientSecretSecretRef,omitempty" tf:"-"`
 }
 
 type EnvironmentVariableInitParameters struct {
@@ -121,12 +111,10 @@ type EnvironmentVariableInitParameters struct {
 	// Cannot be updated in place: changing it replaces (destroys and re-creates) the resource.
 	SecretName *string `json:"secretName,omitempty" tf:"secret_name,omitempty"`
 
-	// only) The secret to substitute into the agent's outbound requests. It's write-only and never returned in responses.
 	// The secret to substitute into the agent's outbound requests. It's write-only and never returned in responses.
-	SecretValueWoSecretRef *v2.LocalSecretKeySelector `json:"secretValueWoSecretRef,omitempty" tf:"-"`
-
-	// Set this to any number and change it whenever secret_value_wo changes: a change sends the configured secret_value_wo to the API in place. It is not sent to the API itself. Set this to any number and change it whenever `secret_value_wo` changes: a change sends the configured `secret_value_wo` to the API in place. It is not sent to the API itself.
-	SecretValueWoVersion *float64 `json:"secretValueWoVersion,omitempty" tf:"secret_value_wo_version,omitempty"`
+	//
+	// The API never returns the value. The provider sends it again when it changes.
+	SecretValueSecretRef *v2.LocalSecretKeySelector `json:"secretValueSecretRef,omitempty" tf:"-"`
 }
 
 type EnvironmentVariableNetworkingInitParameters struct {
@@ -171,8 +159,8 @@ type EnvironmentVariableObservation struct {
 	// Cannot be updated in place: changing it replaces (destroys and re-creates) the resource.
 	SecretName *string `json:"secretName,omitempty" tf:"secret_name,omitempty"`
 
-	// Set this to any number and change it whenever secret_value_wo changes: a change sends the configured secret_value_wo to the API in place. It is not sent to the API itself. Set this to any number and change it whenever `secret_value_wo` changes: a change sends the configured `secret_value_wo` to the API in place. It is not sent to the API itself.
-	SecretValueWoVersion *float64 `json:"secretValueWoVersion,omitempty" tf:"secret_value_wo_version,omitempty"`
+	// A number derived from the value that was last sent to the API. A value with another number is sent again.
+	SecretValueVersion *float64 `json:"secretValueVersion,omitempty" tf:"secret_value_version,omitempty"`
 }
 
 type EnvironmentVariableParameters struct {
@@ -191,14 +179,11 @@ type EnvironmentVariableParameters struct {
 	// +kubebuilder:validation:Optional
 	SecretName *string `json:"secretName,omitempty" tf:"secret_name,omitempty"`
 
-	// only) The secret to substitute into the agent's outbound requests. It's write-only and never returned in responses.
 	// The secret to substitute into the agent's outbound requests. It's write-only and never returned in responses.
+	//
+	// The API never returns the value. The provider sends it again when it changes.
 	// +kubebuilder:validation:Optional
-	SecretValueWoSecretRef *v2.LocalSecretKeySelector `json:"secretValueWoSecretRef,omitempty" tf:"-"`
-
-	// Set this to any number and change it whenever secret_value_wo changes: a change sends the configured secret_value_wo to the API in place. It is not sent to the API itself. Set this to any number and change it whenever `secret_value_wo` changes: a change sends the configured `secret_value_wo` to the API in place. It is not sent to the API itself.
-	// +kubebuilder:validation:Optional
-	SecretValueWoVersion *float64 `json:"secretValueWoVersion,omitempty" tf:"secret_value_wo_version,omitempty"`
+	SecretValueSecretRef *v2.LocalSecretKeySelector `json:"secretValueSecretRef,omitempty" tf:"-"`
 }
 
 type InjectionLocationInitParameters struct {
@@ -238,15 +223,13 @@ type InjectionLocationParameters struct {
 
 type McpOauthInitParameters struct {
 
-	// only) The OAuth access token to send to the MCP server.
 	// The OAuth access token to send to the MCP server.
-	AccessTokenWoSecretRef *v2.LocalSecretKeySelector `json:"accessTokenWoSecretRef,omitempty" tf:"-"`
+	//
+	// The API never returns the value. The provider sends it again when it changes.
+	AccessTokenSecretRef *v2.LocalSecretKeySelector `json:"accessTokenSecretRef,omitempty" tf:"-"`
 
-	// Set this to any number and change it whenever access_token_wo changes: a change sends the configured access_token_wo to the API in place. It is not sent to the API itself. Set this to any number and change it whenever `access_token_wo` changes: a change sends the configured `access_token_wo` to the API in place. It is not sent to the API itself.
-	AccessTokenWoVersion *float64 `json:"accessTokenWoVersion,omitempty" tf:"access_token_wo_version,omitempty"`
-
-	// (String) When access_token_wo expires, in RFC 3339.
-	// When `access_token_wo` expires, in RFC 3339.
+	// (String) When access_token expires, in RFC 3339.
+	// When `access_token` expires, in RFC 3339.
 	//
 	// Must be in the future.
 	ExpiresAt *string `json:"expiresAt,omitempty" tf:"expires_at,omitempty"`
@@ -262,11 +245,11 @@ type McpOauthInitParameters struct {
 
 type McpOauthObservation struct {
 
-	// Set this to any number and change it whenever access_token_wo changes: a change sends the configured access_token_wo to the API in place. It is not sent to the API itself. Set this to any number and change it whenever `access_token_wo` changes: a change sends the configured `access_token_wo` to the API in place. It is not sent to the API itself.
-	AccessTokenWoVersion *float64 `json:"accessTokenWoVersion,omitempty" tf:"access_token_wo_version,omitempty"`
+	// A number derived from the value that was last sent to the API. A value with another number is sent again.
+	AccessTokenVersion *float64 `json:"accessTokenVersion,omitempty" tf:"access_token_version,omitempty"`
 
-	// (String) When access_token_wo expires, in RFC 3339.
-	// When `access_token_wo` expires, in RFC 3339.
+	// (String) When access_token expires, in RFC 3339.
+	// When `access_token` expires, in RFC 3339.
 	//
 	// Must be in the future.
 	ExpiresAt *string `json:"expiresAt,omitempty" tf:"expires_at,omitempty"`
@@ -277,17 +260,14 @@ type McpOauthObservation struct {
 
 type McpOauthParameters struct {
 
-	// only) The OAuth access token to send to the MCP server.
 	// The OAuth access token to send to the MCP server.
+	//
+	// The API never returns the value. The provider sends it again when it changes.
 	// +kubebuilder:validation:Optional
-	AccessTokenWoSecretRef *v2.LocalSecretKeySelector `json:"accessTokenWoSecretRef,omitempty" tf:"-"`
+	AccessTokenSecretRef *v2.LocalSecretKeySelector `json:"accessTokenSecretRef,omitempty" tf:"-"`
 
-	// Set this to any number and change it whenever access_token_wo changes: a change sends the configured access_token_wo to the API in place. It is not sent to the API itself. Set this to any number and change it whenever `access_token_wo` changes: a change sends the configured `access_token_wo` to the API in place. It is not sent to the API itself.
-	// +kubebuilder:validation:Optional
-	AccessTokenWoVersion *float64 `json:"accessTokenWoVersion,omitempty" tf:"access_token_wo_version,omitempty"`
-
-	// (String) When access_token_wo expires, in RFC 3339.
-	// When `access_token_wo` expires, in RFC 3339.
+	// (String) When access_token expires, in RFC 3339.
+	// When `access_token` expires, in RFC 3339.
 	//
 	// Must be in the future.
 	// +kubebuilder:validation:Optional
@@ -348,12 +328,10 @@ type RefreshInitParameters struct {
 	// Cannot be updated in place: changing it replaces (destroys and re-creates) the resource.
 	ClientID *string `json:"clientId,omitempty" tf:"client_id,omitempty"`
 
-	// only) The OAuth refresh token that the API uses to get a new access token when the current one expires.
 	// The OAuth refresh token that the API uses to get a new access token when the current one expires.
-	RefreshTokenWoSecretRef v2.LocalSecretKeySelector `json:"refreshTokenWoSecretRef" tf:"-"`
-
-	// Set this to any number and change it whenever refresh_token_wo changes: a change sends the configured refresh_token_wo to the API in place. It is not sent to the API itself. Set this to any number and change it whenever `refresh_token_wo` changes: a change sends the configured `refresh_token_wo` to the API in place. It is not sent to the API itself.
-	RefreshTokenWoVersion *float64 `json:"refreshTokenWoVersion,omitempty" tf:"refresh_token_wo_version,omitempty"`
+	//
+	// The API never returns the value. The provider sends it again when it changes.
+	RefreshTokenSecretRef v2.LocalSecretKeySelector `json:"refreshTokenSecretRef" tf:"-"`
 
 	// creates) the resource.
 	// OAuth resource indicator.
@@ -380,8 +358,8 @@ type RefreshObservation struct {
 	// Cannot be updated in place: changing it replaces (destroys and re-creates) the resource.
 	ClientID *string `json:"clientId,omitempty" tf:"client_id,omitempty"`
 
-	// Set this to any number and change it whenever refresh_token_wo changes: a change sends the configured refresh_token_wo to the API in place. It is not sent to the API itself. Set this to any number and change it whenever `refresh_token_wo` changes: a change sends the configured `refresh_token_wo` to the API in place. It is not sent to the API itself.
-	RefreshTokenWoVersion *float64 `json:"refreshTokenWoVersion,omitempty" tf:"refresh_token_wo_version,omitempty"`
+	// A number derived from the value that was last sent to the API. A value with another number is sent again.
+	RefreshTokenVersion *float64 `json:"refreshTokenVersion,omitempty" tf:"refresh_token_version,omitempty"`
 
 	// creates) the resource.
 	// OAuth resource indicator.
@@ -404,14 +382,11 @@ type RefreshParameters struct {
 	// +kubebuilder:validation:Optional
 	ClientID *string `json:"clientId" tf:"client_id,omitempty"`
 
-	// only) The OAuth refresh token that the API uses to get a new access token when the current one expires.
 	// The OAuth refresh token that the API uses to get a new access token when the current one expires.
+	//
+	// The API never returns the value. The provider sends it again when it changes.
 	// +kubebuilder:validation:Optional
-	RefreshTokenWoSecretRef v2.LocalSecretKeySelector `json:"refreshTokenWoSecretRef" tf:"-"`
-
-	// Set this to any number and change it whenever refresh_token_wo changes: a change sends the configured refresh_token_wo to the API in place. It is not sent to the API itself. Set this to any number and change it whenever `refresh_token_wo` changes: a change sends the configured `refresh_token_wo` to the API in place. It is not sent to the API itself.
-	// +kubebuilder:validation:Optional
-	RefreshTokenWoVersion *float64 `json:"refreshTokenWoVersion,omitempty" tf:"refresh_token_wo_version,omitempty"`
+	RefreshTokenSecretRef v2.LocalSecretKeySelector `json:"refreshTokenSecretRef" tf:"-"`
 
 	// creates) the resource.
 	// OAuth resource indicator.
@@ -442,18 +417,16 @@ type StaticBearerInitParameters struct {
 	// Cannot be updated in place: changing it replaces (destroys and re-creates) the resource.
 	McpServerURLSecretRef *v2.LocalSecretKeySelector `json:"mcpServerUrlSecretRef,omitempty" tf:"-"`
 
-	// only) The static bearer token to send to the MCP server, such as an API key or personal access token.
 	// The static bearer token to send to the MCP server, such as an API key or personal access token.
-	TokenWoSecretRef *v2.LocalSecretKeySelector `json:"tokenWoSecretRef,omitempty" tf:"-"`
-
-	// Set this to any number and change it whenever token_wo changes: a change sends the configured token_wo to the API in place. It is not sent to the API itself. Set this to any number and change it whenever `token_wo` changes: a change sends the configured `token_wo` to the API in place. It is not sent to the API itself.
-	TokenWoVersion *float64 `json:"tokenWoVersion,omitempty" tf:"token_wo_version,omitempty"`
+	//
+	// The API never returns the value. The provider sends it again when it changes.
+	TokenSecretRef *v2.LocalSecretKeySelector `json:"tokenSecretRef,omitempty" tf:"-"`
 }
 
 type StaticBearerObservation struct {
 
-	// Set this to any number and change it whenever token_wo changes: a change sends the configured token_wo to the API in place. It is not sent to the API itself. Set this to any number and change it whenever `token_wo` changes: a change sends the configured `token_wo` to the API in place. It is not sent to the API itself.
-	TokenWoVersion *float64 `json:"tokenWoVersion,omitempty" tf:"token_wo_version,omitempty"`
+	// A number derived from the value that was last sent to the API. A value with another number is sent again.
+	TokenVersion *float64 `json:"tokenVersion,omitempty" tf:"token_version,omitempty"`
 }
 
 type StaticBearerParameters struct {
@@ -464,14 +437,11 @@ type StaticBearerParameters struct {
 	// +kubebuilder:validation:Optional
 	McpServerURLSecretRef *v2.LocalSecretKeySelector `json:"mcpServerUrlSecretRef,omitempty" tf:"-"`
 
-	// only) The static bearer token to send to the MCP server, such as an API key or personal access token.
 	// The static bearer token to send to the MCP server, such as an API key or personal access token.
+	//
+	// The API never returns the value. The provider sends it again when it changes.
 	// +kubebuilder:validation:Optional
-	TokenWoSecretRef *v2.LocalSecretKeySelector `json:"tokenWoSecretRef,omitempty" tf:"-"`
-
-	// Set this to any number and change it whenever token_wo changes: a change sends the configured token_wo to the API in place. It is not sent to the API itself. Set this to any number and change it whenever `token_wo` changes: a change sends the configured `token_wo` to the API in place. It is not sent to the API itself.
-	// +kubebuilder:validation:Optional
-	TokenWoVersion *float64 `json:"tokenWoVersion,omitempty" tf:"token_wo_version,omitempty"`
+	TokenSecretRef *v2.LocalSecretKeySelector `json:"tokenSecretRef,omitempty" tf:"-"`
 }
 
 type TokenEndpointAuthInitParameters struct {

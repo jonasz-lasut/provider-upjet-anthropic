@@ -11,12 +11,9 @@ spec:
     displayName: example-telemetry-destination
     endpointUrl: https://otel.example.com
     # Every key of the Secret becomes a request header.
-    headersWoSecretRef:
+    headersSecretRef:
       name: example-telemetry-destination-headers
       namespace: upbound-system
-    # The API never returns header values, so a changed Secret is not noticed.
-    # Change this number whenever the headers change to send them again.
-    headersWoVersion: 1
     workspaces:
       all: {}
   providerConfigRef:

@@ -3880,8 +3880,8 @@ func (in *TelemetryDestinationInitParameters) DeepCopyInto(out *TelemetryDestina
 		*out = new(string)
 		**out = **in
 	}
-	if in.HeadersWo != nil {
-		in, out := &in.HeadersWo, &out.HeadersWo
+	if in.Headers != nil {
+		in, out := &in.Headers, &out.Headers
 		*out = make(map[string]*string, len(*in))
 		for key, val := range *in {
 			var outVal *string
@@ -3895,11 +3895,6 @@ func (in *TelemetryDestinationInitParameters) DeepCopyInto(out *TelemetryDestina
 			}
 			(*out)[key] = outVal
 		}
-	}
-	if in.HeadersWoVersion != nil {
-		in, out := &in.HeadersWoVersion, &out.HeadersWoVersion
-		*out = new(float64)
-		**out = **in
 	}
 	if in.Traces != nil {
 		in, out := &in.Traces, &out.Traces
@@ -4000,8 +3995,8 @@ func (in *TelemetryDestinationObservation) DeepCopyInto(out *TelemetryDestinatio
 			}
 		}
 	}
-	if in.HeadersWoVersion != nil {
-		in, out := &in.HeadersWoVersion, &out.HeadersWoVersion
+	if in.HeadersVersion != nil {
+		in, out := &in.HeadersVersion, &out.HeadersVersion
 		*out = new(float64)
 		**out = **in
 	}
@@ -4066,14 +4061,9 @@ func (in *TelemetryDestinationParameters) DeepCopyInto(out *TelemetryDestination
 		*out = new(string)
 		**out = **in
 	}
-	if in.HeadersWoSecretRef != nil {
-		in, out := &in.HeadersWoSecretRef, &out.HeadersWoSecretRef
+	if in.HeadersSecretRef != nil {
+		in, out := &in.HeadersSecretRef, &out.HeadersSecretRef
 		*out = new(v2.LocalSecretReference)
-		**out = **in
-	}
-	if in.HeadersWoVersion != nil {
-		in, out := &in.HeadersWoVersion, &out.HeadersWoVersion
-		*out = new(float64)
 		**out = **in
 	}
 	if in.Traces != nil {

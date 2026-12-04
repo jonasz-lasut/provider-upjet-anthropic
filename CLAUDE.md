@@ -169,9 +169,16 @@ After editing config, run `make generate`, then curate `examples/`.
   variables of its own environment. upjet drops configuration keys the provider
   schema doesn't have; `internal/clients/upstream_test.go` catches a renamed
   upstream argument.
-- **Write-only attributes**: upstream `*_wo` arguments appear as
-  `<field>WoSecretRef` with a `<field>WoVersion` companion that must change to
-  resend the value.
+- **Write-only attributes**: `config/write_only.go` exposes an upstream
+  `<name>_wo` argument as `<name>SecretRef` and moves `<name>_wo_version` to
+  status as `<name>Version`. Upstream resends a write-only value only when its
+  version changes, so the provider derives the version from a digest of the
+  resolved secret: users never set it. The renames back to the Terraform names
+  happen at runtime (configuration injector for the secret, Terraform
+  conversion for the version). `writeOnlyVersionInputs` adds attributes to a
+  digest when the API drops the secret on their change (`endpoint_url` for
+  telemetry destination headers). `config/write_only_upstream_test.go` fails
+  when an upstream bump adds a write-only attribute this doesn't cover.
 
 ## E2E testing
 

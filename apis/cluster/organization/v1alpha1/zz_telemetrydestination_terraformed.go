@@ -21,7 +21,7 @@ func (mg *TelemetryDestination) GetTerraformResourceType() string {
 
 // GetConnectionDetailsMapping for this TelemetryDestination
 func (tr *TelemetryDestination) GetConnectionDetailsMapping() map[string]string {
-	return map[string]string{"headers_wo": "headersWoSecretRef"}
+	return map[string]string{"headers": "headersSecretRef"}
 }
 
 // GetObservation of this TelemetryDestination

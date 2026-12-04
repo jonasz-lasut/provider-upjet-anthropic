@@ -73,9 +73,12 @@ access token the SDK caches.
 - `deletionProtection` defaults to `true` on the kinds that have it, and the
   provider then refuses to delete the external resource. Set it to `false`
   before you delete the managed resource.
-- A field that ends in `WoSecretRef` is write-only: the API never returns its
-  value, so a changed Secret goes unnoticed. Change the matching `WoVersion`
-  field to send the value again.
+- The API never returns some secrets, such as the token of a `VaultCredential`
+  or the headers of a `TelemetryDestination`, so the provider can't compare
+  them with what you set. It sends such a secret when you create the resource
+  and again whenever the value in the referenced Secret changes. The matching
+  `...Version` field in `status.atProvider` is a number derived from a digest
+  of the value last sent. A change made outside the provider isn't detected.
 - Only the default `anthropic` platform is supported. The Amazon Bedrock
   resources of the Terraform provider aren't generated, because the Terraform
   provider records a resource's platform in Terraform private state, which

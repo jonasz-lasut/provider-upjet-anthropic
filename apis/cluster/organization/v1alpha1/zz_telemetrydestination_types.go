@@ -192,10 +192,7 @@ type TelemetryDestinationInitParameters struct {
 	// A path prefix, such as `/otlp`, is allowed. Don't include the per-signal path (`/v1/traces`), because the API appends it on delivery. If your collector takes traces on another path, also set `traces.endpoint_url`.
 	EndpointURL *string `json:"endpointUrl,omitempty" tf:"endpoint_url,omitempty"`
 
-	HeadersWo map[string]*string `json:"headersWoSecretRef,omitempty" tf:"-"`
-
-	// Set this to any number and change it whenever headers_wo changes: a change sends the configured headers_wo to the API in place. It is not sent to the API itself. Set this to any number and change it whenever `headers_wo` changes: a change sends the configured `headers_wo` to the API in place. It is not sent to the API itself.
-	HeadersWoVersion *float64 `json:"headersWoVersion,omitempty" tf:"headers_wo_version,omitempty"`
+	Headers map[string]*string `json:"headersSecretRef,omitempty" tf:"-"`
 
 	// (Attributes) The settings for the traces that the destination receives. If you leave it out, every setting takes its default. (see below for nested schema)
 	Traces *TracesInitParameters `json:"traces,omitempty" tf:"traces,omitempty"`
@@ -233,8 +230,8 @@ type TelemetryDestinationObservation struct {
 	// Names of the registered request headers. Header values are write-only and are never returned.
 	HeaderNames []*string `json:"headerNames,omitempty" tf:"header_names,omitempty"`
 
-	// Set this to any number and change it whenever headers_wo changes: a change sends the configured headers_wo to the API in place. It is not sent to the API itself. Set this to any number and change it whenever `headers_wo` changes: a change sends the configured `headers_wo` to the API in place. It is not sent to the API itself.
-	HeadersWoVersion *float64 `json:"headersWoVersion,omitempty" tf:"headers_wo_version,omitempty"`
+	// A number derived from the value that was last sent to the API. A value with another number is sent again.
+	HeadersVersion *float64 `json:"headersVersion,omitempty" tf:"headers_version,omitempty"`
 
 	// (String) The unique ID of the destination (tdst_...).
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
@@ -276,20 +273,17 @@ type TelemetryDestinationParameters struct {
 	// +kubebuilder:validation:Optional
 	EndpointURL *string `json:"endpointUrl,omitempty" tf:"endpoint_url,omitempty"`
 
-	// only) Request headers that the API sends with every delivery, typically your collector's authentication header (for example authorization).
 	// Request headers that the API sends with every delivery, typically your collector's authentication header (for example `authorization`).
 	//
 	// The API never returns the values. Reads show only `header_names`.
 	//
 	// At most 20 headers. Names are at most 128 characters. Two names can't differ only in case. Values are printable ASCII, at most 4,096 characters, and can't begin or end with a space. Names and values together are at most 16,384 bytes.
 	//
-	// Reserved names are rejected, for example `host`, `cookie`, `user-agent`, and names that start with `content-`, `proxy-`, `x-forwarded-`, or `anthropic-`. For this check, `_` in a name counts as `-`. To add, change or remove a header, change the configuration and also change `headers_wo_version`: the provider then sends every configured header and removes the others. If you do not, the API removes all headers from the destination, `header_names` reads back empty, and the provider does not send the headers again until you change `headers_wo_version`.
+	// Reserved names are rejected, for example `host`, `cookie`, `user-agent`, and names that start with `content-`, `proxy-`, `x-forwarded-`, or `anthropic-`. For this check, `_` in a name counts as `-`.
+	//
+	// The API never returns the value. The provider sends it again when it changes.
 	// +kubebuilder:validation:Optional
-	HeadersWoSecretRef *v2.SecretReference `json:"headersWoSecretRef,omitempty" tf:"-"`
-
-	// Set this to any number and change it whenever headers_wo changes: a change sends the configured headers_wo to the API in place. It is not sent to the API itself. Set this to any number and change it whenever `headers_wo` changes: a change sends the configured `headers_wo` to the API in place. It is not sent to the API itself.
-	// +kubebuilder:validation:Optional
-	HeadersWoVersion *float64 `json:"headersWoVersion,omitempty" tf:"headers_wo_version,omitempty"`
+	HeadersSecretRef *v2.SecretReference `json:"headersSecretRef,omitempty" tf:"-"`
 
 	// (Attributes) The settings for the traces that the destination receives. If you leave it out, every setting takes its default. (see below for nested schema)
 	// +kubebuilder:validation:Optional

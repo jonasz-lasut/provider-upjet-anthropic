@@ -579,12 +579,10 @@ type FileParameters struct {
 
 type GithubRepositoryInitParameters struct {
 
-	// only) GitHub authorization token used to clone the repository. Required for private repositories; optional for public ones.
 	// GitHub authorization token used to clone the repository. Required for private repositories; optional for public ones.
-	AuthorizationTokenWoSecretRef *v2.LocalSecretKeySelector `json:"authorizationTokenWoSecretRef,omitempty" tf:"-"`
-
-	// Set this to any number and change it whenever authorization_token_wo changes: a change sends the configured authorization_token_wo to the API in place. It is not sent to the API itself. Set this to any number and change it whenever `authorization_token_wo` changes: a change sends the configured `authorization_token_wo` to the API in place. It is not sent to the API itself.
-	AuthorizationTokenWoVersion *float64 `json:"authorizationTokenWoVersion,omitempty" tf:"authorization_token_wo_version,omitempty"`
+	//
+	// The API never returns the value. The provider sends it again when it changes.
+	AuthorizationTokenSecretRef *v2.LocalSecretKeySelector `json:"authorizationTokenSecretRef,omitempty" tf:"-"`
 
 	// (Attributes) Branch or commit to check out. Defaults to the repository's default branch. (see below for nested schema)
 	Checkout *CheckoutInitParameters `json:"checkout,omitempty" tf:"checkout,omitempty"`
@@ -600,8 +598,9 @@ type GithubRepositoryInitParameters struct {
 
 type GithubRepositoryObservation struct {
 
-	// Set this to any number and change it whenever authorization_token_wo changes: a change sends the configured authorization_token_wo to the API in place. It is not sent to the API itself. Set this to any number and change it whenever `authorization_token_wo` changes: a change sends the configured `authorization_token_wo` to the API in place. It is not sent to the API itself.
-	AuthorizationTokenWoVersion *float64 `json:"authorizationTokenWoVersion,omitempty" tf:"authorization_token_wo_version,omitempty"`
+	// (Number) The agent version to deploy. If you omit it, the deployment pins the latest version when it is created or id changes.
+	// A number derived from the value that was last sent to the API. A value with another number is sent again.
+	AuthorizationTokenVersion *float64 `json:"authorizationTokenVersion,omitempty" tf:"authorization_token_version,omitempty"`
 
 	// (Attributes) Branch or commit to check out. Defaults to the repository's default branch. (see below for nested schema)
 	Checkout *CheckoutObservation `json:"checkout,omitempty" tf:"checkout,omitempty"`
@@ -617,14 +616,11 @@ type GithubRepositoryObservation struct {
 
 type GithubRepositoryParameters struct {
 
-	// only) GitHub authorization token used to clone the repository. Required for private repositories; optional for public ones.
 	// GitHub authorization token used to clone the repository. Required for private repositories; optional for public ones.
+	//
+	// The API never returns the value. The provider sends it again when it changes.
 	// +kubebuilder:validation:Optional
-	AuthorizationTokenWoSecretRef *v2.LocalSecretKeySelector `json:"authorizationTokenWoSecretRef,omitempty" tf:"-"`
-
-	// Set this to any number and change it whenever authorization_token_wo changes: a change sends the configured authorization_token_wo to the API in place. It is not sent to the API itself. Set this to any number and change it whenever `authorization_token_wo` changes: a change sends the configured `authorization_token_wo` to the API in place. It is not sent to the API itself.
-	// +kubebuilder:validation:Optional
-	AuthorizationTokenWoVersion *float64 `json:"authorizationTokenWoVersion,omitempty" tf:"authorization_token_wo_version,omitempty"`
+	AuthorizationTokenSecretRef *v2.LocalSecretKeySelector `json:"authorizationTokenSecretRef,omitempty" tf:"-"`
 
 	// (Attributes) Branch or commit to check out. Defaults to the repository's default branch. (see below for nested schema)
 	// +kubebuilder:validation:Optional

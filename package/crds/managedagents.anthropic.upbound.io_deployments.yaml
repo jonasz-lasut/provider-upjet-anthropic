@@ -531,10 +531,11 @@ spec:
                         githubRepository:
                           description: (Attributes) (see below for nested schema)
                           properties:
-                            authorizationTokenWoSecretRef:
+                            authorizationTokenSecretRef:
                               description: |-
-                                only) GitHub authorization token used to clone the repository. Required for private repositories; optional for public ones.
                                 GitHub authorization token used to clone the repository. Required for private repositories; optional for public ones.
+
+                                The API never returns the value. The provider sends it again when it changes.
                               properties:
                                 key:
                                   description: The key to select.
@@ -550,15 +551,6 @@ spec:
                               - name
                               - namespace
                               type: object
-                            authorizationTokenWoVersion:
-                              description: 'Set this to any number and change it whenever
-                                authorization_token_wo changes: a change sends the
-                                configured authorization_token_wo to the API in place.
-                                It is not sent to the API itself. Set this to any
-                                number and change it whenever `authorization_token_wo`
-                                changes: a change sends the configured `authorization_token_wo`
-                                to the API in place. It is not sent to the API itself.'
-                              type: number
                             checkout:
                               description: (Attributes) Branch or commit to check
                                 out. Defaults to the repository's default branch.
@@ -1272,10 +1264,11 @@ spec:
                         githubRepository:
                           description: (Attributes) (see below for nested schema)
                           properties:
-                            authorizationTokenWoSecretRef:
+                            authorizationTokenSecretRef:
                               description: |-
-                                only) GitHub authorization token used to clone the repository. Required for private repositories; optional for public ones.
                                 GitHub authorization token used to clone the repository. Required for private repositories; optional for public ones.
+
+                                The API never returns the value. The provider sends it again when it changes.
                               properties:
                                 key:
                                   description: The key to select.
@@ -1291,15 +1284,6 @@ spec:
                               - name
                               - namespace
                               type: object
-                            authorizationTokenWoVersion:
-                              description: 'Set this to any number and change it whenever
-                                authorization_token_wo changes: a change sends the
-                                configured authorization_token_wo to the API in place.
-                                It is not sent to the API itself. Set this to any
-                                number and change it whenever `authorization_token_wo`
-                                changes: a change sends the configured `authorization_token_wo`
-                                to the API in place. It is not sent to the API itself.'
-                              type: number
                             checkout:
                               description: (Attributes) Branch or commit to check
                                 out. Defaults to the repository's default branch.
@@ -1983,14 +1967,10 @@ spec:
                         githubRepository:
                           description: (Attributes) (see below for nested schema)
                           properties:
-                            authorizationTokenWoVersion:
-                              description: 'Set this to any number and change it whenever
-                                authorization_token_wo changes: a change sends the
-                                configured authorization_token_wo to the API in place.
-                                It is not sent to the API itself. Set this to any
-                                number and change it whenever `authorization_token_wo`
-                                changes: a change sends the configured `authorization_token_wo`
-                                to the API in place. It is not sent to the API itself.'
+                            authorizationTokenVersion:
+                              description: |-
+                                (Number) The agent version to deploy. If you omit it, the deployment pins the latest version when it is created or id changes.
+                                A number derived from the value that was last sent to the API. A value with another number is sent again.
                               type: number
                             checkout:
                               description: (Attributes) Branch or commit to check

@@ -61,6 +61,7 @@ func defaultResourceOptions() []ujconfig.ResourceOption {
 	return []ujconfig.ResourceOption{
 		GroupKindOverrides(),
 		ExternalNameConfigurations(),
+		WriteOnlySecrets(),
 	}
 }
 
@@ -79,9 +80,7 @@ func registerTFConversions(pc *ujconfig.Provider) {
 		// with the converted API (with embedded objects in place of
 		// singleton lists), so we need the appropriate Terraform
 		// converter in this case.
-		r.TerraformConversions = []ujconfig.TerraformConversion{
-			ujconfig.NewTFSingletonConversion(),
-		}
+		r.TerraformConversions = append(r.TerraformConversions, ujconfig.NewTFSingletonConversion())
 
 		pc.Resources[name] = r
 	}

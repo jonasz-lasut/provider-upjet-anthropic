@@ -21,7 +21,7 @@ func (mg *Deployment) GetTerraformResourceType() string {
 
 // GetConnectionDetailsMapping for this Deployment
 func (tr *Deployment) GetConnectionDetailsMapping() map[string]string {
-	return map[string]string{"resources[*].github_repository.authorization_token_wo": "resources[*].githubRepository.authorizationTokenWoSecretRef"}
+	return map[string]string{"resources[*].github_repository.authorization_token": "resources[*].githubRepository.authorizationTokenSecretRef"}
 }
 
 // GetObservation of this Deployment
