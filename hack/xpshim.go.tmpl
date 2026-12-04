@@ -1,0 +1,30 @@
+// SPDX-FileCopyrightText: 2026 Upbound Inc. <https://upbound.io>
+//
+// SPDX-License-Identifier: Apache-2.0
+
+// Package xpshim re-exports the constructor of the Anthropic Terraform
+// provider, which lives in the module's internal package, so that the
+// Crossplane provider can run the Terraform provider in-process (upjet
+// no-fork architecture).
+//
+// This file is injected into the extracted provider module by the
+// `make provider-source` target of provider-upjet-anthropic. It lives inside
+// the module root, which makes the internal import legal per Go's
+// internal-package rule.
+package xpshim
+
+import (
+	"github.com/hashicorp/terraform-plugin-framework/provider"
+
+	"github.com/anthropics/terraform-provider-anthropic/internal"
+)
+
+// Version is the release of the Anthropic Terraform provider this module was
+// extracted from. The provider reports it in its User-Agent.
+const Version = internal.PackageVersion
+
+// GetProvider returns a new instance of the Anthropic Terraform provider. The
+// provider is implemented with terraform-plugin-framework only.
+func GetProvider() provider.Provider {
+	return internal.NewProvider(Version)()
+}

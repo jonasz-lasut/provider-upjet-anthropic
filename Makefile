@@ -11,12 +11,15 @@ export TERRAFORM_VERSION ?= 1.5.7
 # licensed under BSL, which is not permitted.
 TERRAFORM_VERSION_VALID := $(shell [ "$(TERRAFORM_VERSION)" = "`printf "$(TERRAFORM_VERSION)\n1.6" | sort -V | head -n1`" ] && echo 1 || echo 0)
 
-# The upstream Terraform provider whose schema and docs feed the code generator.
-# hashicorp/null is a placeholder that keeps `make generate` runnable in the
-# pristine scaffold; point these three at the real upstream provider.
-export TERRAFORM_PROVIDER_SOURCE ?= hashicorp/null
-export TERRAFORM_PROVIDER_REPO ?= https://github.com/hashicorp/terraform-provider-null
-export TERRAFORM_PROVIDER_VERSION ?= 3.2.4
+# The upstream Terraform provider whose schema and docs feed the code generator
+# and whose source is linked into the provider binary (see provider-source).
+export TERRAFORM_PROVIDER_SOURCE ?= anthropics/anthropic
+export TERRAFORM_PROVIDER_REPO ?= https://github.com/anthropics/terraform-provider-anthropic
+export TERRAFORM_PROVIDER_VERSION ?= 0.1.0
+# Commit the v$(TERRAFORM_PROVIDER_VERSION) tag points at. provider-source
+# refuses a checkout whose HEAD differs, so a moved tag cannot change the code
+# linked into the binary. Update it together with TERRAFORM_PROVIDER_VERSION.
+export TERRAFORM_PROVIDER_SHA ?= 233e00dea5666a2f6fec5aa607aa6988f7770bcf
 export TERRAFORM_DOCS_PATH ?= docs/resources
 export PROVIDER_NAME
 
@@ -111,7 +114,7 @@ fallthrough: submodules
 
 # NOTE(hasheddan): we ensure up is installed prior to running platform-specific
 # build steps in parallel to avoid encountering an installation race condition.
-build.init: $(CROSSPLANE_CLI) check-terraform-version
+build.init: $(CROSSPLANE_CLI) check-terraform-version provider-source
 
 # ====================================================================================
 # Setup Terraform for fetching provider schema
@@ -137,20 +140,62 @@ $(TERRAFORM_PROVIDER_SCHEMA): $(TERRAFORM)
 	@$(INFO) generating provider schema for $(TERRAFORM_PROVIDER_SOURCE) $(TERRAFORM_PROVIDER_VERSION)
 	@mkdir -p $(TERRAFORM_WORKDIR)
 	@echo '{"terraform":[{"required_providers":[{"provider":{"source":"'"$(TERRAFORM_PROVIDER_SOURCE)"'","version":"'"$(TERRAFORM_PROVIDER_VERSION)"'"}}],"required_version":"'"$(TERRAFORM_VERSION)"'"}]}' > $(TERRAFORM_WORKDIR)/main.tf.json
-	@$(TERRAFORM) -chdir=$(TERRAFORM_WORKDIR) init > $(TERRAFORM_WORKDIR)/terraform-logs.txt 2>&1
+	@$(TERRAFORM) -chdir=$(TERRAFORM_WORKDIR) init -upgrade > $(TERRAFORM_WORKDIR)/terraform-logs.txt 2>&1
 	@$(TERRAFORM) -chdir=$(TERRAFORM_WORKDIR) providers schema -json=true > $(TERRAFORM_PROVIDER_SCHEMA) 2>> $(TERRAFORM_WORKDIR)/terraform-logs.txt
 	@$(OK) generating provider schema for $(TERRAFORM_PROVIDER_SOURCE) $(TERRAFORM_PROVIDER_VERSION)
 
-pull-docs:
-	@if [ ! -d "$(WORK_DIR)/$(TERRAFORM_PROVIDER_SOURCE)" ]; then \
-  		mkdir -p "$(WORK_DIR)/$(TERRAFORM_PROVIDER_SOURCE)" && \
-		git clone -c advice.detachedHead=false --depth 1 --filter=blob:none --branch "v$(TERRAFORM_PROVIDER_VERSION)" --sparse "$(TERRAFORM_PROVIDER_REPO)" "$(WORK_DIR)/$(TERRAFORM_PROVIDER_SOURCE)"; \
+# ====================================================================================
+# Anthropic Terraform provider source for the in-process (no-fork) runtime.
+#
+# The Anthropic provider keeps its constructor in the module's internal
+# package, which another module cannot import. provider-source extracts the
+# module source at the pinned release tag into xpprovider/, and injects an
+# xpshim package that re-exports the constructor: the package lives inside the
+# module root, which makes the internal import legal. go.mod replaces the
+# upstream module with this directory.
+#
+# xpprovider/ is gitignored, so a fresh checkout must run `make provider-source`
+# before the Go tree compiles; the build, generate, lint, test and module
+# targets all depend on it. The extraction is repeated whenever the pinned
+# version or commit changes. The shim is copied on every run so that an edited
+# hack/xpshim.go.tmpl reaches an existing checkout (Go's build cache keys on
+# content, so an unchanged copy costs nothing).
+#
+# The extracted tree is also where the code generator reads the provider docs
+# from ($(TERRAFORM_DOCS_PATH)), so docs and linked code are always the same
+# version.
+export XPPROVIDER_DIR := xpprovider/terraform-provider-$(PROVIDER_NAME)
+XPPROVIDER_PIN := $(TERRAFORM_PROVIDER_VERSION) $(TERRAFORM_PROVIDER_SHA)
+XPPROVIDER_PIN_FILE := $(XPPROVIDER_DIR)/.xpprovider-pin
+
+provider-source:
+	@if [ "$$(cat "$(XPPROVIDER_PIN_FILE)" 2>/dev/null)" != "$(XPPROVIDER_PIN)" ]; then \
+		$(INFO) extracting Anthropic Terraform provider source v$(TERRAFORM_PROVIDER_VERSION); \
+		rm -rf "$(XPPROVIDER_DIR)"; \
+		git clone -c advice.detachedHead=false --quiet --depth 1 --branch "v$(TERRAFORM_PROVIDER_VERSION)" "$(TERRAFORM_PROVIDER_REPO)" "$(XPPROVIDER_DIR)" || $(FAIL); \
+		head="$$(git -C "$(XPPROVIDER_DIR)" rev-parse HEAD)"; \
+		if [ "$$head" != "$(TERRAFORM_PROVIDER_SHA)" ]; then \
+			rm -rf "$(XPPROVIDER_DIR)"; \
+			$(ERR) tag v$(TERRAFORM_PROVIDER_VERSION) points at $$head, not at the pinned $(TERRAFORM_PROVIDER_SHA); \
+			exit 1; \
+		fi; \
+		rm -rf "$(XPPROVIDER_DIR)/.git"; \
+		echo "$(XPPROVIDER_PIN)" > "$(XPPROVIDER_PIN_FILE)"; \
+		$(OK) extracting Anthropic Terraform provider source v$(TERRAFORM_PROVIDER_VERSION); \
 	fi
-	@git -C "$(WORK_DIR)/$(TERRAFORM_PROVIDER_SOURCE)" sparse-checkout set "$(TERRAFORM_DOCS_PATH)"
+	@mkdir -p "$(XPPROVIDER_DIR)/xpshim"
+	@cp hack/xpshim.go.tmpl "$(XPPROVIDER_DIR)/xpshim/xpshim.go"
 
-generate.init: $(TERRAFORM_PROVIDER_SCHEMA) pull-docs
+provider-source-clean:
+	@rm -rf "$(XPPROVIDER_DIR)"
 
-.PHONY: $(TERRAFORM_PROVIDER_SCHEMA) pull-docs check-terraform-version
+generate.init: $(TERRAFORM_PROVIDER_SCHEMA) provider-source
+lint.init: provider-source
+test.init: provider-source
+go.modules.download go.modules.check: provider-source
+clean: provider-source-clean
+
+.PHONY: $(TERRAFORM_PROVIDER_SCHEMA) check-terraform-version provider-source provider-source-clean
 # ====================================================================================
 # Targets
 
@@ -191,7 +236,11 @@ CROSSPLANE_NAMESPACE = upbound-system
 
 # This target requires the following environment variables to be set:
 # - UPTEST_EXAMPLE_LIST, a comma-separated list of examples to test
-# - UPTEST_CLOUD_CREDENTIALS (optional), cloud credentials for the provider being tested
+# - UPTEST_ORGANIZATION_ID (optional), UUID of the organization the credentials must belong to
+# - UPTEST_CLOUD_CREDENTIALS (optional), {"api_key": "..."} with the API key of a workspace
+# - UPTEST_ADMIN_CREDENTIALS (optional), {"api_key": "..."} with an Admin API key
+# - UPTEST_ENTERPRISE_ADMIN_CREDENTIALS (optional), {"api_key": "..."} with an Enterprise Admin API key
+# - UPTEST_FEDERATION_RULE_ID (optional), see cluster/test/setup.sh
 # - UPTEST_DATASOURCE_PATH (optional), see https://github.com/crossplane/uptest#injecting-dynamic-values-and-datasource
 uptest: $(UPTEST) $(KUBECTL) $(CHAINSAW) $(CROSSPLANE_CLI)
 	@$(INFO) running automated tests

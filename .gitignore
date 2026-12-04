@@ -1,6 +1,8 @@
 /.cache
 /.work
 /_output
+# upstream Terraform provider source, extracted by `make provider-source`
+/xpprovider
 cover.out
 /vendor
 /.vendor-new

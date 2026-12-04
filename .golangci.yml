@@ -111,6 +111,7 @@ linters:
     paths:
       - zz_\..+\.go$
       - third_party$
+      - xpprovider$
       - builtin$
       - examples$
 issues:
@@ -132,5 +133,6 @@ formatters:
     paths:
       - zz_\..+\.go$
       - third_party$
+      - xpprovider$
       - builtin$
       - examples$
