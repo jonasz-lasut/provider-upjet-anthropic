@@ -7,7 +7,7 @@ metadata:
     meta.crossplane.io/source: github.com/upbound/provider-upjet-anthropic
     meta.crossplane.io/license: Apache-2.0
     meta.crossplane.io/description: |
-      Upbound's official Crossplane provider to manage Anthropic services in Kubernetes.
+      Upbound's Crossplane provider to manage Anthropic services in Kubernetes.
     meta.crossplane.io/readme: |
       Provider Anthropic is a Crossplane provider for Anthropic developed and
       supported by Upbound.
