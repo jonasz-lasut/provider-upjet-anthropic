@@ -110,6 +110,12 @@ Copyright 2026 Upbound Inc.
   "osvVulnerabilityAlerts": true,
   "packageRules": [
     {
+      // Go commands can't run in Renovate's clone, which doesn't have the
+      // gitignored xpprovider/. The tidy-renovate-branch CI job updates go.sum.
+      "matchManagers": ["gomod"],
+      "skipArtifactsUpdate": true
+    },
+    {
       // We need to ignore k8s.io/client-go older versions as they switched to
       // semantic version and old tags are still available in the repo.
       "matchDatasources": ["go"],
