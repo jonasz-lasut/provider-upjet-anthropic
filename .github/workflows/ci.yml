@@ -27,6 +27,45 @@ jobs:
           paths_ignore: '["**.md", "**.png", "**.jpg"]'
           do_not_skip: '["workflow_dispatch", "schedule", "push"]'
 
+  # go.mod replaces the Anthropic Terraform provider with the gitignored
+  # xpprovider/, which Renovate's clone doesn't have, so Renovate can't update
+  # go.sum. The bot token is needed because a push with GITHUB_TOKEN doesn't
+  # start a new CI run.
+  tidy-renovate-branch:
+    runs-on: ubuntu-26.04
+    if: >-
+      github.event_name == 'pull_request' &&
+      github.event.pull_request.user.login == 'renovate[bot]' &&
+      startsWith(github.head_ref, 'renovate/')
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          submodules: true
+          ref: ${{ github.head_ref }}
+          token: ${{ secrets.UPBOUND_BOT_GITHUB_TOKEN }}
+
+      - name: Setup Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+
+      - name: Tidy Go Modules
+        run: |
+          make provider-source
+          go mod tidy
+
+      - name: Push Changes
+        run: |
+          if git diff --quiet go.mod go.sum; then
+            echo "go.mod and go.sum are tidy"
+            exit 0
+          fi
+          git config user.name upbound-bot
+          git config user.email 38707938+upbound-bot@users.noreply.github.com
+          git commit -s -m "chore(deps): tidy go modules" go.mod go.sum
+          git push
+
   report-breaking-changes:
     runs-on: ubuntu-26.04
     needs: detect-noop

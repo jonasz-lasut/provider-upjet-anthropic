@@ -10,6 +10,9 @@ Copyright 2026 Upbound Inc.
   "baseBranchPatterns": ["main"],
   "ignorePaths": ["design/**"],
   "postUpdateOptions": ["gomodTidy"],
+  // CI pushes the go.sum update to Renovate's branches as upbound-bot. Without
+  // this, Renovate treats those branches as edited by hand and stops rebasing them.
+  "gitIgnoredAuthors": ["38707938+upbound-bot@users.noreply.github.com"],
   // By default, renovate will auto-detect whether semantic commits have been used
   // in the recent history and comply with that, we explicitly disable it
   "semanticCommits": "disabled",
