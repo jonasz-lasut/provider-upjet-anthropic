@@ -1,3 +1,6 @@
+# An Admin API key can only view and test telemetry destinations. Changing them
+# takes an OAuth token with the org:admin scope, so this example uses a
+# ProviderConfig that names a workload identity federation profile.
 apiVersion: organization.anthropic.upbound.io/v1alpha1
 kind: TelemetryDestination
 metadata:
@@ -17,7 +20,7 @@ spec:
     workspaces:
       all: {}
   providerConfigRef:
-    name: admin
+    name: admin-federation
 ---
 apiVersion: v1
 kind: Secret

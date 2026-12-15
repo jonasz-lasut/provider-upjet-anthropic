@@ -54,9 +54,9 @@ Which credential a resource needs depends on its API:
 | Resources | Credential |
 | --- | --- |
 | `managedagents`, except tunnels | An API key of the workspace |
-| `Workspace`, `WorkspaceMember`, `ExternalKey`, `TelemetryDestination` | An Admin API key |
-| `ServiceAccount`, `WorkspaceServiceAccount`, `FederationIssuer`, `FederationRule`, `FederationRuleWorkspace`, `Tunnel`, `TunnelCertificate` | A workload identity federation profile |
-| `RBACGroup`, `RBACGroupMember`, `claudetag` | An Enterprise Admin API key with the feature's scopes |
+| `Workspace`, `WorkspaceMember`, `ExternalKey`, `ComplianceSettings`, `SpendLimit` with an `organization` or `workspace` scope | An Admin API key |
+| `ServiceAccount`, `WorkspaceServiceAccount`, `FederationIssuer`, `FederationRule`, `FederationRuleWorkspace`, `TelemetryDestination`, `Tunnel`, `TunnelCertificate` | A workload identity federation profile |
+| `RBACGroup`, `RBACGroupMember`, `SpendLimit` with a `user` scope, `claudetag` | An Enterprise Admin API key with the feature's scopes |
 
 ### Workload identity federation
 
@@ -74,8 +74,8 @@ for the cluster's OIDC issuer, with inline keys from
 a federation rule whose subject matches the provider's ServiceAccount
 (`system:serviceaccount:<namespace>:provider-anthropic-*`) and whose audience
 is the one of the projected token. A rule with the `org:admin` scope, which the
-service account and federation kinds need, can only be created in the Claude
-Console, under Workload identity.
+service account and federation kinds and `TelemetryDestination` need, can only
+be created in the Claude Console, under Workload identity.
 
 ## Behavior to know about
 
