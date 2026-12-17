@@ -79,9 +79,20 @@ be created in the Claude Console, under Workload identity.
 
 ## Behavior to know about
 
-- `deletionProtection` defaults to `true` on the kinds that have it, and the
-  provider then refuses to delete the external resource. Set it to `false`
-  before you delete the managed resource.
+- `deletionProtection` defaults to `true`, and the provider then refuses to
+  delete the external resource. These kinds have the field, in both the
+  cluster-scoped and the namespaced API groups:
+
+  | API group | Kinds |
+  | --- | --- |
+  | `managedagents` | `Agent`, `Environment`, `MemoryStore`, `Skill`, `Tunnel`, `Vault` |
+  | `organization` | `FederationIssuer`, `FederationRule`, `RBACGroup`, `ServiceAccount`, `Workspace` |
+  | `claudetag` | `SlackChannel` |
+
+  To delete one of them, set `spec.forProvider.deletionProtection: false`, wait
+  for `Synced=True`, and then delete the managed resource. The protection
+  recorded before the change decides, so turning it off and deleting can't
+  happen in the same step.
 - The API never returns some secrets, such as the token of a `VaultCredential`
   or the headers of a `TelemetryDestination`, so the provider can't compare
   them with what you set. It sends such a secret when you create the resource
