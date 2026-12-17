@@ -27,6 +27,7 @@ import (
 	federationissuer "github.com/upbound/provider-anthropic/internal/controller/namespaced/organization/federationissuer"
 	federationrule "github.com/upbound/provider-anthropic/internal/controller/namespaced/organization/federationrule"
 	federationruleworkspace "github.com/upbound/provider-anthropic/internal/controller/namespaced/organization/federationruleworkspace"
+	organizationwebhook "github.com/upbound/provider-anthropic/internal/controller/namespaced/organization/organizationwebhook"
 	rbacgroup "github.com/upbound/provider-anthropic/internal/controller/namespaced/organization/rbacgroup"
 	rbacgroupmember "github.com/upbound/provider-anthropic/internal/controller/namespaced/organization/rbacgroupmember"
 	serviceaccount "github.com/upbound/provider-anthropic/internal/controller/namespaced/organization/serviceaccount"
@@ -60,6 +61,7 @@ func Setup(mgr ctrl.Manager, o controller.Options) error {
 		federationissuer.Setup,
 		federationrule.Setup,
 		federationruleworkspace.Setup,
+		organizationwebhook.Setup,
 		rbacgroup.Setup,
 		rbacgroupmember.Setup,
 		serviceaccount.Setup,
@@ -99,6 +101,7 @@ func SetupGated(mgr ctrl.Manager, o controller.Options) error {
 		federationissuer.SetupGated,
 		federationrule.SetupGated,
 		federationruleworkspace.SetupGated,
+		organizationwebhook.SetupGated,
 		rbacgroup.SetupGated,
 		rbacgroupmember.SetupGated,
 		serviceaccount.SetupGated,
@@ -137,6 +140,7 @@ func SetupWebhookWithManager(mgr ctrl.Manager) error {
 		federationissuer.SetupWebhookWithManager,
 		federationrule.SetupWebhookWithManager,
 		federationruleworkspace.SetupWebhookWithManager,
+		organizationwebhook.SetupWebhookWithManager,
 		rbacgroup.SetupWebhookWithManager,
 		rbacgroupmember.SetupWebhookWithManager,
 		serviceaccount.SetupWebhookWithManager,

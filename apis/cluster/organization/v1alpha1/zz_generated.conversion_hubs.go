@@ -22,6 +22,9 @@ func (tr *FederationRule) Hub() {}
 func (tr *FederationRuleWorkspace) Hub() {}
 
 // Hub marks this type as a conversion hub.
+func (tr *OrganizationWebhook) Hub() {}
+
+// Hub marks this type as a conversion hub.
 func (tr *RBACGroup) Hub() {}
 
 // Hub marks this type as a conversion hub.

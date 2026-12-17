@@ -1,0 +1,28 @@
+# Changing organization webhooks takes an OAuth token with the org:admin scope
+# that is tied to the default workspace, so this example uses a ProviderConfig
+# that names a workload identity federation profile.
+#
+# The signing secret isn't an attribute. After the endpoint is created, and
+# after every replacement, regenerate it with
+# POST /v1/organizations/webhooks/<status.atProvider.id>/regenerate_signing_secret
+# and store the value the API returns.
+apiVersion: organization.anthropic.m.upbound.io/v1alpha1
+kind: OrganizationWebhook
+metadata:
+  annotations:
+    meta.upbound.io/example-id: organization/v1alpha1/organizationwebhook
+    upjet.upbound.io/manual-intervention: "Needs organization webhooks enabled for the organization by Anthropic: without it the API answers 404."
+  labels:
+    testing.upbound.io/example-name: organization-v1alpha1-organizationwebhook
+  name: example-organization-webhook
+  namespace: upbound-system
+spec:
+  forProvider:
+    enabledEvents:
+      - user_profile.enforcement_action_opened
+      - user_profile.enforcement_action_resolved
+    name: example-organization-webhook
+    url: https://example.com/anthropic-webhooks
+  providerConfigRef:
+    kind: ClusterProviderConfig
+    name: admin-federation

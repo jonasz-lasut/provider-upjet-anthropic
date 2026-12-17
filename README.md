@@ -12,7 +12,7 @@ and namespaced (`*.anthropic.m.upbound.io`).
 | API group | Kinds |
 | --- | --- |
 | `managedagents` | `Agent`, `Deployment`, `Environment`, `MemoryStore`, `MemoryStoreMemory`, `Skill`, `Tunnel`, `TunnelCertificate`, `Vault`, `VaultCredential` |
-| `organization` | `ComplianceSettings`, `ExternalKey`, `FederationIssuer`, `FederationRule`, `FederationRuleWorkspace`, `RBACGroup`, `RBACGroupMember`, `ServiceAccount`, `SpendLimit`, `TelemetryDestination`, `Workspace`, `WorkspaceMember`, `WorkspaceServiceAccount` |
+| `organization` | `ComplianceSettings`, `ExternalKey`, `FederationIssuer`, `FederationRule`, `FederationRuleWorkspace`, `OrganizationWebhook`, `RBACGroup`, `RBACGroupMember`, `ServiceAccount`, `SpendLimit`, `TelemetryDestination`, `Workspace`, `WorkspaceMember`, `WorkspaceServiceAccount` |
 | `claudetag` | `BundleTarget`, `SlackChannel`, `SlackWorkspace` |
 
 A group names a product area, never the maturity of an API, so a kind keeps its
@@ -56,6 +56,7 @@ Which credential a resource needs depends on its API:
 | `managedagents`, except tunnels | An API key of the workspace |
 | `Workspace`, `WorkspaceMember`, `ExternalKey`, `ComplianceSettings`, `SpendLimit` with an `organization` or `workspace` scope | An Admin API key |
 | `ServiceAccount`, `WorkspaceServiceAccount`, `FederationIssuer`, `FederationRule`, `FederationRuleWorkspace`, `TelemetryDestination`, `Tunnel`, `TunnelCertificate` | A workload identity federation profile |
+| `OrganizationWebhook` | A workload identity federation profile whose token is tied to the default workspace |
 | `RBACGroup`, `RBACGroupMember`, `SpendLimit` with a `user` scope, `claudetag` | An Enterprise Admin API key with the feature's scopes |
 
 ### Workload identity federation
@@ -74,8 +75,9 @@ for the cluster's OIDC issuer, with inline keys from
 a federation rule whose subject matches the provider's ServiceAccount
 (`system:serviceaccount:<namespace>:provider-anthropic-*`) and whose audience
 is the one of the projected token. A rule with the `org:admin` scope, which the
-service account and federation kinds and `TelemetryDestination` need, can only
-be created in the Claude Console, under Workload identity.
+service account and federation kinds, `TelemetryDestination` and
+`OrganizationWebhook` need, can only be created in the Claude Console, under
+Workload identity.
 
 ## Behavior to know about
 
@@ -88,6 +90,13 @@ be created in the Claude Console, under Workload identity.
   and again whenever the value in the referenced Secret changes. The matching
   `...Version` field in `status.atProvider` is a number derived from a digest
   of the value last sent. A change made outside the provider isn't detected.
+- Anthropic enables organization webhooks for each organization. Until it
+  has, an `OrganizationWebhook` fails with 404. The signing secret of a
+  webhook isn't an attribute: after the create and after every replacement,
+  regenerate it with
+  `POST /v1/organizations/webhooks/<id>/regenerate_signing_secret`, where
+  `<id>` is `status.atProvider.id`, and store the value the API returns.
+  Deliveries can start before that, and the receiver can't verify them yet.
 - Only the default `anthropic` platform is supported. The Amazon Bedrock
   resources of the Terraform provider aren't generated, because the Terraform
   provider records a resource's platform in Terraform private state, which

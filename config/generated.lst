@@ -7,6 +7,7 @@
 "anthropic_beta_environment",
 "anthropic_beta_memory",
 "anthropic_beta_memory_store",
+"anthropic_beta_organization_webhook",
 "anthropic_beta_spend_limit",
 "anthropic_beta_telemetry_destination",
 "anthropic_beta_tunnel",
