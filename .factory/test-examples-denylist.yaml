@@ -1,0 +1,9 @@
+# Examples that the provider factory never starts on its own, besides those with
+# the annotation upjet.upbound.io/manual-intervention. A path is a glob, and a
+# trailing slash covers a directory. A maintainer can still start them with a
+# comment on the pull request.
+examples:
+- path: examples/cluster/organization/v1alpha1/rbacgroup.yaml
+  reason: The test organization has no Enterprise Admin API key.
+- path: examples/cluster/organization/v1alpha1/rbacgroupmember.yaml
+  reason: The test organization has no Enterprise Admin API key.
