@@ -166,6 +166,22 @@ spec:
                             type: number
                         type: object
                     type: object
+                  asyncTools:
+                    description: (Attributes) Whether the agent can keep working and
+                      respond to messages while its tool calls run. Applies to each
+                      session created from this deployment. With enabled, the request
+                      gets a 400 if a model that the agent can use does not support
+                      async tools. A new deployment defaults to disabled. Removing
+                      this attribute keeps the current value, so set it to disabled
+                      to turn async tools off. (see below for nested schema)
+                    properties:
+                      disabled:
+                        description: (Attributes) (see below for nested schema)
+                        type: object
+                      enabled:
+                        description: (Attributes) (see below for nested schema)
+                        type: object
+                    type: object
                   betas:
                     description: |-
                       beta header, in addition to managed-agents-2026-04-01 (always sent) and the provider's betas. Changing only this list updates the resource in place.
@@ -918,6 +934,22 @@ spec:
                             type: number
                         type: object
                     type: object
+                  asyncTools:
+                    description: (Attributes) Whether the agent can keep working and
+                      respond to messages while its tool calls run. Applies to each
+                      session created from this deployment. With enabled, the request
+                      gets a 400 if a model that the agent can use does not support
+                      async tools. A new deployment defaults to disabled. Removing
+                      this attribute keeps the current value, so set it to disabled
+                      to turn async tools off. (see below for nested schema)
+                    properties:
+                      disabled:
+                        description: (Attributes) (see below for nested schema)
+                        type: object
+                      enabled:
+                        description: (Attributes) (see below for nested schema)
+                        type: object
+                    type: object
                   betas:
                     description: |-
                       beta header, in addition to managed-agents-2026-04-01 (always sent) and the provider's betas. Changing only this list updates the resource in place.
@@ -1656,6 +1688,22 @@ spec:
                       (String) Time the deployment was archived. Null if not archived.
                       Time the deployment was archived. Null if not archived.
                     type: string
+                  asyncTools:
+                    description: (Attributes) Whether the agent can keep working and
+                      respond to messages while its tool calls run. Applies to each
+                      session created from this deployment. With enabled, the request
+                      gets a 400 if a model that the agent can use does not support
+                      async tools. A new deployment defaults to disabled. Removing
+                      this attribute keeps the current value, so set it to disabled
+                      to turn async tools off. (see below for nested schema)
+                    properties:
+                      disabled:
+                        description: (Attributes) (see below for nested schema)
+                        type: object
+                      enabled:
+                        description: (Attributes) (see below for nested schema)
+                        type: object
+                    type: object
                   betas:
                     description: |-
                       beta header, in addition to managed-agents-2026-04-01 (always sent) and the provider's betas. Changing only this list updates the resource in place.
@@ -1930,11 +1978,51 @@ spec:
                         description: (Attributes) (see below for nested schema)
                         properties:
                           error:
-                            description: |-
-                              (Attributes) (see below for nested schema)
-                              The failed run's error.
-                              Available values: "environment_archived_error", "agent_archived_error", "environment_not_found_error", "vault_not_found_error", "file_not_found_error", "session_resource_not_found_error", "workspace_archived_error", "organization_disabled_error", "memory_store_archived_error", "skill_not_found_error", "vault_archived_error", "unknown_error", "self_hosted_resources_unsupported_error", "mcp_egress_blocked_error".
-                            type: string
+                            description: (Attributes) (see below for nested schema)
+                            properties:
+                              agentArchivedError:
+                                description: (Attributes) (see below for nested schema)
+                                type: object
+                              environmentArchivedError:
+                                description: (Attributes) (see below for nested schema)
+                                type: object
+                              environmentNotFoundError:
+                                description: (Attributes) (see below for nested schema)
+                                type: object
+                              fileNotFoundError:
+                                description: (Attributes) (see below for nested schema)
+                                type: object
+                              mcpEgressBlockedError:
+                                description: (Attributes) (see below for nested schema)
+                                type: object
+                              memoryStoreArchivedError:
+                                description: (Attributes) (see below for nested schema)
+                                type: object
+                              organizationDisabledError:
+                                description: (Attributes) (see below for nested schema)
+                                type: object
+                              selfHostedResourcesUnsupportedError:
+                                description: (Attributes) (see below for nested schema)
+                                type: object
+                              sessionResourceNotFoundError:
+                                description: (Attributes) (see below for nested schema)
+                                type: object
+                              skillNotFoundError:
+                                description: (Attributes) (see below for nested schema)
+                                type: object
+                              unknownError:
+                                description: (Attributes) (see below for nested schema)
+                                type: object
+                              vaultArchivedError:
+                                description: (Attributes) (see below for nested schema)
+                                type: object
+                              vaultNotFoundError:
+                                description: (Attributes) (see below for nested schema)
+                                type: object
+                              workspaceArchivedError:
+                                description: (Attributes) (see below for nested schema)
+                                type: object
+                            type: object
                         type: object
                       manual:
                         description: (Attributes) (see below for nested schema)

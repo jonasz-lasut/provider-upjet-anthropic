@@ -13,6 +13,9 @@ func (tr *ComplianceSettings) Hub() {}
 func (tr *ExternalKey) Hub() {}
 
 // Hub marks this type as a conversion hub.
+func (tr *ExternalStorage) Hub() {}
+
+// Hub marks this type as a conversion hub.
 func (tr *FederationIssuer) Hub() {}
 
 // Hub marks this type as a conversion hub.

@@ -4,8 +4,8 @@ metadata:
   annotations:
     meta.upbound.io/example-id: organization/v1alpha1/telemetrydestination
   labels:
-    testing.upbound.io/example-name: example_beta_telemetry_destination
-  name: example-beta-telemetry-destination
+    testing.upbound.io/example-name: example_telemetry_destination
+  name: example-telemetry-destination
   namespace: upbound-system
 spec:
   forProvider:

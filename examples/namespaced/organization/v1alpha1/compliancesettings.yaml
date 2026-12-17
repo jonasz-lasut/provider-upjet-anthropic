@@ -12,7 +12,8 @@ metadata:
   namespace: upbound-system
 spec:
   forProvider:
-    state: enabled
+    state:
+      enabled: {}
   providerConfigRef:
     kind: ClusterProviderConfig
     name: admin

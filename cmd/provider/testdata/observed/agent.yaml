@@ -35,14 +35,17 @@ spec:
       - agentToolset20260401:
           configs:
             - read:
-                permissionPolicy: always_allow
+                permissionPolicy:
+                  alwaysAllow: {}
             - bash:
-                permissionPolicy: auto
+                permissionPolicy:
+                  auto: {}
             - webFetch:
                 allowedDomains:
                   - docs.anthropic.com
           defaultConfig:
-            permissionPolicy: always_ask
+            permissionPolicy:
+              alwaysAsk: {}
       - custom:
           description: Returns the current weather for a given city.
           inputSchema: |
@@ -71,7 +74,8 @@ status:
     metadata:
       example: "true"
     model:
-      effort: medium
+      effort:
+        medium: {}
       id: claude-opus-5-5
       speed: standard
     name: example-agent
@@ -97,18 +101,22 @@ status:
           configs:
             - read:
                 enabled: true
-                permissionPolicy: always_allow
+                permissionPolicy:
+                  alwaysAllow: {}
             - bash:
                 enabled: true
-                permissionPolicy: auto
+                permissionPolicy:
+                  auto: {}
             - webFetch:
                 allowedDomains:
                   - docs.anthropic.com
                 enabled: true
-                permissionPolicy: always_ask
+                permissionPolicy:
+                  alwaysAsk: {}
           defaultConfig:
             enabled: true
-            permissionPolicy: always_ask
+            permissionPolicy:
+              alwaysAsk: {}
       - custom:
           description: Returns the current weather for a given city.
           inputSchema: |
@@ -121,5 +129,7 @@ status:
               "required": ["city"]
             }
           name: get_weather
+          permissionPolicy:
+            alwaysAllow: {}
     updatedAt: "2026-12-04T13:41:36.974388Z"
     version: 1

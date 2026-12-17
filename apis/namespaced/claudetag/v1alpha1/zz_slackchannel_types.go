@@ -13,6 +13,42 @@ import (
 	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
+type AllowInitParameters struct {
+}
+
+type AllowObservation struct {
+}
+
+type AllowParameters struct {
+}
+
+type AlwaysAwakeInitParameters struct {
+}
+
+type AlwaysAwakeObservation struct {
+}
+
+type AlwaysAwakeParameters struct {
+}
+
+type AutomaticInitParameters struct {
+}
+
+type AutomaticObservation struct {
+}
+
+type AutomaticParameters struct {
+}
+
+type ChannelOnlyInitParameters struct {
+}
+
+type ChannelOnlyObservation struct {
+}
+
+type ChannelOnlyParameters struct {
+}
+
 type DefaultInitParameters struct {
 }
 
@@ -185,30 +221,42 @@ type GuestPolicyDefaultParameters struct {
 }
 
 type GuestPolicyInitParameters struct {
+
+	// (Attributes) (see below for nested schema)
+	Allow *AllowInitParameters `json:"allow,omitempty" tf:"allow,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	ChannelOnly *ChannelOnlyInitParameters `json:"channelOnly,omitempty" tf:"channel_only,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	Restrict *RestrictInitParameters `json:"restrict,omitempty" tf:"restrict,omitempty"`
 }
 
 type GuestPolicyObservation struct {
 
 	// (Attributes) (see below for nested schema)
-	Default *GuestPolicyDefaultObservation `json:"default,omitempty" tf:"default,omitempty"`
+	Allow *AllowParameters `json:"allow,omitempty" tf:"allow,omitempty"`
 
 	// (Attributes) (see below for nested schema)
-	SlackChannel *GuestPolicySlackChannelObservation `json:"slackChannel,omitempty" tf:"slack_channel,omitempty"`
+	ChannelOnly *ChannelOnlyParameters `json:"channelOnly,omitempty" tf:"channel_only,omitempty"`
 
 	// (Attributes) (see below for nested schema)
-	SlackDefault *GuestPolicySlackDefaultObservation `json:"slackDefault,omitempty" tf:"slack_default,omitempty"`
-
-	// (Attributes) (see below for nested schema)
-	SlackGridChannel *GuestPolicySlackGridChannelObservation `json:"slackGridChannel,omitempty" tf:"slack_grid_channel,omitempty"`
-
-	// (Attributes) (see below for nested schema)
-	SlackParentChannel *GuestPolicySlackParentChannelObservation `json:"slackParentChannel,omitempty" tf:"slack_parent_channel,omitempty"`
-
-	// (Attributes) (see below for nested schema)
-	SlackWorkspace *GuestPolicySlackWorkspaceObservation `json:"slackWorkspace,omitempty" tf:"slack_workspace,omitempty"`
+	Restrict *RestrictParameters `json:"restrict,omitempty" tf:"restrict,omitempty"`
 }
 
 type GuestPolicyParameters struct {
+
+	// (Attributes) (see below for nested schema)
+	// +kubebuilder:validation:Optional
+	Allow *AllowParameters `json:"allow,omitempty" tf:"allow,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	// +kubebuilder:validation:Optional
+	ChannelOnly *ChannelOnlyParameters `json:"channelOnly,omitempty" tf:"channel_only,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	// +kubebuilder:validation:Optional
+	Restrict *RestrictParameters `json:"restrict,omitempty" tf:"restrict,omitempty"`
 }
 
 type GuestPolicySlackChannelInitParameters struct {
@@ -401,6 +449,15 @@ type InstructionsSlackWorkspaceObservation struct {
 type InstructionsSlackWorkspaceParameters struct {
 }
 
+type MentionOnlyInitParameters struct {
+}
+
+type MentionOnlyObservation struct {
+}
+
+type MentionOnlyParameters struct {
+}
+
 type ModelDefaultInitParameters struct {
 }
 
@@ -524,30 +581,52 @@ type ReplyModeDefaultParameters struct {
 }
 
 type ReplyModeInitParameters struct {
+
+	// (Attributes) (see below for nested schema)
+	AlwaysAwake *AlwaysAwakeInitParameters `json:"alwaysAwake,omitempty" tf:"always_awake,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	Automatic *AutomaticInitParameters `json:"automatic,omitempty" tf:"automatic,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	MentionOnly *MentionOnlyInitParameters `json:"mentionOnly,omitempty" tf:"mention_only,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	Thread *ThreadInitParameters `json:"thread,omitempty" tf:"thread,omitempty"`
 }
 
 type ReplyModeObservation struct {
 
 	// (Attributes) (see below for nested schema)
-	Default *ReplyModeDefaultObservation `json:"default,omitempty" tf:"default,omitempty"`
+	AlwaysAwake *AlwaysAwakeParameters `json:"alwaysAwake,omitempty" tf:"always_awake,omitempty"`
 
 	// (Attributes) (see below for nested schema)
-	SlackChannel *ReplyModeSlackChannelObservation `json:"slackChannel,omitempty" tf:"slack_channel,omitempty"`
+	Automatic *AutomaticParameters `json:"automatic,omitempty" tf:"automatic,omitempty"`
 
 	// (Attributes) (see below for nested schema)
-	SlackDefault *ReplyModeSlackDefaultObservation `json:"slackDefault,omitempty" tf:"slack_default,omitempty"`
+	MentionOnly *MentionOnlyParameters `json:"mentionOnly,omitempty" tf:"mention_only,omitempty"`
 
 	// (Attributes) (see below for nested schema)
-	SlackGridChannel *ReplyModeSlackGridChannelObservation `json:"slackGridChannel,omitempty" tf:"slack_grid_channel,omitempty"`
-
-	// (Attributes) (see below for nested schema)
-	SlackParentChannel *ReplyModeSlackParentChannelObservation `json:"slackParentChannel,omitempty" tf:"slack_parent_channel,omitempty"`
-
-	// (Attributes) (see below for nested schema)
-	SlackWorkspace *ReplyModeSlackWorkspaceObservation `json:"slackWorkspace,omitempty" tf:"slack_workspace,omitempty"`
+	Thread *ThreadParameters `json:"thread,omitempty" tf:"thread,omitempty"`
 }
 
 type ReplyModeParameters struct {
+
+	// (Attributes) (see below for nested schema)
+	// +kubebuilder:validation:Optional
+	AlwaysAwake *AlwaysAwakeParameters `json:"alwaysAwake,omitempty" tf:"always_awake,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	// +kubebuilder:validation:Optional
+	Automatic *AutomaticParameters `json:"automatic,omitempty" tf:"automatic,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	// +kubebuilder:validation:Optional
+	MentionOnly *MentionOnlyParameters `json:"mentionOnly,omitempty" tf:"mention_only,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	// +kubebuilder:validation:Optional
+	Thread *ThreadParameters `json:"thread,omitempty" tf:"thread,omitempty"`
 }
 
 type ReplyModeSlackChannelInitParameters struct {
@@ -627,6 +706,15 @@ type ReplyModeSlackWorkspaceObservation struct {
 type ReplyModeSlackWorkspaceParameters struct {
 }
 
+type RestrictInitParameters struct {
+}
+
+type RestrictObservation struct {
+}
+
+type RestrictParameters struct {
+}
+
 type SettingsInitParameters struct {
 
 	// (Boolean) Whether Claude is on. true on a channel turns Claude on in it even when its workspace stores false. Null clears it.
@@ -646,11 +734,8 @@ type SettingsInitParameters struct {
 	// +kubebuilder:validation:Optional
 	EnvironmentIDSelector *v2.NamespacedSelector `json:"environmentIdSelector,omitempty" tf:"-"`
 
-	// (String) What Claude does in a channel while a Slack guest is in it. Null clears it.
-	// Available values: "allow", "restrict", "channel_only".
-	// What Claude does in a channel while a Slack guest is in it. Null clears it.
-	// Available values: "allow", "restrict", "channel_only".
-	GuestPolicy *string `json:"guestPolicy,omitempty" tf:"guest_policy,omitempty"`
+	// (Attributes) What Claude does in a channel while a Slack guest is in it. Null clears it. (see below for nested schema)
+	GuestPolicy *GuestPolicyInitParameters `json:"guestPolicy,omitempty" tf:"guest_policy,omitempty"`
 
 	// (String) Instructions for Claude, up to 8,192 characters after leading and trailing white space is trimmed. Null or blank text clears them.
 	// Instructions for Claude, up to 8,192 characters after leading and trailing white space is trimmed. Null or blank text clears them.
@@ -660,11 +745,8 @@ type SettingsInitParameters struct {
 	// The model Claude uses: the identifier of a model, or the name of a model line, that the organization is entitled to for Claude Tag. Null clears it.
 	Model *string `json:"model,omitempty" tf:"model,omitempty"`
 
-	// (String) How Claude takes part in the channel: automatic, mention_only, always_awake or thread. Only a channel takes one: an update of a workspace that sends a value is refused, and one that sends null changes nothing. Null never clears it: sent to a channel that stores none it changes nothing, and sent to a channel that stores one it is refused, because a stored reply mode can be changed but never cleared; a caller that wants Claude's default behavior sends automatic.
-	// Available values: "automatic", "mention_only", "always_awake", "thread".
-	// How Claude takes part in the channel: `automatic`, `mention_only`, `always_awake` or `thread`. Only a channel takes one: an update of a workspace that sends a value is refused, and one that sends null changes nothing. Null never clears it: sent to a channel that stores none it changes nothing, and sent to a channel that stores one it is refused, because a stored reply mode can be changed but never cleared; a caller that wants Claude's default behavior sends `automatic`.
-	// Available values: "automatic", "mention_only", "always_awake", "thread".
-	ReplyMode *string `json:"replyMode,omitempty" tf:"reply_mode,omitempty"`
+	// (Attributes) How Claude takes part in the channel: automatic, mention_only, always_awake or thread. Only a channel takes one: an update of a workspace that sends a value is refused, and one that sends null changes nothing. Null never clears it: sent to a channel that stores none it changes nothing, and sent to a channel that stores one it is refused, because a stored reply mode can be changed but never cleared; a caller that wants Claude's default behavior sends automatic. (see below for nested schema)
+	ReplyMode *ReplyModeInitParameters `json:"replyMode,omitempty" tf:"reply_mode,omitempty"`
 }
 
 type SettingsObservation struct {
@@ -677,11 +759,8 @@ type SettingsObservation struct {
 	// The environment Claude's sessions run in: the identifier of an active environment of the organization, starting with `env_`, or of a self-hosted runner pool of the organization that every member may use, starting with `ccpool_`. Null clears it.
 	EnvironmentID *string `json:"environmentId,omitempty" tf:"environment_id,omitempty"`
 
-	// (String) What Claude does in a channel while a Slack guest is in it. Null clears it.
-	// Available values: "allow", "restrict", "channel_only".
-	// What Claude does in a channel while a Slack guest is in it. Null clears it.
-	// Available values: "allow", "restrict", "channel_only".
-	GuestPolicy *string `json:"guestPolicy,omitempty" tf:"guest_policy,omitempty"`
+	// (Attributes) What Claude does in a channel while a Slack guest is in it. Null clears it. (see below for nested schema)
+	GuestPolicy *GuestPolicyObservation `json:"guestPolicy,omitempty" tf:"guest_policy,omitempty"`
 
 	// (String) Instructions for Claude, up to 8,192 characters after leading and trailing white space is trimmed. Null or blank text clears them.
 	// Instructions for Claude, up to 8,192 characters after leading and trailing white space is trimmed. Null or blank text clears them.
@@ -691,11 +770,8 @@ type SettingsObservation struct {
 	// The model Claude uses: the identifier of a model, or the name of a model line, that the organization is entitled to for Claude Tag. Null clears it.
 	Model *string `json:"model,omitempty" tf:"model,omitempty"`
 
-	// (String) How Claude takes part in the channel: automatic, mention_only, always_awake or thread. Only a channel takes one: an update of a workspace that sends a value is refused, and one that sends null changes nothing. Null never clears it: sent to a channel that stores none it changes nothing, and sent to a channel that stores one it is refused, because a stored reply mode can be changed but never cleared; a caller that wants Claude's default behavior sends automatic.
-	// Available values: "automatic", "mention_only", "always_awake", "thread".
-	// How Claude takes part in the channel: `automatic`, `mention_only`, `always_awake` or `thread`. Only a channel takes one: an update of a workspace that sends a value is refused, and one that sends null changes nothing. Null never clears it: sent to a channel that stores none it changes nothing, and sent to a channel that stores one it is refused, because a stored reply mode can be changed but never cleared; a caller that wants Claude's default behavior sends `automatic`.
-	// Available values: "automatic", "mention_only", "always_awake", "thread".
-	ReplyMode *string `json:"replyMode,omitempty" tf:"reply_mode,omitempty"`
+	// (Attributes) How Claude takes part in the channel: automatic, mention_only, always_awake or thread. Only a channel takes one: an update of a workspace that sends a value is refused, and one that sends null changes nothing. Null never clears it: sent to a channel that stores none it changes nothing, and sent to a channel that stores one it is refused, because a stored reply mode can be changed but never cleared; a caller that wants Claude's default behavior sends automatic. (see below for nested schema)
+	ReplyMode *ReplyModeObservation `json:"replyMode,omitempty" tf:"reply_mode,omitempty"`
 }
 
 type SettingsParameters struct {
@@ -719,12 +795,9 @@ type SettingsParameters struct {
 	// +kubebuilder:validation:Optional
 	EnvironmentIDSelector *v2.NamespacedSelector `json:"environmentIdSelector,omitempty" tf:"-"`
 
-	// (String) What Claude does in a channel while a Slack guest is in it. Null clears it.
-	// Available values: "allow", "restrict", "channel_only".
-	// What Claude does in a channel while a Slack guest is in it. Null clears it.
-	// Available values: "allow", "restrict", "channel_only".
+	// (Attributes) What Claude does in a channel while a Slack guest is in it. Null clears it. (see below for nested schema)
 	// +kubebuilder:validation:Optional
-	GuestPolicy *string `json:"guestPolicy,omitempty" tf:"guest_policy,omitempty"`
+	GuestPolicy *GuestPolicyParameters `json:"guestPolicy,omitempty" tf:"guest_policy,omitempty"`
 
 	// (String) Instructions for Claude, up to 8,192 characters after leading and trailing white space is trimmed. Null or blank text clears them.
 	// Instructions for Claude, up to 8,192 characters after leading and trailing white space is trimmed. Null or blank text clears them.
@@ -736,12 +809,9 @@ type SettingsParameters struct {
 	// +kubebuilder:validation:Optional
 	Model *string `json:"model,omitempty" tf:"model,omitempty"`
 
-	// (String) How Claude takes part in the channel: automatic, mention_only, always_awake or thread. Only a channel takes one: an update of a workspace that sends a value is refused, and one that sends null changes nothing. Null never clears it: sent to a channel that stores none it changes nothing, and sent to a channel that stores one it is refused, because a stored reply mode can be changed but never cleared; a caller that wants Claude's default behavior sends automatic.
-	// Available values: "automatic", "mention_only", "always_awake", "thread".
-	// How Claude takes part in the channel: `automatic`, `mention_only`, `always_awake` or `thread`. Only a channel takes one: an update of a workspace that sends a value is refused, and one that sends null changes nothing. Null never clears it: sent to a channel that stores none it changes nothing, and sent to a channel that stores one it is refused, because a stored reply mode can be changed but never cleared; a caller that wants Claude's default behavior sends `automatic`.
-	// Available values: "automatic", "mention_only", "always_awake", "thread".
+	// (Attributes) How Claude takes part in the channel: automatic, mention_only, always_awake or thread. Only a channel takes one: an update of a workspace that sends a value is refused, and one that sends null changes nothing. Null never clears it: sent to a channel that stores none it changes nothing, and sent to a channel that stores one it is refused, because a stored reply mode can be changed but never cleared; a caller that wants Claude's default behavior sends automatic. (see below for nested schema)
 	// +kubebuilder:validation:Optional
-	ReplyMode *string `json:"replyMode,omitempty" tf:"reply_mode,omitempty"`
+	ReplyMode *ReplyModeParameters `json:"replyMode,omitempty" tf:"reply_mode,omitempty"`
 }
 
 type SlackChannelInitParameters struct {
@@ -927,6 +997,33 @@ type SlackWorkspaceObservation struct {
 type SlackWorkspaceParameters struct {
 }
 
+type SourcesGuestPolicyInitParameters struct {
+}
+
+type SourcesGuestPolicyObservation struct {
+
+	// (Attributes) (see below for nested schema)
+	Default *GuestPolicyDefaultObservation `json:"default,omitempty" tf:"default,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	SlackChannel *GuestPolicySlackChannelObservation `json:"slackChannel,omitempty" tf:"slack_channel,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	SlackDefault *GuestPolicySlackDefaultObservation `json:"slackDefault,omitempty" tf:"slack_default,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	SlackGridChannel *GuestPolicySlackGridChannelObservation `json:"slackGridChannel,omitempty" tf:"slack_grid_channel,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	SlackParentChannel *GuestPolicySlackParentChannelObservation `json:"slackParentChannel,omitempty" tf:"slack_parent_channel,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	SlackWorkspace *GuestPolicySlackWorkspaceObservation `json:"slackWorkspace,omitempty" tf:"slack_workspace,omitempty"`
+}
+
+type SourcesGuestPolicyParameters struct {
+}
+
 type SourcesInitParameters struct {
 }
 
@@ -938,9 +1035,8 @@ type SourcesObservation struct {
 	// hosted runner pool of the organization that every member may use, starting with ccpool_. Null clears it.
 	EnvironmentID *EnvironmentIDObservation `json:"environmentId,omitempty" tf:"environment_id,omitempty"`
 
-	// (String) What Claude does in a channel while a Slack guest is in it. Null clears it.
-	// Available values: "allow", "restrict", "channel_only".
-	GuestPolicy *GuestPolicyObservation `json:"guestPolicy,omitempty" tf:"guest_policy,omitempty"`
+	// (Attributes) What Claude does in a channel while a Slack guest is in it. Null clears it. (see below for nested schema)
+	GuestPolicy *SourcesGuestPolicyObservation `json:"guestPolicy,omitempty" tf:"guest_policy,omitempty"`
 
 	// (String) Instructions for Claude, up to 8,192 characters after leading and trailing white space is trimmed. Null or blank text clears them.
 	Instructions []InstructionsObservation `json:"instructions,omitempty" tf:"instructions,omitempty"`
@@ -948,12 +1044,47 @@ type SourcesObservation struct {
 	// (String) The model Claude uses: the identifier of a model, or the name of a model line, that the organization is entitled to for Claude Tag. Null clears it.
 	Model *ModelObservation `json:"model,omitempty" tf:"model,omitempty"`
 
-	// (String) How Claude takes part in the channel: automatic, mention_only, always_awake or thread. Only a channel takes one: an update of a workspace that sends a value is refused, and one that sends null changes nothing. Null never clears it: sent to a channel that stores none it changes nothing, and sent to a channel that stores one it is refused, because a stored reply mode can be changed but never cleared; a caller that wants Claude's default behavior sends automatic.
-	// Available values: "automatic", "mention_only", "always_awake", "thread".
-	ReplyMode *ReplyModeObservation `json:"replyMode,omitempty" tf:"reply_mode,omitempty"`
+	// (Attributes) How Claude takes part in the channel: automatic, mention_only, always_awake or thread. Only a channel takes one: an update of a workspace that sends a value is refused, and one that sends null changes nothing. Null never clears it: sent to a channel that stores none it changes nothing, and sent to a channel that stores one it is refused, because a stored reply mode can be changed but never cleared; a caller that wants Claude's default behavior sends automatic. (see below for nested schema)
+	ReplyMode *SourcesReplyModeObservation `json:"replyMode,omitempty" tf:"reply_mode,omitempty"`
 }
 
 type SourcesParameters struct {
+}
+
+type SourcesReplyModeInitParameters struct {
+}
+
+type SourcesReplyModeObservation struct {
+
+	// (Attributes) (see below for nested schema)
+	Default *ReplyModeDefaultObservation `json:"default,omitempty" tf:"default,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	SlackChannel *ReplyModeSlackChannelObservation `json:"slackChannel,omitempty" tf:"slack_channel,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	SlackDefault *ReplyModeSlackDefaultObservation `json:"slackDefault,omitempty" tf:"slack_default,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	SlackGridChannel *ReplyModeSlackGridChannelObservation `json:"slackGridChannel,omitempty" tf:"slack_grid_channel,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	SlackParentChannel *ReplyModeSlackParentChannelObservation `json:"slackParentChannel,omitempty" tf:"slack_parent_channel,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	SlackWorkspace *ReplyModeSlackWorkspaceObservation `json:"slackWorkspace,omitempty" tf:"slack_workspace,omitempty"`
+}
+
+type SourcesReplyModeParameters struct {
+}
+
+type ThreadInitParameters struct {
+}
+
+type ThreadObservation struct {
+}
+
+type ThreadParameters struct {
 }
 
 // SlackChannelSpec defines the desired state of SlackChannel

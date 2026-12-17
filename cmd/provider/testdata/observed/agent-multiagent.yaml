@@ -40,7 +40,8 @@ status:
     metadata:
       example: "true"
     model:
-      effort: medium
+      effort:
+        medium: {}
       id: claude-opus-5-5
       speed: standard
     multiagent:
@@ -55,6 +56,7 @@ status:
       - agentToolset20260401:
           defaultConfig:
             enabled: true
-            permissionPolicy: always_allow
+            permissionPolicy:
+              alwaysAllow: {}
     updatedAt: "2026-12-04T13:42:28.610249Z"
     version: 1

@@ -12,7 +12,8 @@ spec:
     metadata:
       foo: bar
     model:
-      effort: high
+      effort:
+        high: {}
       id: claude-opus-5-5
       speed: standard
     multiagent:

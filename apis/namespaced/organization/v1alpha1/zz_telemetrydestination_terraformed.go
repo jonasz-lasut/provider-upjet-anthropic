@@ -16,7 +16,7 @@ import (
 
 // GetTerraformResourceType returns Terraform resource type for this TelemetryDestination
 func (mg *TelemetryDestination) GetTerraformResourceType() string {
-	return "anthropic_beta_telemetry_destination"
+	return "anthropic_telemetry_destination"
 }
 
 // GetConnectionDetailsMapping for this TelemetryDestination

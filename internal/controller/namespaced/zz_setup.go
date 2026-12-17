@@ -24,6 +24,7 @@ import (
 	vaultcredential "github.com/upbound/provider-anthropic/internal/controller/namespaced/managedagents/vaultcredential"
 	compliancesettings "github.com/upbound/provider-anthropic/internal/controller/namespaced/organization/compliancesettings"
 	externalkey "github.com/upbound/provider-anthropic/internal/controller/namespaced/organization/externalkey"
+	externalstorage "github.com/upbound/provider-anthropic/internal/controller/namespaced/organization/externalstorage"
 	federationissuer "github.com/upbound/provider-anthropic/internal/controller/namespaced/organization/federationissuer"
 	federationrule "github.com/upbound/provider-anthropic/internal/controller/namespaced/organization/federationrule"
 	federationruleworkspace "github.com/upbound/provider-anthropic/internal/controller/namespaced/organization/federationruleworkspace"
@@ -57,6 +58,7 @@ func Setup(mgr ctrl.Manager, o controller.Options) error {
 		vaultcredential.Setup,
 		compliancesettings.Setup,
 		externalkey.Setup,
+		externalstorage.Setup,
 		federationissuer.Setup,
 		federationrule.Setup,
 		federationruleworkspace.Setup,
@@ -96,6 +98,7 @@ func SetupGated(mgr ctrl.Manager, o controller.Options) error {
 		vaultcredential.SetupGated,
 		compliancesettings.SetupGated,
 		externalkey.SetupGated,
+		externalstorage.SetupGated,
 		federationissuer.SetupGated,
 		federationrule.SetupGated,
 		federationruleworkspace.SetupGated,
@@ -134,6 +137,7 @@ func SetupWebhookWithManager(mgr ctrl.Manager) error {
 		vaultcredential.SetupWebhookWithManager,
 		compliancesettings.SetupWebhookWithManager,
 		externalkey.SetupWebhookWithManager,
+		externalstorage.SetupWebhookWithManager,
 		federationissuer.SetupWebhookWithManager,
 		federationrule.SetupWebhookWithManager,
 		federationruleworkspace.SetupWebhookWithManager,

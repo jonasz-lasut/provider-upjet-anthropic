@@ -8,4 +8,5 @@ metadata:
   name: example-compliance-settings
 spec:
   forProvider:
-    state: enabled
+    state:
+      enabled: {}

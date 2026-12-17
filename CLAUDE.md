@@ -35,7 +35,8 @@ can quickly find the files and configuration involved in common tasks
   `terraformPluginFrameworkExternalNameConfigs` (`config/external_name.go`) and
   `terraformPluginSDKExternalNameConfigs` is empty.
 - **Not generated:** the `anthropic_beta_*` twins of generally available
-  resources (`skill`, `rbac_group`, `rbac_group_member`), and the three
+  resources (`skill`, `rbac_group`, `rbac_group_member`,
+  `telemetry_destination`), and the three
   `anthropic_beta_bedrock_*` resources. The latter need another `platform`,
   which upstream records in Terraform private state; upjet doesn't keep private
   state, so every read after the create would be refused. For the same reason

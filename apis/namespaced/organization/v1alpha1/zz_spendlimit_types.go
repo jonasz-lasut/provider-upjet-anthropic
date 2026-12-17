@@ -13,6 +13,48 @@ import (
 	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
+type AmountInitParameters struct {
+}
+
+type AmountObservation struct {
+
+	// negative integer decimal string in the minor unit of the organization's billing currency (cents for USD): "50000" is $500.00.
+	// The per-user limit the member had before the raise, as a non-negative integer decimal string in the minor unit of the limit's `currency`.
+	Amount *string `json:"amount,omitempty" tf:"amount,omitempty"`
+}
+
+type AmountParameters struct {
+}
+
+type AutoRaiseInitParameters struct {
+}
+
+type AutoRaiseObservation struct {
+
+	// (String) RFC 3339 datetime at which the raise expires: the start of the limit's next period. The limit keeps the raised amount until Anthropic reverts it some time later, so this can be in the past.
+	// RFC 3339 datetime at which the raise expires: the start of the limit's next period. The limit keeps the raised amount until Anthropic reverts it some time later, so this can be in the past.
+	ExpiresAt *string `json:"expiresAt,omitempty" tf:"expires_at,omitempty"`
+
+	// user amount, or remove this limit so an inherited one applies again. (see below for nested schema)
+	RevertsTo *RevertsToObservation `json:"revertsTo,omitempty" tf:"reverts_to,omitempty"`
+
+	// limit increase request whose automatic approval set this limit.
+	// Tagged ID (`slir_...`) of the spend-limit increase request whose automatic approval set this limit.
+	SpendLimitIncreaseRequestID *string `json:"spendLimitIncreaseRequestId,omitempty" tf:"spend_limit_increase_request_id,omitempty"`
+}
+
+type AutoRaiseParameters struct {
+}
+
+type InheritedInitParameters struct {
+}
+
+type InheritedObservation struct {
+}
+
+type InheritedParameters struct {
+}
+
 type OrganizationInitParameters struct {
 }
 
@@ -20,6 +62,21 @@ type OrganizationObservation struct {
 }
 
 type OrganizationParameters struct {
+}
+
+type RevertsToInitParameters struct {
+}
+
+type RevertsToObservation struct {
+
+	// negative integer decimal string in the minor unit of the organization's billing currency (cents for USD): "50000" is $500.00.
+	Amount *AmountObservation `json:"amount,omitempty" tf:"amount,omitempty"`
+
+	// (Attributes) Always inherited for this variant. (see below for nested schema)
+	Inherited *InheritedObservation `json:"inherited,omitempty" tf:"inherited,omitempty"`
+}
+
+type RevertsToParameters struct {
 }
 
 type ScopeInitParameters struct {
@@ -88,6 +145,9 @@ type SpendLimitObservation struct {
 	// negative integer decimal string in the minor unit of the organization's billing currency (cents for USD): "50000" is $500.00.
 	// Limit amount as a non-negative integer decimal string in the minor unit of the organization's billing currency (cents for USD): "50000" is $500.00.
 	Amount *string `json:"amount,omitempty" tf:"amount,omitempty"`
+
+	// only. The automatic raise on this limit, or null if it has none. Only a Claude Enterprise member's per-user limit can have one. The raise is set when the member's spend-limit increase request is approved automatically, and Anthropic reverts the limit some time after the raise's expires_at. Setting the limit to a different amount before the revert, through this API or in claude.ai, ends the raise for good: this field becomes null and the limit is not reverted, even if a later write sets the raised amount again. Setting the same amount leaves the raise in place, and the limit still reverts. A later period's automatic approval can start a new raise on the same limit. (see below for nested schema)
+	AutoRaise *AutoRaiseObservation `json:"autoRaise,omitempty" tf:"auto_raise,omitempty"`
 
 	// beta header, in addition to the provider's betas. Changing only this list updates the resource in place.
 	// Values to send in the `anthropic-beta` header, in addition to the provider's `betas`. Changing only this list updates the resource in place.

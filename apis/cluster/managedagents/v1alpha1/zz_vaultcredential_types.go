@@ -232,6 +232,8 @@ type McpOauthInitParameters struct {
 	// When `access_token` expires, in RFC 3339.
 	//
 	// Must be in the future.
+	//
+	// When you change `access_token`, set `expires_at` to the new token's expiry too, or the new token keeps the old expiry.
 	ExpiresAt *string `json:"expiresAt,omitempty" tf:"expires_at,omitempty"`
 
 	// creates) the resource.
@@ -252,6 +254,8 @@ type McpOauthObservation struct {
 	// When `access_token` expires, in RFC 3339.
 	//
 	// Must be in the future.
+	//
+	// When you change `access_token`, set `expires_at` to the new token's expiry too, or the new token keeps the old expiry.
 	ExpiresAt *string `json:"expiresAt,omitempty" tf:"expires_at,omitempty"`
 
 	// creates) the resource. (see below for nested schema)
@@ -270,6 +274,8 @@ type McpOauthParameters struct {
 	// When `access_token` expires, in RFC 3339.
 	//
 	// Must be in the future.
+	//
+	// When you change `access_token`, set `expires_at` to the new token's expiry too, or the new token keeps the old expiry.
 	// +kubebuilder:validation:Optional
 	ExpiresAt *string `json:"expiresAt,omitempty" tf:"expires_at,omitempty"`
 
