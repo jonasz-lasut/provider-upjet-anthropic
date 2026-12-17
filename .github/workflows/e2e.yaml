@@ -8,6 +8,11 @@ on:
   issue_comment:
     types: [created]
 
+permissions:
+  contents: read
+  pull-requests: read
+  statuses: write
+
 jobs:
   check-permissions:
     runs-on: ubuntu-latest
@@ -16,15 +21,24 @@ jobs:
     steps:
       - name: Get Commenter Permissions
         id: check-permissions
+        env:
+          REPO: ${{ github.repository }}
+          COMMENTER: ${{ github.event.comment.user.login }}
+          # Login of a GitHub App that may start tests, such as my-app[bot]
+          ALLOWED_APP: ${{ vars.E2E_ALLOWED_APP }}
         run: |
           echo "Trigger keyword: '/test-examples'"
           echo "Go version: ${{ env.GO_VERSION }}"
 
-          REPO=${{ github.repository }}
-          COMMENTER=${{ github.event.comment.user.login }}
+          # An app isn't a collaborator, so the API has no permission for it
+          if [[ -n "$ALLOWED_APP" && "$COMMENTER" == "$ALLOWED_APP" ]]; then
+            echo "App $COMMENTER is allowed to start tests"
+            echo "permission=write" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
 
           # Fetch the commenter's repo-level permission grant
-          GRANTED=$(curl -s -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
+          GRANTED=$(curl -g -s -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
             -H "Accept: application/vnd.github.v3+json" \
             "https://api.github.com/repos/$REPO/collaborators/$COMMENTER/permission" | jq -r .permission)
 
