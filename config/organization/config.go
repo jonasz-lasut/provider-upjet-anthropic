@@ -56,7 +56,7 @@ func Configure(p *config.Provider) {
 		r.References["scope.workspace.workspace_id"] = config.Reference{TerraformName: workspace}
 	})
 
-	p.AddResourceConfigurator("anthropic_beta_telemetry_destination", func(r *config.Resource) {
+	p.AddResourceConfigurator("anthropic_telemetry_destination", func(r *config.Resource) {
 		r.References["workspaces.include.workspace_ids"] = config.Reference{TerraformName: workspace}
 		r.References["workspaces.exclude.workspace_ids"] = config.Reference{TerraformName: workspace}
 	})

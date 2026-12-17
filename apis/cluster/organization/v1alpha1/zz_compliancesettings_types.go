@@ -16,68 +16,68 @@ import (
 type ComplianceSettingsInitParameters struct {
 
 	// (Attributes) Desired state. (see below for nested schema)
-	State *ComplianceSettingsStateInitParameters `json:"state,omitempty" tf:"state,omitempty"`
+	State *StateInitParameters `json:"state,omitempty" tf:"state,omitempty"`
 }
 
 type ComplianceSettingsObservation struct {
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
 	// (Attributes) Desired state. (see below for nested schema)
-	State *ComplianceSettingsStateObservation `json:"state,omitempty" tf:"state,omitempty"`
+	State *StateObservation `json:"state,omitempty" tf:"state,omitempty"`
 }
 
 type ComplianceSettingsParameters struct {
 
 	// (Attributes) Desired state. (see below for nested schema)
 	// +kubebuilder:validation:Optional
-	State *ComplianceSettingsStateParameters `json:"state,omitempty" tf:"state,omitempty"`
+	State *StateParameters `json:"state,omitempty" tf:"state,omitempty"`
 }
 
-type ComplianceSettingsStateInitParameters struct {
-
-	// (Attributes) (see below for nested schema)
-	Disabled *StateDisabledInitParameters `json:"disabled,omitempty" tf:"disabled,omitempty"`
-
-	// (Attributes) (see below for nested schema)
-	Enabled *StateEnabledInitParameters `json:"enabled,omitempty" tf:"enabled,omitempty"`
+type DisabledInitParameters struct {
 }
 
-type ComplianceSettingsStateObservation struct {
-
-	// (Attributes) (see below for nested schema)
-	Disabled *StateDisabledParameters `json:"disabled,omitempty" tf:"disabled,omitempty"`
-
-	// (Attributes) (see below for nested schema)
-	Enabled *StateEnabledParameters `json:"enabled,omitempty" tf:"enabled,omitempty"`
+type DisabledObservation struct {
 }
 
-type ComplianceSettingsStateParameters struct {
+type DisabledParameters struct {
+}
+
+type EnabledInitParameters struct {
+}
+
+type EnabledObservation struct {
+}
+
+type EnabledParameters struct {
+}
+
+type StateInitParameters struct {
+
+	// (Attributes) (see below for nested schema)
+	Disabled *DisabledInitParameters `json:"disabled,omitempty" tf:"disabled,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	Enabled *EnabledInitParameters `json:"enabled,omitempty" tf:"enabled,omitempty"`
+}
+
+type StateObservation struct {
+
+	// (Attributes) (see below for nested schema)
+	Disabled *DisabledParameters `json:"disabled,omitempty" tf:"disabled,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	Enabled *EnabledParameters `json:"enabled,omitempty" tf:"enabled,omitempty"`
+}
+
+type StateParameters struct {
 
 	// (Attributes) (see below for nested schema)
 	// +kubebuilder:validation:Optional
-	Disabled *StateDisabledParameters `json:"disabled,omitempty" tf:"disabled,omitempty"`
+	Disabled *DisabledParameters `json:"disabled,omitempty" tf:"disabled,omitempty"`
 
 	// (Attributes) (see below for nested schema)
 	// +kubebuilder:validation:Optional
-	Enabled *StateEnabledParameters `json:"enabled,omitempty" tf:"enabled,omitempty"`
-}
-
-type StateDisabledInitParameters struct {
-}
-
-type StateDisabledObservation struct {
-}
-
-type StateDisabledParameters struct {
-}
-
-type StateEnabledInitParameters struct {
-}
-
-type StateEnabledObservation struct {
-}
-
-type StateEnabledParameters struct {
+	Enabled *EnabledParameters `json:"enabled,omitempty" tf:"enabled,omitempty"`
 }
 
 // ComplianceSettingsSpec defines the desired state of ComplianceSettings

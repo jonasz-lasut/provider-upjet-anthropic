@@ -43,27 +43,6 @@ type DeliveryHealthObservation struct {
 type DeliveryHealthParameters struct {
 }
 
-type DisabledInitParameters struct {
-}
-
-type DisabledObservation struct {
-
-	// only. (see below for nested schema)
-	Reason *ReasonObservation `json:"reason,omitempty" tf:"reason,omitempty"`
-}
-
-type DisabledParameters struct {
-}
-
-type EnabledInitParameters struct {
-}
-
-type EnabledObservation struct {
-}
-
-type EnabledParameters struct {
-}
-
 type ExcludeInitParameters struct {
 
 	// (Set of String) The IDs of the workspaces on the destination's list (wrkspc_...), at most 100. Without IDs, include covers no workspace and exclude covers all of them. The order of the IDs does not count. An archived workspace can't be added. One already on the list can stay, but a replacement fails until you remove it from the configuration.
@@ -189,19 +168,25 @@ type RedirectObservation struct {
 type RedirectParameters struct {
 }
 
-type StateInitParameters struct {
+type StateDisabledInitParameters struct {
 }
 
-type StateObservation struct {
+type StateDisabledObservation struct {
 
-	// (Attributes) (see below for nested schema)
-	Disabled *DisabledObservation `json:"disabled,omitempty" tf:"disabled,omitempty"`
-
-	// (Boolean) Whether the destination receives traces. Defaults to true on create. It cannot be null.
-	Enabled *EnabledObservation `json:"enabled,omitempty" tf:"enabled,omitempty"`
+	// only. (see below for nested schema)
+	Reason *ReasonObservation `json:"reason,omitempty" tf:"reason,omitempty"`
 }
 
-type StateParameters struct {
+type StateDisabledParameters struct {
+}
+
+type StateEnabledInitParameters struct {
+}
+
+type StateEnabledObservation struct {
+}
+
+type StateEnabledParameters struct {
 }
 
 type SustainedFailureInitParameters struct {
@@ -214,10 +199,6 @@ type SustainedFailureParameters struct {
 }
 
 type TelemetryDestinationInitParameters struct {
-
-	// beta header, in addition to the provider's betas. Changing only this list updates the resource in place.
-	// Values to send in the `anthropic-beta` header, in addition to the provider's `betas`. Changing only this list updates the resource in place.
-	Betas []*string `json:"betas,omitempty" tf:"betas,omitempty"`
 
 	// readable name for the destination. Optional. 1 to 255 characters.
 	// Human-readable name for the destination. Optional. 1 to 255 characters.
@@ -241,10 +222,6 @@ type TelemetryDestinationInitParameters struct {
 }
 
 type TelemetryDestinationObservation struct {
-
-	// beta header, in addition to the provider's betas. Changing only this list updates the resource in place.
-	// Values to send in the `anthropic-beta` header, in addition to the provider's `betas`. Changing only this list updates the resource in place.
-	Betas []*string `json:"betas,omitempty" tf:"betas,omitempty"`
 
 	// (String) Time the destination was created.
 	// Time the destination was created.
@@ -276,7 +253,7 @@ type TelemetryDestinationObservation struct {
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
 	// (Attributes) Whether the destination receives deliveries.
-	State *StateObservation `json:"state,omitempty" tf:"state,omitempty"`
+	State *TelemetryDestinationStateObservation `json:"state,omitempty" tf:"state,omitempty"`
 
 	// (Attributes) The settings for the traces that the destination receives. If you leave it out, every setting takes its default. (see below for nested schema)
 	Traces *TelemetryDestinationTracesObservation `json:"traces,omitempty" tf:"traces,omitempty"`
@@ -292,11 +269,6 @@ type TelemetryDestinationObservation struct {
 }
 
 type TelemetryDestinationParameters struct {
-
-	// beta header, in addition to the provider's betas. Changing only this list updates the resource in place.
-	// Values to send in the `anthropic-beta` header, in addition to the provider's `betas`. Changing only this list updates the resource in place.
-	// +kubebuilder:validation:Optional
-	Betas []*string `json:"betas,omitempty" tf:"betas,omitempty"`
 
 	// readable name for the destination. Optional. 1 to 255 characters.
 	// Human-readable name for the destination. Optional. 1 to 255 characters.
@@ -331,6 +303,21 @@ type TelemetryDestinationParameters struct {
 	// (Attributes) Which of the organization's workspaces the destination covers.
 	// +kubebuilder:validation:Optional
 	Workspaces *WorkspacesParameters `json:"workspaces,omitempty" tf:"workspaces,omitempty"`
+}
+
+type TelemetryDestinationStateInitParameters struct {
+}
+
+type TelemetryDestinationStateObservation struct {
+
+	// (Attributes) (see below for nested schema)
+	Disabled *StateDisabledObservation `json:"disabled,omitempty" tf:"disabled,omitempty"`
+
+	// (Boolean) Whether the destination receives traces. Defaults to true on create. It cannot be null.
+	Enabled *StateEnabledObservation `json:"enabled,omitempty" tf:"enabled,omitempty"`
+}
+
+type TelemetryDestinationStateParameters struct {
 }
 
 type TelemetryDestinationTracesInitParameters struct {

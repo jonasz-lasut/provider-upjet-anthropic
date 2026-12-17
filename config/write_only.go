@@ -37,7 +37,7 @@ const (
 // attributes next to it whose values are part of its version, because the API
 // discards the secret when they change.
 var writeOnlyVersionInputs = map[string]map[string][]string{
-	"anthropic_beta_telemetry_destination": {"headers_wo": {"endpoint_url"}},
+	"anthropic_telemetry_destination": {"headers_wo": {"endpoint_url"}},
 }
 
 // A writeOnlySecret is an attribute that the Terraform provider accepts and

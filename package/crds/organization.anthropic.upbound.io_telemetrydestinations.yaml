@@ -76,13 +76,6 @@ spec:
                 type: string
               forProvider:
                 properties:
-                  betas:
-                    description: |-
-                      beta header, in addition to the provider's betas. Changing only this list updates the resource in place.
-                      Values to send in the `anthropic-beta` header, in addition to the provider's `betas`. Changing only this list updates the resource in place.
-                    items:
-                      type: string
-                    type: array
                   displayName:
                     description: |-
                       readable name for the destination. Optional. 1 to 255 characters.
@@ -358,13 +351,6 @@ spec:
                   for example because of an external controller is managing them, like an
                   autoscaler.
                 properties:
-                  betas:
-                    description: |-
-                      beta header, in addition to the provider's betas. Changing only this list updates the resource in place.
-                      Values to send in the `anthropic-beta` header, in addition to the provider's `betas`. Changing only this list updates the resource in place.
-                    items:
-                      type: string
-                    type: array
                   displayName:
                     description: |-
                       readable name for the destination. Optional. 1 to 255 characters.
@@ -710,13 +696,6 @@ spec:
             properties:
               atProvider:
                 properties:
-                  betas:
-                    description: |-
-                      beta header, in addition to the provider's betas. Changing only this list updates the resource in place.
-                      Values to send in the `anthropic-beta` header, in addition to the provider's `betas`. Changing only this list updates the resource in place.
-                    items:
-                      type: string
-                    type: array
                   createdAt:
                     description: |-
                       (String) Time the destination was created.

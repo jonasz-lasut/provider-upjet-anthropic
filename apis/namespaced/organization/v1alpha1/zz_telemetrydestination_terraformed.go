@@ -16,7 +16,7 @@ import (
 
 // GetTerraformResourceType returns Terraform resource type for this TelemetryDestination
 func (mg *TelemetryDestination) GetTerraformResourceType() string {
-	return "anthropic_beta_telemetry_destination"
+	return "anthropic_telemetry_destination"
 }
 
 // GetConnectionDetailsMapping for this TelemetryDestination
@@ -126,5 +126,5 @@ func (tr *TelemetryDestination) LateInitialize(attrs []byte) (bool, error) {
 
 // GetTerraformSchemaVersion returns the associated Terraform schema version
 func (tr *TelemetryDestination) GetTerraformSchemaVersion() int {
-	return 1
+	return 0
 }

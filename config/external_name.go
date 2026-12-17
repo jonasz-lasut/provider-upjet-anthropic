@@ -24,9 +24,11 @@ var terraformPluginSDKExternalNameConfigs = map[string]config.ExternalName{}
 // which is all of them. A resource must appear in at most one of the two maps.
 //
 // Not generated, on purpose:
-//   - anthropic_beta_skill, anthropic_beta_rbac_group and
-//     anthropic_beta_rbac_group_member are the beta twins of resources that
-//     are generally available. Only the generally available one is generated.
+//   - anthropic_beta_skill, anthropic_beta_rbac_group,
+//     anthropic_beta_rbac_group_member and
+//     anthropic_beta_telemetry_destination are the beta twins of resources
+//     that are generally available. Only the generally available one is
+//     generated.
 //   - anthropic_beta_bedrock_agent, anthropic_beta_bedrock_memory_store and
 //     anthropic_beta_bedrock_memory need `platform = "bedrock"`. The upstream
 //     provider records the platform of a resource in Terraform private state,
@@ -49,19 +51,19 @@ var terraformPluginFrameworkExternalNameConfigs = map[string]config.ExternalName
 	"anthropic_skill":                   identifierFromAPI(),
 
 	// Organization (Admin API).
-	"anthropic_beta_spend_limit":           identifierFromAPI(),
-	"anthropic_beta_telemetry_destination": identifierFromAPI(),
-	"anthropic_compliance_settings":        organizationSingleton(),
-	"anthropic_external_key":               identifierFromAPI(),
-	"anthropic_federation_issuer":          identifierFromAPI(),
-	"anthropic_federation_rule":            identifierFromAPI(),
-	"anthropic_federation_rule_workspace":  identifierFromAPI(),
-	"anthropic_rbac_group":                 identifierFromAPI(),
-	"anthropic_rbac_group_member":          identifierFromAPI(),
-	"anthropic_service_account":            identifierFromAPI(),
-	"anthropic_workspace":                  identifierFromAPI(),
-	"anthropic_workspace_member":           identifierFromAPI(),
-	"anthropic_workspace_service_account":  identifierFromAPI(),
+	"anthropic_beta_spend_limit":          identifierFromAPI(),
+	"anthropic_compliance_settings":       organizationSingleton(),
+	"anthropic_external_key":              identifierFromAPI(),
+	"anthropic_federation_issuer":         identifierFromAPI(),
+	"anthropic_federation_rule":           identifierFromAPI(),
+	"anthropic_federation_rule_workspace": identifierFromAPI(),
+	"anthropic_rbac_group":                identifierFromAPI(),
+	"anthropic_rbac_group_member":         identifierFromAPI(),
+	"anthropic_service_account":           identifierFromAPI(),
+	"anthropic_telemetry_destination":     identifierFromAPI(),
+	"anthropic_workspace":                 identifierFromAPI(),
+	"anthropic_workspace_member":          identifierFromAPI(),
+	"anthropic_workspace_service_account": identifierFromAPI(),
 
 	// Claude Tag.
 	"anthropic_beta_claude_tag_bundle_target": identifierFromAPI(),

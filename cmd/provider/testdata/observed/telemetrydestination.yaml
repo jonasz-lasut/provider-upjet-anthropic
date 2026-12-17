@@ -1,0 +1,49 @@
+apiVersion: organization.anthropic.upbound.io/v1alpha1
+kind: TelemetryDestination
+metadata:
+  annotations:
+    crossplane.io/external-name: tdst_01Example000000000000001
+  name: example-telemetry-destination
+spec:
+  deletionPolicy: Delete
+  forProvider:
+    displayName: example-telemetry-destination
+    endpointUrl: https://otel.example.com
+    headersSecretRef:
+      name: example-telemetry-destination-headers
+      namespace: upbound-system
+    workspaces:
+      all: {}
+  initProvider: {}
+  managementPolicies:
+    - '*'
+  providerConfigRef:
+    name: default
+status:
+  atProvider:
+    createdAt: "2026-12-04T13:44:02.118734Z"
+    deliveryHealth:
+      traces: {}
+    displayName: example-telemetry-destination
+    endpointUrl: https://otel.example.com
+    headerNames:
+      - authorization
+    headersVersion: 271633764914169
+    id: tdst_01Example000000000000001
+    state:
+      enabled: {}
+    traces:
+      contentMode: metadata_only
+      enabled: true
+    updatedAt: "2026-12-04T13:44:02.118734Z"
+    workspaces:
+      all: {}
+---
+apiVersion: v1
+data:
+  authorization: QmVhcmVyIFJFUExBQ0VfV0lUSF9DT0xMRUNUT1JfVE9LRU4=
+kind: Secret
+metadata:
+  name: example-telemetry-destination-headers
+  namespace: upbound-system
+type: Opaque
