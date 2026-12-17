@@ -76,6 +76,12 @@ jobs:
         with:
           submodules: true
 
+      # The checkout has only the merge commit of the pull request. Without the
+      # base branch, both checks below skip every file.
+      - name: Fetch the Base Branch
+        if: github.event_name == 'pull_request'
+        run: git fetch --no-tags --depth=1 origin "+refs/heads/${GITHUB_BASE_REF}:refs/heads/${GITHUB_BASE_REF}"
+
       - name: Get modified CRDs
         id: modified-crds
         uses: tj-actions/changed-files@9426d40962ed5378910ee2e21d5f8c6fcbf2dd96 # v47.0.6
@@ -91,7 +97,7 @@ jobs:
           make crddiff
 
       - name: Report native schema version changes
-        if: ${{ inputs.upjet-based-provider }}
+        if: github.event_name == 'pull_request'
         run: |
           make schema-version-diff
 
