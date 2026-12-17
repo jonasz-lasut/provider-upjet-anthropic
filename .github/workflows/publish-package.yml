@@ -8,11 +8,18 @@ on:
         required: true
         type: string
 
+permissions:
+  contents: read
+  packages: write
+
 env:
   # Common versions
   DOCKER_BUILDX_VERSION: 'v0.39.1'
   UP_VERSION: stable/v0.56.0
   UP_DOMAIN: https://upbound.io
+  # Where the package goes. A fork sets the repository variable to a path in its
+  # own registry, such as ghcr.io/<owner>/<repository>.
+  XPKG_REG_ORGS: ${{ vars.XPKG_REG_ORG || 'xpkg.upbound.io/upbound' }}
 
 jobs:
   publish-provider-package:
@@ -38,7 +45,16 @@ jobs:
         with:
           version: ${{ env.DOCKER_BUILDX_VERSION }}
 
+      - name: Login to GitHub Container Registry
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        if: startsWith(env.XPKG_REG_ORGS, 'ghcr.io/')
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
       - name: Up Login
+        if: startsWith(env.XPKG_REG_ORGS, 'xpkg.upbound.io/')
         env:
           UP_TOKEN: ${{ secrets.XPKG_TOKEN }}
         run: |
@@ -47,12 +63,14 @@ jobs:
           /tmp/up login
 
       - name: Install docker-credential-up
+        if: startsWith(env.XPKG_REG_ORGS, 'xpkg.upbound.io/')
         run: |
           curl -fsSLo /tmp/docker-credential-up --create-dirs 'https://cli.upbound.io/${{ env.UP_VERSION }}/bin/linux_amd64/docker-credential-up' && \
           chmod +x /tmp/docker-credential-up && \
           sudo mv /tmp/docker-credential-up /usr/local/bin/docker-credential-up
 
       - name: Get creds
+        if: startsWith(env.XPKG_REG_ORGS, 'xpkg.upbound.io/')
         run: |
           echo "${{ env.UP_DOMAIN }}" | docker-credential-up get > $HOME/.up/up.token.json
           echo "DOCKER_USERNAME=$(cat $HOME/.up/up.token.json | jq -r '.Username')" >> $GITHUB_ENV
@@ -104,9 +122,9 @@ jobs:
 
       - name: Generate release notes
         env:
-          GH_TOKEN: ${{ secrets.UPBOUND_BOT_GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          RELEASE_BODY=$(gh release view ${{ inputs.version }} --repo upbound/provider-upjet-anthropic --json body -q .body 2>/dev/null || true)
+          RELEASE_BODY=$(gh release view ${{ inputs.version }} --repo ${{ github.repository }} --json body -q .body 2>/dev/null || true)
           if [ -n "$RELEASE_BODY" ]; then
             echo "$RELEASE_BODY" >> "release_notes.md"
           fi
@@ -125,6 +143,7 @@ jobs:
           make -j BRANCH_NAME=${GITHUB_REF##*/} ${{ inputs.version != '' && format('VERSION={0}', inputs.version) || '' }} publish
 
       - name: Append package assets for Marketplace
+        if: startsWith(env.XPKG_REG_ORGS, 'xpkg.upbound.io/')
         run: |
           extensions_dir=${{ github.workspace }}/extensions
 
@@ -136,4 +155,4 @@ jobs:
             cp ./release_notes.md $extensions_dir/release-notes/
           fi
 
-          /tmp/up alpha xpkg append xpkg.upbound.io/upbound/provider-anthropic:${{ inputs.version }} --extensions-root $extensions_dir
+          /tmp/up alpha xpkg append ${{ env.XPKG_REG_ORGS }}/provider-anthropic:${{ inputs.version }} --extensions-root $extensions_dir
