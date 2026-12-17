@@ -32,9 +32,6 @@ var terraformPluginSDKExternalNameConfigs = map[string]config.ExternalName{}
 //     provider records the platform of a resource in Terraform private state,
 //     which upjet does not keep, so every read after the create would be
 //     refused.
-//   - anthropic_beta_organization_webhook is left out until it can be tested
-//     end to end. Anthropic turns organization webhook endpoints on for each
-//     organization, and the API answers 404 until then.
 var terraformPluginFrameworkExternalNameConfigs = map[string]config.ExternalName{
 	// Claude Managed Agents.
 	"anthropic_beta_agent":              identifierFromAPI(),
@@ -49,6 +46,7 @@ var terraformPluginFrameworkExternalNameConfigs = map[string]config.ExternalName
 	"anthropic_skill":                   identifierFromAPI(),
 
 	// Organization (Admin API).
+	"anthropic_beta_organization_webhook":  identifierFromAPI(),
 	"anthropic_beta_spend_limit":           identifierFromAPI(),
 	"anthropic_beta_telemetry_destination": identifierFromAPI(),
 	"anthropic_compliance_settings":        organizationSingleton(),
