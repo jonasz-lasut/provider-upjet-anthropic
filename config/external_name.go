@@ -29,6 +29,10 @@ var terraformPluginSDKExternalNameConfigs = map[string]config.ExternalName{}
 //     anthropic_beta_telemetry_destination are the beta twins of resources
 //     that are generally available. Only the generally available one is
 //     generated.
+//   - anthropic_beta_workspace manages the same workspaces as
+//     anthropic_workspace, with inference_data_privacy on top, which attaches
+//     an anthropic_beta_external_storage. Only anthropic_workspace is
+//     generated, so the storage is attached outside the provider.
 //   - anthropic_beta_bedrock_agent, anthropic_beta_bedrock_memory_store and
 //     anthropic_beta_bedrock_memory need `platform = "bedrock"`. The upstream
 //     provider records the platform of a resource in Terraform private state,
@@ -51,6 +55,7 @@ var terraformPluginFrameworkExternalNameConfigs = map[string]config.ExternalName
 	"anthropic_skill":                   identifierFromAPI(),
 
 	// Organization (Admin API).
+	"anthropic_beta_external_storage":     identifierFromAPI(),
 	"anthropic_beta_spend_limit":          identifierFromAPI(),
 	"anthropic_compliance_settings":       organizationSingleton(),
 	"anthropic_external_key":              identifierFromAPI(),

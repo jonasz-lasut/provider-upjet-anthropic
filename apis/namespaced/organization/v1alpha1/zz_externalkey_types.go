@@ -37,41 +37,6 @@ type AttachmentObservation struct {
 type AttachmentParameters struct {
 }
 
-type AwsInitParameters struct {
-
-	// Region key.
-	// Full ARN of the AWS KMS key. On Claude Platform on AWS, alias ARNs are rejected, and your organization's own key must be a single-Region key.
-	KMSArn *string `json:"kmsArn,omitempty" tf:"kms_arn,omitempty"`
-
-	// (String) AWS region. Derived from kms_arn if omitted.
-	// AWS region. Derived from `kms_arn` if omitted.
-	Region *string `json:"region,omitempty" tf:"region,omitempty"`
-}
-
-type AwsObservation struct {
-
-	// Region key.
-	// Full ARN of the AWS KMS key. On Claude Platform on AWS, alias ARNs are rejected, and your organization's own key must be a single-Region key.
-	KMSArn *string `json:"kmsArn,omitempty" tf:"kms_arn,omitempty"`
-
-	// (String) AWS region. Derived from kms_arn if omitted.
-	// AWS region. Derived from `kms_arn` if omitted.
-	Region *string `json:"region,omitempty" tf:"region,omitempty"`
-}
-
-type AwsParameters struct {
-
-	// Region key.
-	// Full ARN of the AWS KMS key. On Claude Platform on AWS, alias ARNs are rejected, and your organization's own key must be a single-Region key.
-	// +kubebuilder:validation:Optional
-	KMSArn *string `json:"kmsArn,omitempty" tf:"kms_arn,omitempty"`
-
-	// (String) AWS region. Derived from kms_arn if omitted.
-	// AWS region. Derived from `kms_arn` if omitted.
-	// +kubebuilder:validation:Optional
-	Region *string `json:"region,omitempty" tf:"region,omitempty"`
-}
-
 type AzureInitParameters struct {
 
 	// tenant app registration in the customer's directory.
@@ -147,7 +112,7 @@ type ExternalKeyInitParameters struct {
 	Geo *string `json:"geo,omitempty" tf:"geo,omitempty"`
 
 	// (Attributes) KMS provider identity and auth coordinates.
-	ProviderConfig *ProviderConfigInitParameters `json:"providerConfig,omitempty" tf:"provider_config,omitempty"`
+	ProviderConfig *ExternalKeyProviderConfigInitParameters `json:"providerConfig,omitempty" tf:"provider_config,omitempty"`
 
 	// (String) ID of a user profile to bind the key to. A user profile represents one of your customers: bind a customer's key to that customer's user profile. A key bound to a user profile can only be attached to a Workspace that has the same user profile, and the binding cannot be changed later. Omit this field only for your organization's own key, never a customer's. A key created without a user profile ID can't be attached to a Workspace that has a user profile, and you can't add one to the key later.
 	// ID of a user profile to bind the key to. A user profile represents one of your customers: bind a customer's key to that customer's user profile. A key bound to a user profile can only be attached to a Workspace that has the same user profile, and the binding cannot be changed later. Omit this field only for your organization's own key, never a customer's. A key created without a user profile ID can't be attached to a Workspace that has a user profile, and you can't add one to the key later.
@@ -180,7 +145,7 @@ type ExternalKeyObservation struct {
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
 	// (Attributes) KMS provider identity and auth coordinates.
-	ProviderConfig *ProviderConfigObservation `json:"providerConfig,omitempty" tf:"provider_config,omitempty"`
+	ProviderConfig *ExternalKeyProviderConfigObservation `json:"providerConfig,omitempty" tf:"provider_config,omitempty"`
 
 	// (String)
 	UpdatedAt *string `json:"updatedAt,omitempty" tf:"updated_at,omitempty"`
@@ -210,7 +175,7 @@ type ExternalKeyParameters struct {
 
 	// (Attributes) KMS provider identity and auth coordinates.
 	// +kubebuilder:validation:Optional
-	ProviderConfig *ProviderConfigParameters `json:"providerConfig,omitempty" tf:"provider_config,omitempty"`
+	ProviderConfig *ExternalKeyProviderConfigParameters `json:"providerConfig,omitempty" tf:"provider_config,omitempty"`
 
 	// (String) ID of a user profile to bind the key to. A user profile represents one of your customers: bind a customer's key to that customer's user profile. A key bound to a user profile can only be attached to a Workspace that has the same user profile, and the binding cannot be changed later. Omit this field only for your organization's own key, never a customer's. A key created without a user profile ID can't be attached to a Workspace that has a user profile, and you can't add one to the key later.
 	// ID of a user profile to bind the key to. A user profile represents one of your customers: bind a customer's key to that customer's user profile. A key bound to a user profile can only be attached to a Workspace that has the same user profile, and the binding cannot be changed later. Omit this field only for your organization's own key, never a customer's. A key created without a user profile ID can't be attached to a Workspace that has a user profile, and you can't add one to the key later.
@@ -221,57 +186,35 @@ type ExternalKeyParameters struct {
 	UserProfileID *string `json:"userProfileId,omitempty" tf:"user_profile_id,omitempty"`
 }
 
-type GCPInitParameters struct {
-
-	// (String) Name of the key within the vault.
-	// Full resource name of the Cloud KMS key.
-	KeyName *string `json:"keyName,omitempty" tf:"key_name,omitempty"`
-}
-
-type GCPObservation struct {
-
-	// (String) Name of the key within the vault.
-	// Full resource name of the Cloud KMS key.
-	KeyName *string `json:"keyName,omitempty" tf:"key_name,omitempty"`
-}
-
-type GCPParameters struct {
-
-	// (String) Name of the key within the vault.
-	// Full resource name of the Cloud KMS key.
-	// +kubebuilder:validation:Optional
-	KeyName *string `json:"keyName,omitempty" tf:"key_name,omitempty"`
-}
-
-type ProviderConfigInitParameters struct {
+type ExternalKeyProviderConfigInitParameters struct {
 
 	// (Attributes) (see below for nested schema)
-	Aws *AwsInitParameters `json:"aws,omitempty" tf:"aws,omitempty"`
+	Aws *ProviderConfigAwsInitParameters `json:"aws,omitempty" tf:"aws,omitempty"`
 
 	// (Attributes) (see below for nested schema)
 	Azure *AzureInitParameters `json:"azure,omitempty" tf:"azure,omitempty"`
 
 	// (Attributes) (see below for nested schema)
-	GCP *GCPInitParameters `json:"gcp,omitempty" tf:"gcp,omitempty"`
+	GCP *ProviderConfigGCPInitParameters `json:"gcp,omitempty" tf:"gcp,omitempty"`
 }
 
-type ProviderConfigObservation struct {
+type ExternalKeyProviderConfigObservation struct {
 
 	// (Attributes) (see below for nested schema)
-	Aws *AwsObservation `json:"aws,omitempty" tf:"aws,omitempty"`
+	Aws *ProviderConfigAwsObservation `json:"aws,omitempty" tf:"aws,omitempty"`
 
 	// (Attributes) (see below for nested schema)
 	Azure *AzureObservation `json:"azure,omitempty" tf:"azure,omitempty"`
 
 	// (Attributes) (see below for nested schema)
-	GCP *GCPObservation `json:"gcp,omitempty" tf:"gcp,omitempty"`
+	GCP *ProviderConfigGCPObservation `json:"gcp,omitempty" tf:"gcp,omitempty"`
 }
 
-type ProviderConfigParameters struct {
+type ExternalKeyProviderConfigParameters struct {
 
 	// (Attributes) (see below for nested schema)
 	// +kubebuilder:validation:Optional
-	Aws *AwsParameters `json:"aws,omitempty" tf:"aws,omitempty"`
+	Aws *ProviderConfigAwsParameters `json:"aws,omitempty" tf:"aws,omitempty"`
 
 	// (Attributes) (see below for nested schema)
 	// +kubebuilder:validation:Optional
@@ -279,7 +222,64 @@ type ProviderConfigParameters struct {
 
 	// (Attributes) (see below for nested schema)
 	// +kubebuilder:validation:Optional
-	GCP *GCPParameters `json:"gcp,omitempty" tf:"gcp,omitempty"`
+	GCP *ProviderConfigGCPParameters `json:"gcp,omitempty" tf:"gcp,omitempty"`
+}
+
+type ProviderConfigAwsInitParameters struct {
+
+	// Region key.
+	// Full ARN of the AWS KMS key. On Claude Platform on AWS, alias ARNs are rejected, and your organization's own key must be a single-Region key.
+	KMSArn *string `json:"kmsArn,omitempty" tf:"kms_arn,omitempty"`
+
+	// (String) AWS region. Derived from kms_arn if omitted.
+	// AWS region. Derived from `kms_arn` if omitted.
+	Region *string `json:"region,omitempty" tf:"region,omitempty"`
+}
+
+type ProviderConfigAwsObservation struct {
+
+	// Region key.
+	// Full ARN of the AWS KMS key. On Claude Platform on AWS, alias ARNs are rejected, and your organization's own key must be a single-Region key.
+	KMSArn *string `json:"kmsArn,omitempty" tf:"kms_arn,omitempty"`
+
+	// (String) AWS region. Derived from kms_arn if omitted.
+	// AWS region. Derived from `kms_arn` if omitted.
+	Region *string `json:"region,omitempty" tf:"region,omitempty"`
+}
+
+type ProviderConfigAwsParameters struct {
+
+	// Region key.
+	// Full ARN of the AWS KMS key. On Claude Platform on AWS, alias ARNs are rejected, and your organization's own key must be a single-Region key.
+	// +kubebuilder:validation:Optional
+	KMSArn *string `json:"kmsArn,omitempty" tf:"kms_arn,omitempty"`
+
+	// (String) AWS region. Derived from kms_arn if omitted.
+	// AWS region. Derived from `kms_arn` if omitted.
+	// +kubebuilder:validation:Optional
+	Region *string `json:"region,omitempty" tf:"region,omitempty"`
+}
+
+type ProviderConfigGCPInitParameters struct {
+
+	// (String) Name of the key within the vault.
+	// Full resource name of the Cloud KMS key.
+	KeyName *string `json:"keyName,omitempty" tf:"key_name,omitempty"`
+}
+
+type ProviderConfigGCPObservation struct {
+
+	// (String) Name of the key within the vault.
+	// Full resource name of the Cloud KMS key.
+	KeyName *string `json:"keyName,omitempty" tf:"key_name,omitempty"`
+}
+
+type ProviderConfigGCPParameters struct {
+
+	// (String) Name of the key within the vault.
+	// Full resource name of the Cloud KMS key.
+	// +kubebuilder:validation:Optional
+	KeyName *string `json:"keyName,omitempty" tf:"key_name,omitempty"`
 }
 
 type UnattachedInitParameters struct {

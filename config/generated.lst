@@ -5,6 +5,7 @@
 "anthropic_beta_claude_tag_slack_workspace",
 "anthropic_beta_deployment",
 "anthropic_beta_environment",
+"anthropic_beta_external_storage",
 "anthropic_beta_memory",
 "anthropic_beta_memory_store",
 "anthropic_beta_spend_limit",

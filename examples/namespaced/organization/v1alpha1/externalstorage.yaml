@@ -1,0 +1,26 @@
+# A create registers the storage and then activates it, which is when
+# Anthropic checks the bucket. If the activation fails, the managed resource
+# still becomes Ready: status.atProvider.status then shows
+# pendingConfiguration instead of available or active. Delete the managed
+# resource and create it again once the bucket is set up.
+apiVersion: organization.anthropic.m.upbound.io/v1alpha1
+kind: ExternalStorage
+metadata:
+  annotations:
+    meta.upbound.io/example-id: organization/v1alpha1/externalstorage
+    upjet.upbound.io/manual-intervention: "Needs External Storage enabled for the organization, without which the API answers 404, and a real bucket that Anthropic can write to; replace spec.forProvider.providerConfig and apply by hand."
+  labels:
+    testing.upbound.io/example-name: organization-v1alpha1-externalstorage
+  name: example-external-storage
+  namespace: upbound-system
+spec:
+  forProvider:
+    displayName: example-external-storage
+    providerConfig:
+      aws:
+        accountId: "111122223333"
+        bucketName: example-external-storage
+        region: us-east-1
+  providerConfigRef:
+    kind: ClusterProviderConfig
+    name: admin
