@@ -332,12 +332,20 @@ spec:
               atProvider:
                 properties:
                   attachment:
-                    description: |-
-                      (String) Whether any workspace uses this config to encrypt its data — counting live and archived workspaces (an archived workspace's data remains encrypted under the config), excluding deleted ones. Only an attached config is used by the encryption path; an unattached config is inert and can be deleted.
-                      Available values: "attached", "unattached".
-                      Whether any workspace uses this config to encrypt its data — counting live and archived workspaces (an archived workspace's data remains encrypted under the config), excluding deleted ones. Only an attached config is used by the encryption path; an `unattached` config is inert and can be deleted.
-                      Available values: "attached", "unattached".
-                    type: string
+                    description: (Attributes) Whether any workspace uses this config
+                      to encrypt its data — counting live and archived workspaces
+                      (an archived workspace's data remains encrypted under the config),
+                      excluding deleted ones. Only an attached config is used by the
+                      encryption path; an unattached config is inert and can be deleted.
+                      (see below for nested schema)
+                    properties:
+                      attached:
+                        description: (Attributes) (see below for nested schema)
+                        type: object
+                      unattached:
+                        description: (Attributes) (see below for nested schema)
+                        type: object
+                    type: object
                   createdAt:
                     description: (String)
                     type: string

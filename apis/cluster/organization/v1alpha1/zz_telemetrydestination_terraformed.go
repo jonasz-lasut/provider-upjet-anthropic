@@ -126,5 +126,5 @@ func (tr *TelemetryDestination) LateInitialize(attrs []byte) (bool, error) {
 
 // GetTerraformSchemaVersion returns the associated Terraform schema version
 func (tr *TelemetryDestination) GetTerraformSchemaVersion() int {
-	return 0
+	return 1
 }

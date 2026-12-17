@@ -159,12 +159,26 @@ spec:
                       configuration control (see below for nested schema)
                     properties:
                       effort:
-                        description: |-
-                          model default; on update, omitting it leaves the stored value unchanged.
-                          Available values: "low", "medium", "high", "xhigh", "max".
-                          How hard Claude works on each inference call. Accepts a bare level string (`"high"`) or `{"type": "high"}`. On create, omitting it resolves the per-model default; on update, omitting it leaves the stored value unchanged.
-                          Available values: "low", "medium", "high", "xhigh", "max".
-                        type: string
+                        description: model default; on update, omitting it leaves
+                          the stored value unchanged, unless the model id changes.
+                          (see below for nested schema)
+                        properties:
+                          high:
+                            description: (Attributes) (see below for nested schema)
+                            type: object
+                          low:
+                            description: (Attributes) (see below for nested schema)
+                            type: object
+                          max:
+                            description: (Attributes) (see below for nested schema)
+                            type: object
+                          medium:
+                            description: (Attributes) (see below for nested schema)
+                            type: object
+                          xhigh:
+                            description: (Attributes) (see below for nested schema)
+                            type: object
+                        type: object
                       id:
                         description: |-
                           (String) The ID of this resource.
@@ -338,12 +352,20 @@ spec:
                                 description: (Attributes) (see below for nested schema)
                                 properties:
                                   inlineAgents:
-                                    description: |-
-                                      (String) Whether the agent can define inline agents when it spawns session threads. Defaults to enabled.
-                                      Available values: "enabled", "disabled".
-                                      Whether the agent can define inline agents when it spawns session threads. Defaults to enabled.
-                                      Available values: "enabled", "disabled".
-                                    type: string
+                                    description: (Attributes) Whether the agent can
+                                      define inline agents when it spawns session
+                                      threads. Defaults to enabled. (see below for
+                                      nested schema)
+                                    properties:
+                                      disabled:
+                                        description: (Attributes) (see below for nested
+                                          schema)
+                                        type: object
+                                      enabled:
+                                        description: (Attributes) (see below for nested
+                                          schema)
+                                        type: object
+                                    type: object
                                   predefinedAgents:
                                     description: (Attributes List) Predefined agents
                                       that this agent can spawn as session threads.
@@ -466,12 +488,20 @@ spec:
                                 description: (Attributes) (see below for nested schema)
                                 properties:
                                   inlineAgents:
-                                    description: |-
-                                      (String) Whether the agent can define inline agents when it spawns session threads. Defaults to enabled.
-                                      Available values: "enabled", "disabled".
-                                      Whether a run's plan can define inline agents. Defaults to enabled.
-                                      Available values: "enabled", "disabled".
-                                    type: string
+                                    description: (Attributes) Whether the agent can
+                                      define inline agents when it spawns session
+                                      threads. Defaults to enabled. (see below for
+                                      nested schema)
+                                    properties:
+                                      disabled:
+                                        description: (Attributes) (see below for nested
+                                          schema)
+                                        type: object
+                                      enabled:
+                                        description: (Attributes) (see below for nested
+                                          schema)
+                                        type: object
+                                    type: object
                                   predefinedAgents:
                                     description: (Attributes List) Predefined agents
                                       that this agent can spawn as session threads.
@@ -729,12 +759,22 @@ spec:
                                           Whether this tool is enabled and available to Claude. Overrides the default_config setting.
                                         type: boolean
                                       permissionPolicy:
-                                        description: |-
-                                          approved or require confirmation.
-                                          Available values: "always_allow", "always_ask", "auto".
-                                          Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-                                          Available values: "always_allow", "always_ask", "auto".
-                                        type: string
+                                        description: approved or require confirmation.
+                                          (see below for nested schema)
+                                        properties:
+                                          alwaysAllow:
+                                            description: (Attributes) (see below for
+                                              nested schema)
+                                            type: object
+                                          alwaysAsk:
+                                            description: (Attributes) (see below for
+                                              nested schema)
+                                            type: object
+                                          auto:
+                                            description: (Attributes) (see below for
+                                              nested schema)
+                                            type: object
+                                        type: object
                                     type: object
                                   edit:
                                     description: (Attributes) (see below for nested
@@ -746,12 +786,22 @@ spec:
                                           Whether this tool is enabled and available to Claude. Overrides the default_config setting.
                                         type: boolean
                                       permissionPolicy:
-                                        description: |-
-                                          approved or require confirmation.
-                                          Available values: "always_allow", "always_ask", "auto".
-                                          Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-                                          Available values: "always_allow", "always_ask", "auto".
-                                        type: string
+                                        description: approved or require confirmation.
+                                          (see below for nested schema)
+                                        properties:
+                                          alwaysAllow:
+                                            description: (Attributes) (see below for
+                                              nested schema)
+                                            type: object
+                                          alwaysAsk:
+                                            description: (Attributes) (see below for
+                                              nested schema)
+                                            type: object
+                                          auto:
+                                            description: (Attributes) (see below for
+                                              nested schema)
+                                            type: object
+                                        type: object
                                     type: object
                                   glob:
                                     description: (Attributes) (see below for nested
@@ -763,12 +813,22 @@ spec:
                                           Whether this tool is enabled and available to Claude. Overrides the default_config setting.
                                         type: boolean
                                       permissionPolicy:
-                                        description: |-
-                                          approved or require confirmation.
-                                          Available values: "always_allow", "always_ask", "auto".
-                                          Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-                                          Available values: "always_allow", "always_ask", "auto".
-                                        type: string
+                                        description: approved or require confirmation.
+                                          (see below for nested schema)
+                                        properties:
+                                          alwaysAllow:
+                                            description: (Attributes) (see below for
+                                              nested schema)
+                                            type: object
+                                          alwaysAsk:
+                                            description: (Attributes) (see below for
+                                              nested schema)
+                                            type: object
+                                          auto:
+                                            description: (Attributes) (see below for
+                                              nested schema)
+                                            type: object
+                                        type: object
                                     type: object
                                   grep:
                                     description: (Attributes) (see below for nested
@@ -780,12 +840,22 @@ spec:
                                           Whether this tool is enabled and available to Claude. Overrides the default_config setting.
                                         type: boolean
                                       permissionPolicy:
-                                        description: |-
-                                          approved or require confirmation.
-                                          Available values: "always_allow", "always_ask", "auto".
-                                          Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-                                          Available values: "always_allow", "always_ask", "auto".
-                                        type: string
+                                        description: approved or require confirmation.
+                                          (see below for nested schema)
+                                        properties:
+                                          alwaysAllow:
+                                            description: (Attributes) (see below for
+                                              nested schema)
+                                            type: object
+                                          alwaysAsk:
+                                            description: (Attributes) (see below for
+                                              nested schema)
+                                            type: object
+                                          auto:
+                                            description: (Attributes) (see below for
+                                              nested schema)
+                                            type: object
+                                        type: object
                                     type: object
                                   read:
                                     description: (Attributes) (see below for nested
@@ -797,12 +867,22 @@ spec:
                                           Whether this tool is enabled and available to Claude. Overrides the default_config setting.
                                         type: boolean
                                       permissionPolicy:
-                                        description: |-
-                                          approved or require confirmation.
-                                          Available values: "always_allow", "always_ask", "auto".
-                                          Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-                                          Available values: "always_allow", "always_ask", "auto".
-                                        type: string
+                                        description: approved or require confirmation.
+                                          (see below for nested schema)
+                                        properties:
+                                          alwaysAllow:
+                                            description: (Attributes) (see below for
+                                              nested schema)
+                                            type: object
+                                          alwaysAsk:
+                                            description: (Attributes) (see below for
+                                              nested schema)
+                                            type: object
+                                          auto:
+                                            description: (Attributes) (see below for
+                                              nested schema)
+                                            type: object
+                                        type: object
                                     type: object
                                   webFetch:
                                     description: (Attributes) (see below for nested
@@ -833,12 +913,22 @@ spec:
                                           Maximum number of tokens of fetched text content to include in context per call. Does not apply to binary content such as PDFs.
                                         type: number
                                       permissionPolicy:
-                                        description: |-
-                                          approved or require confirmation.
-                                          Available values: "always_allow", "always_ask", "auto".
-                                          Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-                                          Available values: "always_allow", "always_ask", "auto".
-                                        type: string
+                                        description: approved or require confirmation.
+                                          (see below for nested schema)
+                                        properties:
+                                          alwaysAllow:
+                                            description: (Attributes) (see below for
+                                              nested schema)
+                                            type: object
+                                          alwaysAsk:
+                                            description: (Attributes) (see below for
+                                              nested schema)
+                                            type: object
+                                          auto:
+                                            description: (Attributes) (see below for
+                                              nested schema)
+                                            type: object
+                                        type: object
                                       urlSources:
                                         description: (Attributes) Which sources contribute
                                           URLs the tool may fetch. Omit to allow every
@@ -961,12 +1051,20 @@ spec:
                                                 type: object
                                             type: object
                                           userInput:
-                                            description: |-
-                                              (String) Whether URLs in the text of user messages may be fetched: "all" (the default) or "none".
-                                              Available values: "all", "none".
-                                              Whether URLs in the text of user messages may be fetched: "all" (the default) or "none".
-                                              Available values: "all", "none".
-                                            type: string
+                                            description: '(Attributes) Whether URLs
+                                              in the text of user messages may be
+                                              fetched: "all" (the default) or "none".
+                                              (see below for nested schema)'
+                                            properties:
+                                              all:
+                                                description: (Attributes) (see below
+                                                  for nested schema)
+                                                type: object
+                                              none:
+                                                description: (Attributes) (see below
+                                                  for nested schema)
+                                                type: object
+                                            type: object
                                         type: object
                                     type: object
                                   webSearch:
@@ -993,12 +1091,22 @@ spec:
                                           Whether this tool is enabled and available to Claude. Overrides the default_config setting.
                                         type: boolean
                                       permissionPolicy:
-                                        description: |-
-                                          approved or require confirmation.
-                                          Available values: "always_allow", "always_ask", "auto".
-                                          Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-                                          Available values: "always_allow", "always_ask", "auto".
-                                        type: string
+                                        description: approved or require confirmation.
+                                          (see below for nested schema)
+                                        properties:
+                                          alwaysAllow:
+                                            description: (Attributes) (see below for
+                                              nested schema)
+                                            type: object
+                                          alwaysAsk:
+                                            description: (Attributes) (see below for
+                                              nested schema)
+                                            type: object
+                                          auto:
+                                            description: (Attributes) (see below for
+                                              nested schema)
+                                            type: object
+                                        type: object
                                       userLocation:
                                         description: (Attributes) Approximate user
                                           location for search result localization.
@@ -1036,12 +1144,22 @@ spec:
                                           Whether this tool is enabled and available to Claude. Overrides the default_config setting.
                                         type: boolean
                                       permissionPolicy:
-                                        description: |-
-                                          approved or require confirmation.
-                                          Available values: "always_allow", "always_ask", "auto".
-                                          Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-                                          Available values: "always_allow", "always_ask", "auto".
-                                        type: string
+                                        description: approved or require confirmation.
+                                          (see below for nested schema)
+                                        properties:
+                                          alwaysAllow:
+                                            description: (Attributes) (see below for
+                                              nested schema)
+                                            type: object
+                                          alwaysAsk:
+                                            description: (Attributes) (see below for
+                                              nested schema)
+                                            type: object
+                                          auto:
+                                            description: (Attributes) (see below for
+                                              nested schema)
+                                            type: object
+                                        type: object
                                     type: object
                                 type: object
                               type: array
@@ -1055,12 +1173,22 @@ spec:
                                     Whether tools are enabled and available to Claude by default. Defaults to true if not specified.
                                   type: boolean
                                 permissionPolicy:
-                                  description: |-
-                                    approved or require confirmation.
-                                    Available values: "always_allow", "always_ask", "auto".
-                                    Default permission policy for tools. Controls whether tool calls are auto-approved or require confirmation.
-                                    Available values: "always_allow", "always_ask", "auto".
-                                  type: string
+                                  description: approved or require confirmation. (see
+                                    below for nested schema)
+                                  properties:
+                                    alwaysAllow:
+                                      description: (Attributes) (see below for nested
+                                        schema)
+                                      type: object
+                                    alwaysAsk:
+                                      description: (Attributes) (see below for nested
+                                        schema)
+                                      type: object
+                                    auto:
+                                      description: (Attributes) (see below for nested
+                                        schema)
+                                      type: object
+                                  type: object
                               type: object
                           type: object
                         custom:
@@ -1081,6 +1209,23 @@ spec:
                                 readable name for the agent.
                                 Unique name for the tool. 1-128 characters; letters, digits, underscores, and hyphens.
                               type: string
+                            permissionPolicy:
+                              description: approved or require confirmation. (see
+                                below for nested schema)
+                              properties:
+                                alwaysAllow:
+                                  description: (Attributes) (see below for nested
+                                    schema)
+                                  type: object
+                                alwaysAsk:
+                                  description: (Attributes) (see below for nested
+                                    schema)
+                                  type: object
+                                auto:
+                                  description: (Attributes) (see below for nested
+                                    schema)
+                                  type: object
+                              type: object
                           type: object
                         mcpToolset:
                           description: (Attributes) (see below for nested schema)
@@ -1101,12 +1246,22 @@ spec:
                                       Name of the MCP tool to configure. 1-128 characters.
                                     type: string
                                   permissionPolicy:
-                                    description: |-
-                                      approved or require confirmation.
-                                      Available values: "always_allow", "always_ask", "auto".
-                                      Permission policy for this tool. Overrides the `default_config` setting.
-                                      Available values: "always_allow", "always_ask", "auto".
-                                    type: string
+                                    description: approved or require confirmation.
+                                      (see below for nested schema)
+                                    properties:
+                                      alwaysAllow:
+                                        description: (Attributes) (see below for nested
+                                          schema)
+                                        type: object
+                                      alwaysAsk:
+                                        description: (Attributes) (see below for nested
+                                          schema)
+                                        type: object
+                                      auto:
+                                        description: (Attributes) (see below for nested
+                                          schema)
+                                        type: object
+                                    type: object
                                 type: object
                               type: array
                             defaultConfig:
@@ -1119,12 +1274,22 @@ spec:
                                     Whether tools are enabled by default. Defaults to true if not specified.
                                   type: boolean
                                 permissionPolicy:
-                                  description: |-
-                                    approved or require confirmation.
-                                    Available values: "always_allow", "always_ask", "auto".
-                                    Default permission policy for tools from this server.
-                                    Available values: "always_allow", "always_ask", "auto".
-                                  type: string
+                                  description: approved or require confirmation. (see
+                                    below for nested schema)
+                                  properties:
+                                    alwaysAllow:
+                                      description: (Attributes) (see below for nested
+                                        schema)
+                                      type: object
+                                    alwaysAsk:
+                                      description: (Attributes) (see below for nested
+                                        schema)
+                                      type: object
+                                    auto:
+                                      description: (Attributes) (see below for nested
+                                        schema)
+                                      type: object
+                                  type: object
                               type: object
                             mcpServerName:
                               description: |-
@@ -1235,12 +1400,26 @@ spec:
                       configuration control (see below for nested schema)
                     properties:
                       effort:
-                        description: |-
-                          model default; on update, omitting it leaves the stored value unchanged.
-                          Available values: "low", "medium", "high", "xhigh", "max".
-                          How hard Claude works on each inference call. Accepts a bare level string (`"high"`) or `{"type": "high"}`. On create, omitting it resolves the per-model default; on update, omitting it leaves the stored value unchanged.
-                          Available values: "low", "medium", "high", "xhigh", "max".
-                        type: string
+                        description: model default; on update, omitting it leaves
+                          the stored value unchanged, unless the model id changes.
+                          (see below for nested schema)
+                        properties:
+                          high:
+                            description: (Attributes) (see below for nested schema)
+                            type: object
+                          low:
+                            description: (Attributes) (see below for nested schema)
+                            type: object
+                          max:
+                            description: (Attributes) (see below for nested schema)
+                            type: object
+                          medium:
+                            description: (Attributes) (see below for nested schema)
+                            type: object
+                          xhigh:
+                            description: (Attributes) (see below for nested schema)
+                            type: object
+                        type: object
                       id:
                         description: |-
                           (String) The ID of this resource.
@@ -1414,12 +1593,20 @@ spec:
                                 description: (Attributes) (see below for nested schema)
                                 properties:
                                   inlineAgents:
-                                    description: |-
-                                      (String) Whether the agent can define inline agents when it spawns session threads. Defaults to enabled.
-                                      Available values: "enabled", "disabled".
-                                      Whether the agent can define inline agents when it spawns session threads. Defaults to enabled.
-                                      Available values: "enabled", "disabled".
-                                    type: string
+                                    description: (Attributes) Whether the agent can
+                                      define inline agents when it spawns session
+                                      threads. Defaults to enabled. (see below for
+                                      nested schema)
+                                    properties:
+                                      disabled:
+                                        description: (Attributes) (see below for nested
+                                          schema)
+                                        type: object
+                                      enabled:
+                                        description: (Attributes) (see below for nested
+                                          schema)
+                                        type: object
+                                    type: object
                                   predefinedAgents:
                                     description: (Attributes List) Predefined agents
                                       that this agent can spawn as session threads.
@@ -1542,12 +1729,20 @@ spec:
                                 description: (Attributes) (see below for nested schema)
                                 properties:
                                   inlineAgents:
-                                    description: |-
-                                      (String) Whether the agent can define inline agents when it spawns session threads. Defaults to enabled.
-                                      Available values: "enabled", "disabled".
-                                      Whether a run's plan can define inline agents. Defaults to enabled.
-                                      Available values: "enabled", "disabled".
-                                    type: string
+                                    description: (Attributes) Whether the agent can
+                                      define inline agents when it spawns session
+                                      threads. Defaults to enabled. (see below for
+                                      nested schema)
+                                    properties:
+                                      disabled:
+                                        description: (Attributes) (see below for nested
+                                          schema)
+                                        type: object
+                                      enabled:
+                                        description: (Attributes) (see below for nested
+                                          schema)
+                                        type: object
+                                    type: object
                                   predefinedAgents:
                                     description: (Attributes List) Predefined agents
                                       that this agent can spawn as session threads.
@@ -1805,12 +2000,22 @@ spec:
                                           Whether this tool is enabled and available to Claude. Overrides the default_config setting.
                                         type: boolean
                                       permissionPolicy:
-                                        description: |-
-                                          approved or require confirmation.
-                                          Available values: "always_allow", "always_ask", "auto".
-                                          Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-                                          Available values: "always_allow", "always_ask", "auto".
-                                        type: string
+                                        description: approved or require confirmation.
+                                          (see below for nested schema)
+                                        properties:
+                                          alwaysAllow:
+                                            description: (Attributes) (see below for
+                                              nested schema)
+                                            type: object
+                                          alwaysAsk:
+                                            description: (Attributes) (see below for
+                                              nested schema)
+                                            type: object
+                                          auto:
+                                            description: (Attributes) (see below for
+                                              nested schema)
+                                            type: object
+                                        type: object
                                     type: object
                                   edit:
                                     description: (Attributes) (see below for nested
@@ -1822,12 +2027,22 @@ spec:
                                           Whether this tool is enabled and available to Claude. Overrides the default_config setting.
                                         type: boolean
                                       permissionPolicy:
-                                        description: |-
-                                          approved or require confirmation.
-                                          Available values: "always_allow", "always_ask", "auto".
-                                          Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-                                          Available values: "always_allow", "always_ask", "auto".
-                                        type: string
+                                        description: approved or require confirmation.
+                                          (see below for nested schema)
+                                        properties:
+                                          alwaysAllow:
+                                            description: (Attributes) (see below for
+                                              nested schema)
+                                            type: object
+                                          alwaysAsk:
+                                            description: (Attributes) (see below for
+                                              nested schema)
+                                            type: object
+                                          auto:
+                                            description: (Attributes) (see below for
+                                              nested schema)
+                                            type: object
+                                        type: object
                                     type: object
                                   glob:
                                     description: (Attributes) (see below for nested
@@ -1839,12 +2054,22 @@ spec:
                                           Whether this tool is enabled and available to Claude. Overrides the default_config setting.
                                         type: boolean
                                       permissionPolicy:
-                                        description: |-
-                                          approved or require confirmation.
-                                          Available values: "always_allow", "always_ask", "auto".
-                                          Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-                                          Available values: "always_allow", "always_ask", "auto".
-                                        type: string
+                                        description: approved or require confirmation.
+                                          (see below for nested schema)
+                                        properties:
+                                          alwaysAllow:
+                                            description: (Attributes) (see below for
+                                              nested schema)
+                                            type: object
+                                          alwaysAsk:
+                                            description: (Attributes) (see below for
+                                              nested schema)
+                                            type: object
+                                          auto:
+                                            description: (Attributes) (see below for
+                                              nested schema)
+                                            type: object
+                                        type: object
                                     type: object
                                   grep:
                                     description: (Attributes) (see below for nested
@@ -1856,12 +2081,22 @@ spec:
                                           Whether this tool is enabled and available to Claude. Overrides the default_config setting.
                                         type: boolean
                                       permissionPolicy:
-                                        description: |-
-                                          approved or require confirmation.
-                                          Available values: "always_allow", "always_ask", "auto".
-                                          Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-                                          Available values: "always_allow", "always_ask", "auto".
-                                        type: string
+                                        description: approved or require confirmation.
+                                          (see below for nested schema)
+                                        properties:
+                                          alwaysAllow:
+                                            description: (Attributes) (see below for
+                                              nested schema)
+                                            type: object
+                                          alwaysAsk:
+                                            description: (Attributes) (see below for
+                                              nested schema)
+                                            type: object
+                                          auto:
+                                            description: (Attributes) (see below for
+                                              nested schema)
+                                            type: object
+                                        type: object
                                     type: object
                                   read:
                                     description: (Attributes) (see below for nested
@@ -1873,12 +2108,22 @@ spec:
                                           Whether this tool is enabled and available to Claude. Overrides the default_config setting.
                                         type: boolean
                                       permissionPolicy:
-                                        description: |-
-                                          approved or require confirmation.
-                                          Available values: "always_allow", "always_ask", "auto".
-                                          Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-                                          Available values: "always_allow", "always_ask", "auto".
-                                        type: string
+                                        description: approved or require confirmation.
+                                          (see below for nested schema)
+                                        properties:
+                                          alwaysAllow:
+                                            description: (Attributes) (see below for
+                                              nested schema)
+                                            type: object
+                                          alwaysAsk:
+                                            description: (Attributes) (see below for
+                                              nested schema)
+                                            type: object
+                                          auto:
+                                            description: (Attributes) (see below for
+                                              nested schema)
+                                            type: object
+                                        type: object
                                     type: object
                                   webFetch:
                                     description: (Attributes) (see below for nested
@@ -1909,12 +2154,22 @@ spec:
                                           Maximum number of tokens of fetched text content to include in context per call. Does not apply to binary content such as PDFs.
                                         type: number
                                       permissionPolicy:
-                                        description: |-
-                                          approved or require confirmation.
-                                          Available values: "always_allow", "always_ask", "auto".
-                                          Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-                                          Available values: "always_allow", "always_ask", "auto".
-                                        type: string
+                                        description: approved or require confirmation.
+                                          (see below for nested schema)
+                                        properties:
+                                          alwaysAllow:
+                                            description: (Attributes) (see below for
+                                              nested schema)
+                                            type: object
+                                          alwaysAsk:
+                                            description: (Attributes) (see below for
+                                              nested schema)
+                                            type: object
+                                          auto:
+                                            description: (Attributes) (see below for
+                                              nested schema)
+                                            type: object
+                                        type: object
                                       urlSources:
                                         description: (Attributes) Which sources contribute
                                           URLs the tool may fetch. Omit to allow every
@@ -2037,12 +2292,20 @@ spec:
                                                 type: object
                                             type: object
                                           userInput:
-                                            description: |-
-                                              (String) Whether URLs in the text of user messages may be fetched: "all" (the default) or "none".
-                                              Available values: "all", "none".
-                                              Whether URLs in the text of user messages may be fetched: "all" (the default) or "none".
-                                              Available values: "all", "none".
-                                            type: string
+                                            description: '(Attributes) Whether URLs
+                                              in the text of user messages may be
+                                              fetched: "all" (the default) or "none".
+                                              (see below for nested schema)'
+                                            properties:
+                                              all:
+                                                description: (Attributes) (see below
+                                                  for nested schema)
+                                                type: object
+                                              none:
+                                                description: (Attributes) (see below
+                                                  for nested schema)
+                                                type: object
+                                            type: object
                                         type: object
                                     type: object
                                   webSearch:
@@ -2069,12 +2332,22 @@ spec:
                                           Whether this tool is enabled and available to Claude. Overrides the default_config setting.
                                         type: boolean
                                       permissionPolicy:
-                                        description: |-
-                                          approved or require confirmation.
-                                          Available values: "always_allow", "always_ask", "auto".
-                                          Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-                                          Available values: "always_allow", "always_ask", "auto".
-                                        type: string
+                                        description: approved or require confirmation.
+                                          (see below for nested schema)
+                                        properties:
+                                          alwaysAllow:
+                                            description: (Attributes) (see below for
+                                              nested schema)
+                                            type: object
+                                          alwaysAsk:
+                                            description: (Attributes) (see below for
+                                              nested schema)
+                                            type: object
+                                          auto:
+                                            description: (Attributes) (see below for
+                                              nested schema)
+                                            type: object
+                                        type: object
                                       userLocation:
                                         description: (Attributes) Approximate user
                                           location for search result localization.
@@ -2112,12 +2385,22 @@ spec:
                                           Whether this tool is enabled and available to Claude. Overrides the default_config setting.
                                         type: boolean
                                       permissionPolicy:
-                                        description: |-
-                                          approved or require confirmation.
-                                          Available values: "always_allow", "always_ask", "auto".
-                                          Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-                                          Available values: "always_allow", "always_ask", "auto".
-                                        type: string
+                                        description: approved or require confirmation.
+                                          (see below for nested schema)
+                                        properties:
+                                          alwaysAllow:
+                                            description: (Attributes) (see below for
+                                              nested schema)
+                                            type: object
+                                          alwaysAsk:
+                                            description: (Attributes) (see below for
+                                              nested schema)
+                                            type: object
+                                          auto:
+                                            description: (Attributes) (see below for
+                                              nested schema)
+                                            type: object
+                                        type: object
                                     type: object
                                 type: object
                               type: array
@@ -2131,12 +2414,22 @@ spec:
                                     Whether tools are enabled and available to Claude by default. Defaults to true if not specified.
                                   type: boolean
                                 permissionPolicy:
-                                  description: |-
-                                    approved or require confirmation.
-                                    Available values: "always_allow", "always_ask", "auto".
-                                    Default permission policy for tools. Controls whether tool calls are auto-approved or require confirmation.
-                                    Available values: "always_allow", "always_ask", "auto".
-                                  type: string
+                                  description: approved or require confirmation. (see
+                                    below for nested schema)
+                                  properties:
+                                    alwaysAllow:
+                                      description: (Attributes) (see below for nested
+                                        schema)
+                                      type: object
+                                    alwaysAsk:
+                                      description: (Attributes) (see below for nested
+                                        schema)
+                                      type: object
+                                    auto:
+                                      description: (Attributes) (see below for nested
+                                        schema)
+                                      type: object
+                                  type: object
                               type: object
                           type: object
                         custom:
@@ -2157,6 +2450,23 @@ spec:
                                 readable name for the agent.
                                 Unique name for the tool. 1-128 characters; letters, digits, underscores, and hyphens.
                               type: string
+                            permissionPolicy:
+                              description: approved or require confirmation. (see
+                                below for nested schema)
+                              properties:
+                                alwaysAllow:
+                                  description: (Attributes) (see below for nested
+                                    schema)
+                                  type: object
+                                alwaysAsk:
+                                  description: (Attributes) (see below for nested
+                                    schema)
+                                  type: object
+                                auto:
+                                  description: (Attributes) (see below for nested
+                                    schema)
+                                  type: object
+                              type: object
                           type: object
                         mcpToolset:
                           description: (Attributes) (see below for nested schema)
@@ -2177,12 +2487,22 @@ spec:
                                       Name of the MCP tool to configure. 1-128 characters.
                                     type: string
                                   permissionPolicy:
-                                    description: |-
-                                      approved or require confirmation.
-                                      Available values: "always_allow", "always_ask", "auto".
-                                      Permission policy for this tool. Overrides the `default_config` setting.
-                                      Available values: "always_allow", "always_ask", "auto".
-                                    type: string
+                                    description: approved or require confirmation.
+                                      (see below for nested schema)
+                                    properties:
+                                      alwaysAllow:
+                                        description: (Attributes) (see below for nested
+                                          schema)
+                                        type: object
+                                      alwaysAsk:
+                                        description: (Attributes) (see below for nested
+                                          schema)
+                                        type: object
+                                      auto:
+                                        description: (Attributes) (see below for nested
+                                          schema)
+                                        type: object
+                                    type: object
                                 type: object
                               type: array
                             defaultConfig:
@@ -2195,12 +2515,22 @@ spec:
                                     Whether tools are enabled by default. Defaults to true if not specified.
                                   type: boolean
                                 permissionPolicy:
-                                  description: |-
-                                    approved or require confirmation.
-                                    Available values: "always_allow", "always_ask", "auto".
-                                    Default permission policy for tools from this server.
-                                    Available values: "always_allow", "always_ask", "auto".
-                                  type: string
+                                  description: approved or require confirmation. (see
+                                    below for nested schema)
+                                  properties:
+                                    alwaysAllow:
+                                      description: (Attributes) (see below for nested
+                                        schema)
+                                      type: object
+                                    alwaysAsk:
+                                      description: (Attributes) (see below for nested
+                                        schema)
+                                      type: object
+                                    auto:
+                                      description: (Attributes) (see below for nested
+                                        schema)
+                                      type: object
+                                  type: object
                               type: object
                             mcpServerName:
                               description: |-
@@ -2392,12 +2722,26 @@ spec:
                       configuration control (see below for nested schema)
                     properties:
                       effort:
-                        description: |-
-                          model default; on update, omitting it leaves the stored value unchanged.
-                          Available values: "low", "medium", "high", "xhigh", "max".
-                          How hard Claude works on each inference call. Accepts a bare level string (`"high"`) or `{"type": "high"}`. On create, omitting it resolves the per-model default; on update, omitting it leaves the stored value unchanged.
-                          Available values: "low", "medium", "high", "xhigh", "max".
-                        type: string
+                        description: model default; on update, omitting it leaves
+                          the stored value unchanged, unless the model id changes.
+                          (see below for nested schema)
+                        properties:
+                          high:
+                            description: (Attributes) (see below for nested schema)
+                            type: object
+                          low:
+                            description: (Attributes) (see below for nested schema)
+                            type: object
+                          max:
+                            description: (Attributes) (see below for nested schema)
+                            type: object
+                          medium:
+                            description: (Attributes) (see below for nested schema)
+                            type: object
+                          xhigh:
+                            description: (Attributes) (see below for nested schema)
+                            type: object
+                        type: object
                       id:
                         description: |-
                           (String) The ID of this resource.
@@ -2495,12 +2839,20 @@ spec:
                                 description: (Attributes) (see below for nested schema)
                                 properties:
                                   inlineAgents:
-                                    description: |-
-                                      (String) Whether the agent can define inline agents when it spawns session threads. Defaults to enabled.
-                                      Available values: "enabled", "disabled".
-                                      Whether the agent can define inline agents when it spawns session threads. Defaults to enabled.
-                                      Available values: "enabled", "disabled".
-                                    type: string
+                                    description: (Attributes) Whether the agent can
+                                      define inline agents when it spawns session
+                                      threads. Defaults to enabled. (see below for
+                                      nested schema)
+                                    properties:
+                                      disabled:
+                                        description: (Attributes) (see below for nested
+                                          schema)
+                                        type: object
+                                      enabled:
+                                        description: (Attributes) (see below for nested
+                                          schema)
+                                        type: object
+                                    type: object
                                   predefinedAgents:
                                     description: (Attributes List) Predefined agents
                                       that this agent can spawn as session threads.
@@ -2545,12 +2897,20 @@ spec:
                                 description: (Attributes) (see below for nested schema)
                                 properties:
                                   inlineAgents:
-                                    description: |-
-                                      (String) Whether the agent can define inline agents when it spawns session threads. Defaults to enabled.
-                                      Available values: "enabled", "disabled".
-                                      Whether a run's plan can define inline agents. Defaults to enabled.
-                                      Available values: "enabled", "disabled".
-                                    type: string
+                                    description: (Attributes) Whether the agent can
+                                      define inline agents when it spawns session
+                                      threads. Defaults to enabled. (see below for
+                                      nested schema)
+                                    properties:
+                                      disabled:
+                                        description: (Attributes) (see below for nested
+                                          schema)
+                                        type: object
+                                      enabled:
+                                        description: (Attributes) (see below for nested
+                                          schema)
+                                        type: object
+                                    type: object
                                   predefinedAgents:
                                     description: (Attributes List) Predefined agents
                                       that this agent can spawn as session threads.
@@ -2654,12 +3014,22 @@ spec:
                                           Whether this tool is enabled and available to Claude. Overrides the default_config setting.
                                         type: boolean
                                       permissionPolicy:
-                                        description: |-
-                                          approved or require confirmation.
-                                          Available values: "always_allow", "always_ask", "auto".
-                                          Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-                                          Available values: "always_allow", "always_ask", "auto".
-                                        type: string
+                                        description: approved or require confirmation.
+                                          (see below for nested schema)
+                                        properties:
+                                          alwaysAllow:
+                                            description: (Attributes) (see below for
+                                              nested schema)
+                                            type: object
+                                          alwaysAsk:
+                                            description: (Attributes) (see below for
+                                              nested schema)
+                                            type: object
+                                          auto:
+                                            description: (Attributes) (see below for
+                                              nested schema)
+                                            type: object
+                                        type: object
                                     type: object
                                   edit:
                                     description: (Attributes) (see below for nested
@@ -2671,12 +3041,22 @@ spec:
                                           Whether this tool is enabled and available to Claude. Overrides the default_config setting.
                                         type: boolean
                                       permissionPolicy:
-                                        description: |-
-                                          approved or require confirmation.
-                                          Available values: "always_allow", "always_ask", "auto".
-                                          Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-                                          Available values: "always_allow", "always_ask", "auto".
-                                        type: string
+                                        description: approved or require confirmation.
+                                          (see below for nested schema)
+                                        properties:
+                                          alwaysAllow:
+                                            description: (Attributes) (see below for
+                                              nested schema)
+                                            type: object
+                                          alwaysAsk:
+                                            description: (Attributes) (see below for
+                                              nested schema)
+                                            type: object
+                                          auto:
+                                            description: (Attributes) (see below for
+                                              nested schema)
+                                            type: object
+                                        type: object
                                     type: object
                                   glob:
                                     description: (Attributes) (see below for nested
@@ -2688,12 +3068,22 @@ spec:
                                           Whether this tool is enabled and available to Claude. Overrides the default_config setting.
                                         type: boolean
                                       permissionPolicy:
-                                        description: |-
-                                          approved or require confirmation.
-                                          Available values: "always_allow", "always_ask", "auto".
-                                          Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-                                          Available values: "always_allow", "always_ask", "auto".
-                                        type: string
+                                        description: approved or require confirmation.
+                                          (see below for nested schema)
+                                        properties:
+                                          alwaysAllow:
+                                            description: (Attributes) (see below for
+                                              nested schema)
+                                            type: object
+                                          alwaysAsk:
+                                            description: (Attributes) (see below for
+                                              nested schema)
+                                            type: object
+                                          auto:
+                                            description: (Attributes) (see below for
+                                              nested schema)
+                                            type: object
+                                        type: object
                                     type: object
                                   grep:
                                     description: (Attributes) (see below for nested
@@ -2705,12 +3095,22 @@ spec:
                                           Whether this tool is enabled and available to Claude. Overrides the default_config setting.
                                         type: boolean
                                       permissionPolicy:
-                                        description: |-
-                                          approved or require confirmation.
-                                          Available values: "always_allow", "always_ask", "auto".
-                                          Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-                                          Available values: "always_allow", "always_ask", "auto".
-                                        type: string
+                                        description: approved or require confirmation.
+                                          (see below for nested schema)
+                                        properties:
+                                          alwaysAllow:
+                                            description: (Attributes) (see below for
+                                              nested schema)
+                                            type: object
+                                          alwaysAsk:
+                                            description: (Attributes) (see below for
+                                              nested schema)
+                                            type: object
+                                          auto:
+                                            description: (Attributes) (see below for
+                                              nested schema)
+                                            type: object
+                                        type: object
                                     type: object
                                   read:
                                     description: (Attributes) (see below for nested
@@ -2722,12 +3122,22 @@ spec:
                                           Whether this tool is enabled and available to Claude. Overrides the default_config setting.
                                         type: boolean
                                       permissionPolicy:
-                                        description: |-
-                                          approved or require confirmation.
-                                          Available values: "always_allow", "always_ask", "auto".
-                                          Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-                                          Available values: "always_allow", "always_ask", "auto".
-                                        type: string
+                                        description: approved or require confirmation.
+                                          (see below for nested schema)
+                                        properties:
+                                          alwaysAllow:
+                                            description: (Attributes) (see below for
+                                              nested schema)
+                                            type: object
+                                          alwaysAsk:
+                                            description: (Attributes) (see below for
+                                              nested schema)
+                                            type: object
+                                          auto:
+                                            description: (Attributes) (see below for
+                                              nested schema)
+                                            type: object
+                                        type: object
                                     type: object
                                   webFetch:
                                     description: (Attributes) (see below for nested
@@ -2758,12 +3168,22 @@ spec:
                                           Maximum number of tokens of fetched text content to include in context per call. Does not apply to binary content such as PDFs.
                                         type: number
                                       permissionPolicy:
-                                        description: |-
-                                          approved or require confirmation.
-                                          Available values: "always_allow", "always_ask", "auto".
-                                          Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-                                          Available values: "always_allow", "always_ask", "auto".
-                                        type: string
+                                        description: approved or require confirmation.
+                                          (see below for nested schema)
+                                        properties:
+                                          alwaysAllow:
+                                            description: (Attributes) (see below for
+                                              nested schema)
+                                            type: object
+                                          alwaysAsk:
+                                            description: (Attributes) (see below for
+                                              nested schema)
+                                            type: object
+                                          auto:
+                                            description: (Attributes) (see below for
+                                              nested schema)
+                                            type: object
+                                        type: object
                                       urlSources:
                                         description: (Attributes) Which sources contribute
                                           URLs the tool may fetch. Omit to allow every
@@ -2886,12 +3306,20 @@ spec:
                                                 type: object
                                             type: object
                                           userInput:
-                                            description: |-
-                                              (String) Whether URLs in the text of user messages may be fetched: "all" (the default) or "none".
-                                              Available values: "all", "none".
-                                              Whether URLs in the text of user messages may be fetched: "all" (the default) or "none".
-                                              Available values: "all", "none".
-                                            type: string
+                                            description: '(Attributes) Whether URLs
+                                              in the text of user messages may be
+                                              fetched: "all" (the default) or "none".
+                                              (see below for nested schema)'
+                                            properties:
+                                              all:
+                                                description: (Attributes) (see below
+                                                  for nested schema)
+                                                type: object
+                                              none:
+                                                description: (Attributes) (see below
+                                                  for nested schema)
+                                                type: object
+                                            type: object
                                         type: object
                                     type: object
                                   webSearch:
@@ -2918,12 +3346,22 @@ spec:
                                           Whether this tool is enabled and available to Claude. Overrides the default_config setting.
                                         type: boolean
                                       permissionPolicy:
-                                        description: |-
-                                          approved or require confirmation.
-                                          Available values: "always_allow", "always_ask", "auto".
-                                          Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-                                          Available values: "always_allow", "always_ask", "auto".
-                                        type: string
+                                        description: approved or require confirmation.
+                                          (see below for nested schema)
+                                        properties:
+                                          alwaysAllow:
+                                            description: (Attributes) (see below for
+                                              nested schema)
+                                            type: object
+                                          alwaysAsk:
+                                            description: (Attributes) (see below for
+                                              nested schema)
+                                            type: object
+                                          auto:
+                                            description: (Attributes) (see below for
+                                              nested schema)
+                                            type: object
+                                        type: object
                                       userLocation:
                                         description: (Attributes) Approximate user
                                           location for search result localization.
@@ -2961,12 +3399,22 @@ spec:
                                           Whether this tool is enabled and available to Claude. Overrides the default_config setting.
                                         type: boolean
                                       permissionPolicy:
-                                        description: |-
-                                          approved or require confirmation.
-                                          Available values: "always_allow", "always_ask", "auto".
-                                          Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-                                          Available values: "always_allow", "always_ask", "auto".
-                                        type: string
+                                        description: approved or require confirmation.
+                                          (see below for nested schema)
+                                        properties:
+                                          alwaysAllow:
+                                            description: (Attributes) (see below for
+                                              nested schema)
+                                            type: object
+                                          alwaysAsk:
+                                            description: (Attributes) (see below for
+                                              nested schema)
+                                            type: object
+                                          auto:
+                                            description: (Attributes) (see below for
+                                              nested schema)
+                                            type: object
+                                        type: object
                                     type: object
                                 type: object
                               type: array
@@ -2980,12 +3428,22 @@ spec:
                                     Whether tools are enabled and available to Claude by default. Defaults to true if not specified.
                                   type: boolean
                                 permissionPolicy:
-                                  description: |-
-                                    approved or require confirmation.
-                                    Available values: "always_allow", "always_ask", "auto".
-                                    Default permission policy for tools. Controls whether tool calls are auto-approved or require confirmation.
-                                    Available values: "always_allow", "always_ask", "auto".
-                                  type: string
+                                  description: approved or require confirmation. (see
+                                    below for nested schema)
+                                  properties:
+                                    alwaysAllow:
+                                      description: (Attributes) (see below for nested
+                                        schema)
+                                      type: object
+                                    alwaysAsk:
+                                      description: (Attributes) (see below for nested
+                                        schema)
+                                      type: object
+                                    auto:
+                                      description: (Attributes) (see below for nested
+                                        schema)
+                                      type: object
+                                  type: object
                               type: object
                           type: object
                         custom:
@@ -3006,6 +3464,23 @@ spec:
                                 readable name for the agent.
                                 Unique name for the tool. 1-128 characters; letters, digits, underscores, and hyphens.
                               type: string
+                            permissionPolicy:
+                              description: approved or require confirmation. (see
+                                below for nested schema)
+                              properties:
+                                alwaysAllow:
+                                  description: (Attributes) (see below for nested
+                                    schema)
+                                  type: object
+                                alwaysAsk:
+                                  description: (Attributes) (see below for nested
+                                    schema)
+                                  type: object
+                                auto:
+                                  description: (Attributes) (see below for nested
+                                    schema)
+                                  type: object
+                              type: object
                           type: object
                         mcpToolset:
                           description: (Attributes) (see below for nested schema)
@@ -3026,12 +3501,22 @@ spec:
                                       Name of the MCP tool to configure. 1-128 characters.
                                     type: string
                                   permissionPolicy:
-                                    description: |-
-                                      approved or require confirmation.
-                                      Available values: "always_allow", "always_ask", "auto".
-                                      Permission policy for this tool. Overrides the `default_config` setting.
-                                      Available values: "always_allow", "always_ask", "auto".
-                                    type: string
+                                    description: approved or require confirmation.
+                                      (see below for nested schema)
+                                    properties:
+                                      alwaysAllow:
+                                        description: (Attributes) (see below for nested
+                                          schema)
+                                        type: object
+                                      alwaysAsk:
+                                        description: (Attributes) (see below for nested
+                                          schema)
+                                        type: object
+                                      auto:
+                                        description: (Attributes) (see below for nested
+                                          schema)
+                                        type: object
+                                    type: object
                                 type: object
                               type: array
                             defaultConfig:
@@ -3044,12 +3529,22 @@ spec:
                                     Whether tools are enabled by default. Defaults to true if not specified.
                                   type: boolean
                                 permissionPolicy:
-                                  description: |-
-                                    approved or require confirmation.
-                                    Available values: "always_allow", "always_ask", "auto".
-                                    Default permission policy for tools from this server.
-                                    Available values: "always_allow", "always_ask", "auto".
-                                  type: string
+                                  description: approved or require confirmation. (see
+                                    below for nested schema)
+                                  properties:
+                                    alwaysAllow:
+                                      description: (Attributes) (see below for nested
+                                        schema)
+                                      type: object
+                                    alwaysAsk:
+                                      description: (Attributes) (see below for nested
+                                        schema)
+                                      type: object
+                                    auto:
+                                      description: (Attributes) (see below for nested
+                                        schema)
+                                      type: object
+                                  type: object
                               type: object
                             mcpServerName:
                               description: |-

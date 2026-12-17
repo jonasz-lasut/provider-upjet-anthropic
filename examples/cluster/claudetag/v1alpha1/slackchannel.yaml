@@ -14,7 +14,8 @@ spec:
     settings:
       enabled: true
       instructions: Keep replies short.
-      replyMode: mention_only
+      replyMode:
+        mentionOnly: {}
     slack:
       channelId: C0456EFGH
       workspaceIdSelector:

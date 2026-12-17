@@ -22,28 +22,22 @@ type AllObservation struct {
 type AllParameters struct {
 }
 
+type CallerInitParameters struct {
+}
+
+type CallerObservation struct {
+}
+
+type CallerParameters struct {
+}
+
 type DeliveryHealthInitParameters struct {
 }
 
 type DeliveryHealthObservation struct {
 
-	// (String) A message that describes the most recent failed delivery to the destination, or null if no delivery has failed yet.
-	// A message that describes the most recent failed delivery to the destination, or `null` if no delivery has failed yet.
-	//
-	// Examples are `temporary DNS failure`, `TLS failure`, `timeout`, `connection failure`, `invalid address`, `HTTP error (status 503)`, and `redirect (status 301)`. The message is `invalid address` both for a hostname that doesn't exist and for an address that isn't publicly routable. It never contains the endpoint's response body, a header value, a network address, or TLS details.
-	//
-	// `last_error` and `last_error_at` always change together. A later successful delivery doesn't clear them. If `last_success_at` is later than `last_error_at`, a delivery has succeeded since this failure.
-	//
-	// See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry#delivery-errors) to learn the likely cause of each error.
-	LastError *string `json:"lastError,omitempty" tf:"last_error,omitempty"`
-
-	// (String) Time of the failure that last_error describes. Changes together with last_error. Null until a delivery first fails.
-	// Time of the failure that `last_error` describes. Changes together with `last_error`. Null until a delivery first fails.
-	LastErrorAt *string `json:"lastErrorAt,omitempty" tf:"last_error_at,omitempty"`
-
-	// (String) Time of the most recent successful delivery to the destination, or null if no delivery has succeeded yet.
-	// Time of the most recent successful delivery to the destination, or `null` if no delivery has succeeded yet.
-	LastSuccessAt *string `json:"lastSuccessAt,omitempty" tf:"last_success_at,omitempty"`
+	// (Attributes) The settings for the traces that the destination receives. If you leave it out, every setting takes its default. (see below for nested schema)
+	Traces *TracesObservation `json:"traces,omitempty" tf:"traces,omitempty"`
 }
 
 type DeliveryHealthParameters struct {
@@ -54,11 +48,8 @@ type DisabledInitParameters struct {
 
 type DisabledObservation struct {
 
-	// only.
-	// Available values: "caller", "sustained_failure", "invalid_address", "redirect".
-	// Whether a caller or the API disabled the destination and, when the API did, why. Read-only.
-	// Available values: "caller", "sustained_failure", "invalid_address", "redirect".
-	Reason *string `json:"reason,omitempty" tf:"reason,omitempty"`
+	// only. (see below for nested schema)
+	Reason *ReasonObservation `json:"reason,omitempty" tf:"reason,omitempty"`
 }
 
 type DisabledParameters struct {
@@ -159,6 +150,45 @@ type IncludeParameters struct {
 	WorkspaceIdsSelector *v2.NamespacedSelector `json:"workspaceIdsSelector,omitempty" tf:"-"`
 }
 
+type InvalidAddressInitParameters struct {
+}
+
+type InvalidAddressObservation struct {
+}
+
+type InvalidAddressParameters struct {
+}
+
+type ReasonInitParameters struct {
+}
+
+type ReasonObservation struct {
+
+	// (Attributes) (see below for nested schema)
+	Caller *CallerObservation `json:"caller,omitempty" tf:"caller,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	InvalidAddress *InvalidAddressObservation `json:"invalidAddress,omitempty" tf:"invalid_address,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	Redirect *RedirectObservation `json:"redirect,omitempty" tf:"redirect,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	SustainedFailure *SustainedFailureObservation `json:"sustainedFailure,omitempty" tf:"sustained_failure,omitempty"`
+}
+
+type ReasonParameters struct {
+}
+
+type RedirectInitParameters struct {
+}
+
+type RedirectObservation struct {
+}
+
+type RedirectParameters struct {
+}
+
 type StateInitParameters struct {
 }
 
@@ -174,10 +204,19 @@ type StateObservation struct {
 type StateParameters struct {
 }
 
+type SustainedFailureInitParameters struct {
+}
+
+type SustainedFailureObservation struct {
+}
+
+type SustainedFailureParameters struct {
+}
+
 type TelemetryDestinationInitParameters struct {
 
-	// beta header, in addition to telemetry-destinations-2026-08-11 (always sent) and the provider's betas. Changing only this list updates the resource in place.
-	// Values to send in the `anthropic-beta` header, in addition to `telemetry-destinations-2026-08-11` (always sent) and the provider's `betas`. Changing only this list updates the resource in place.
+	// beta header, in addition to the provider's betas. Changing only this list updates the resource in place.
+	// Values to send in the `anthropic-beta` header, in addition to the provider's `betas`. Changing only this list updates the resource in place.
 	Betas []*string `json:"betas,omitempty" tf:"betas,omitempty"`
 
 	// readable name for the destination. Optional. 1 to 255 characters.
@@ -195,7 +234,7 @@ type TelemetryDestinationInitParameters struct {
 	Headers map[string]*string `json:"headersSecretRef,omitempty" tf:"-"`
 
 	// (Attributes) The settings for the traces that the destination receives. If you leave it out, every setting takes its default. (see below for nested schema)
-	Traces *TracesInitParameters `json:"traces,omitempty" tf:"traces,omitempty"`
+	Traces *TelemetryDestinationTracesInitParameters `json:"traces,omitempty" tf:"traces,omitempty"`
 
 	// (Attributes) Which of the organization's workspaces the destination covers.
 	Workspaces *WorkspacesInitParameters `json:"workspaces,omitempty" tf:"workspaces,omitempty"`
@@ -203,8 +242,8 @@ type TelemetryDestinationInitParameters struct {
 
 type TelemetryDestinationObservation struct {
 
-	// beta header, in addition to telemetry-destinations-2026-08-11 (always sent) and the provider's betas. Changing only this list updates the resource in place.
-	// Values to send in the `anthropic-beta` header, in addition to `telemetry-destinations-2026-08-11` (always sent) and the provider's `betas`. Changing only this list updates the resource in place.
+	// beta header, in addition to the provider's betas. Changing only this list updates the resource in place.
+	// Values to send in the `anthropic-beta` header, in addition to the provider's `betas`. Changing only this list updates the resource in place.
 	Betas []*string `json:"betas,omitempty" tf:"betas,omitempty"`
 
 	// (String) Time the destination was created.
@@ -240,7 +279,7 @@ type TelemetryDestinationObservation struct {
 	State *StateObservation `json:"state,omitempty" tf:"state,omitempty"`
 
 	// (Attributes) The settings for the traces that the destination receives. If you leave it out, every setting takes its default. (see below for nested schema)
-	Traces *TracesObservation `json:"traces,omitempty" tf:"traces,omitempty"`
+	Traces *TelemetryDestinationTracesObservation `json:"traces,omitempty" tf:"traces,omitempty"`
 
 	// (String) Time of the last change to the destination's configuration or state. Changes to delivery_health don't change it.
 	// Time of the last change to the destination's configuration or state. Changes to `delivery_health` don't change it.
@@ -254,8 +293,8 @@ type TelemetryDestinationObservation struct {
 
 type TelemetryDestinationParameters struct {
 
-	// beta header, in addition to telemetry-destinations-2026-08-11 (always sent) and the provider's betas. Changing only this list updates the resource in place.
-	// Values to send in the `anthropic-beta` header, in addition to `telemetry-destinations-2026-08-11` (always sent) and the provider's `betas`. Changing only this list updates the resource in place.
+	// beta header, in addition to the provider's betas. Changing only this list updates the resource in place.
+	// Values to send in the `anthropic-beta` header, in addition to the provider's `betas`. Changing only this list updates the resource in place.
 	// +kubebuilder:validation:Optional
 	Betas []*string `json:"betas,omitempty" tf:"betas,omitempty"`
 
@@ -287,14 +326,14 @@ type TelemetryDestinationParameters struct {
 
 	// (Attributes) The settings for the traces that the destination receives. If you leave it out, every setting takes its default. (see below for nested schema)
 	// +kubebuilder:validation:Optional
-	Traces *TracesParameters `json:"traces,omitempty" tf:"traces,omitempty"`
+	Traces *TelemetryDestinationTracesParameters `json:"traces,omitempty" tf:"traces,omitempty"`
 
 	// (Attributes) Which of the organization's workspaces the destination covers.
 	// +kubebuilder:validation:Optional
 	Workspaces *WorkspacesParameters `json:"workspaces,omitempty" tf:"workspaces,omitempty"`
 }
 
-type TracesInitParameters struct {
+type TelemetryDestinationTracesInitParameters struct {
 
 	// (String) What the exported spans contain. Defaults to metadata_only on create.
 	// What the exported spans contain. Defaults to `metadata_only` on create.
@@ -310,9 +349,9 @@ type TracesInitParameters struct {
 	// (String) The base URL of your collector's OTLP/HTTP endpoint, for example https://gateway.example.com.
 	// The full URL of your collector's traces endpoint, for a collector that takes traces on a path other than `/v1/traces`. The API posts traces to it exactly as given and appends nothing.
 	//
-	// The same rules as for `endpoint_url` apply, except that any path is allowed. It must have the same scheme, host, and port as `endpoint_url`. At most 2,048 characters.
+	// The same rules as for the destination's `endpoint_url` apply, except that any path is allowed. It must have the same scheme, host, and port as the destination's `endpoint_url`. At most 2,048 characters.
 	//
-	// On create, `null` is the same as leaving it out. On update, `null` removes it. The API then posts traces to `endpoint_url` with `/v1/traces` appended. A change of this URL alone keeps the registered headers.
+	// On create, `null` is the same as leaving it out. On update, `null` removes it. The API then posts traces to the destination's `endpoint_url` with `/v1/traces` appended. A change of this URL alone keeps the registered headers.
 	EndpointURL *string `json:"endpointUrl,omitempty" tf:"endpoint_url,omitempty"`
 
 	// (Number) The most bytes of content that one exported span can contain, from 1 up to the API's maximum. null sets no bound, so only the API's maximum applies.
@@ -320,66 +359,93 @@ type TracesInitParameters struct {
 	//
 	// On create, leaving it out is the same as `null`. The error for a value above the maximum states the maximum.
 	MaxContentBytes *float64 `json:"maxContentBytes,omitempty" tf:"max_content_bytes,omitempty"`
+}
+
+type TelemetryDestinationTracesObservation struct {
+
+	// (String) What the exported spans contain. Defaults to metadata_only on create.
+	// What the exported spans contain. Defaults to `metadata_only` on create.
+	//
+	// On update, `null` sets `metadata_only`. To go back, set `content_mode = "metadata_only"` explicitly.
+	// Available values: "metadata_only", "content".
+	ContentMode *string `json:"contentMode,omitempty" tf:"content_mode,omitempty"`
+
+	// (Boolean) Whether the destination receives traces. Defaults to true on create. It cannot be null.
+	// Whether the destination receives traces. Defaults to true on create. It cannot be null. To turn traces back on, set `enabled = true` explicitly.
+	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
+
+	// (String) The base URL of your collector's OTLP/HTTP endpoint, for example https://gateway.example.com.
+	// The full URL of your collector's traces endpoint, for a collector that takes traces on a path other than `/v1/traces`. The API posts traces to it exactly as given and appends nothing.
+	//
+	// The same rules as for the destination's `endpoint_url` apply, except that any path is allowed. It must have the same scheme, host, and port as the destination's `endpoint_url`. At most 2,048 characters.
+	//
+	// On create, `null` is the same as leaving it out. On update, `null` removes it. The API then posts traces to the destination's `endpoint_url` with `/v1/traces` appended. A change of this URL alone keeps the registered headers.
+	EndpointURL *string `json:"endpointUrl,omitempty" tf:"endpoint_url,omitempty"`
+
+	// (Number) The most bytes of content that one exported span can contain, from 1 up to the API's maximum. null sets no bound, so only the API's maximum applies.
+	// The most bytes of content that one exported span can contain, from 1 up to the API's maximum. `null` sets no bound, so only the API's maximum applies.
+	//
+	// On create, leaving it out is the same as `null`. The error for a value above the maximum states the maximum.
+	MaxContentBytes *float64 `json:"maxContentBytes,omitempty" tf:"max_content_bytes,omitempty"`
+}
+
+type TelemetryDestinationTracesParameters struct {
+
+	// (String) What the exported spans contain. Defaults to metadata_only on create.
+	// What the exported spans contain. Defaults to `metadata_only` on create.
+	//
+	// On update, `null` sets `metadata_only`. To go back, set `content_mode = "metadata_only"` explicitly.
+	// Available values: "metadata_only", "content".
+	// +kubebuilder:validation:Optional
+	ContentMode *string `json:"contentMode,omitempty" tf:"content_mode,omitempty"`
+
+	// (Boolean) Whether the destination receives traces. Defaults to true on create. It cannot be null.
+	// Whether the destination receives traces. Defaults to true on create. It cannot be null. To turn traces back on, set `enabled = true` explicitly.
+	// +kubebuilder:validation:Optional
+	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
+
+	// (String) The base URL of your collector's OTLP/HTTP endpoint, for example https://gateway.example.com.
+	// The full URL of your collector's traces endpoint, for a collector that takes traces on a path other than `/v1/traces`. The API posts traces to it exactly as given and appends nothing.
+	//
+	// The same rules as for the destination's `endpoint_url` apply, except that any path is allowed. It must have the same scheme, host, and port as the destination's `endpoint_url`. At most 2,048 characters.
+	//
+	// On create, `null` is the same as leaving it out. On update, `null` removes it. The API then posts traces to the destination's `endpoint_url` with `/v1/traces` appended. A change of this URL alone keeps the registered headers.
+	// +kubebuilder:validation:Optional
+	EndpointURL *string `json:"endpointUrl,omitempty" tf:"endpoint_url,omitempty"`
+
+	// (Number) The most bytes of content that one exported span can contain, from 1 up to the API's maximum. null sets no bound, so only the API's maximum applies.
+	// The most bytes of content that one exported span can contain, from 1 up to the API's maximum. `null` sets no bound, so only the API's maximum applies.
+	//
+	// On create, leaving it out is the same as `null`. The error for a value above the maximum states the maximum.
+	// +kubebuilder:validation:Optional
+	MaxContentBytes *float64 `json:"maxContentBytes,omitempty" tf:"max_content_bytes,omitempty"`
+}
+
+type TracesInitParameters struct {
 }
 
 type TracesObservation struct {
 
-	// (String) What the exported spans contain. Defaults to metadata_only on create.
-	// What the exported spans contain. Defaults to `metadata_only` on create.
+	// (String) A message that describes the most recent failed delivery to the destination, or null if no delivery has failed yet.
+	// A message that describes the most recent failed delivery to the destination, or `null` if no delivery has failed yet.
 	//
-	// On update, `null` sets `metadata_only`. To go back, set `content_mode = "metadata_only"` explicitly.
-	// Available values: "metadata_only", "content".
-	ContentMode *string `json:"contentMode,omitempty" tf:"content_mode,omitempty"`
+	// Examples are `temporary DNS failure`, `TLS failure`, `timeout`, `connection failure`, `invalid address`, `HTTP error (status 503)`, and `redirect (status 301)`. The message is `invalid address` both for a hostname that doesn't exist and for an address that isn't publicly routable. It never contains the endpoint's response body, a header value, a network address, or TLS details.
+	//
+	// `last_error` and `last_error_at` always change together. A later successful delivery doesn't clear them. If `last_success_at` is later than `last_error_at`, a delivery has succeeded since this failure.
+	//
+	// See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#delivery-errors) to learn the likely cause of each error.
+	LastError *string `json:"lastError,omitempty" tf:"last_error,omitempty"`
 
-	// (Boolean) Whether the destination receives traces. Defaults to true on create. It cannot be null.
-	// Whether the destination receives traces. Defaults to true on create. It cannot be null. To turn traces back on, set `enabled = true` explicitly.
-	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
+	// (String) Time of the failure that last_error describes. Changes together with last_error. Null until a delivery first fails.
+	// Time of the failure that `last_error` describes. Changes together with `last_error`. Null until a delivery first fails.
+	LastErrorAt *string `json:"lastErrorAt,omitempty" tf:"last_error_at,omitempty"`
 
-	// (String) The base URL of your collector's OTLP/HTTP endpoint, for example https://gateway.example.com.
-	// The full URL of your collector's traces endpoint, for a collector that takes traces on a path other than `/v1/traces`. The API posts traces to it exactly as given and appends nothing.
-	//
-	// The same rules as for `endpoint_url` apply, except that any path is allowed. It must have the same scheme, host, and port as `endpoint_url`. At most 2,048 characters.
-	//
-	// On create, `null` is the same as leaving it out. On update, `null` removes it. The API then posts traces to `endpoint_url` with `/v1/traces` appended. A change of this URL alone keeps the registered headers.
-	EndpointURL *string `json:"endpointUrl,omitempty" tf:"endpoint_url,omitempty"`
-
-	// (Number) The most bytes of content that one exported span can contain, from 1 up to the API's maximum. null sets no bound, so only the API's maximum applies.
-	// The most bytes of content that one exported span can contain, from 1 up to the API's maximum. `null` sets no bound, so only the API's maximum applies.
-	//
-	// On create, leaving it out is the same as `null`. The error for a value above the maximum states the maximum.
-	MaxContentBytes *float64 `json:"maxContentBytes,omitempty" tf:"max_content_bytes,omitempty"`
+	// (String) Time of the most recent successful delivery to the destination, or null if no delivery has succeeded yet.
+	// Time of the most recent successful delivery to the destination, or `null` if no delivery has succeeded yet.
+	LastSuccessAt *string `json:"lastSuccessAt,omitempty" tf:"last_success_at,omitempty"`
 }
 
 type TracesParameters struct {
-
-	// (String) What the exported spans contain. Defaults to metadata_only on create.
-	// What the exported spans contain. Defaults to `metadata_only` on create.
-	//
-	// On update, `null` sets `metadata_only`. To go back, set `content_mode = "metadata_only"` explicitly.
-	// Available values: "metadata_only", "content".
-	// +kubebuilder:validation:Optional
-	ContentMode *string `json:"contentMode,omitempty" tf:"content_mode,omitempty"`
-
-	// (Boolean) Whether the destination receives traces. Defaults to true on create. It cannot be null.
-	// Whether the destination receives traces. Defaults to true on create. It cannot be null. To turn traces back on, set `enabled = true` explicitly.
-	// +kubebuilder:validation:Optional
-	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
-
-	// (String) The base URL of your collector's OTLP/HTTP endpoint, for example https://gateway.example.com.
-	// The full URL of your collector's traces endpoint, for a collector that takes traces on a path other than `/v1/traces`. The API posts traces to it exactly as given and appends nothing.
-	//
-	// The same rules as for `endpoint_url` apply, except that any path is allowed. It must have the same scheme, host, and port as `endpoint_url`. At most 2,048 characters.
-	//
-	// On create, `null` is the same as leaving it out. On update, `null` removes it. The API then posts traces to `endpoint_url` with `/v1/traces` appended. A change of this URL alone keeps the registered headers.
-	// +kubebuilder:validation:Optional
-	EndpointURL *string `json:"endpointUrl,omitempty" tf:"endpoint_url,omitempty"`
-
-	// (Number) The most bytes of content that one exported span can contain, from 1 up to the API's maximum. null sets no bound, so only the API's maximum applies.
-	// The most bytes of content that one exported span can contain, from 1 up to the API's maximum. `null` sets no bound, so only the API's maximum applies.
-	//
-	// On create, leaving it out is the same as `null`. The error for a value above the maximum states the maximum.
-	// +kubebuilder:validation:Optional
-	MaxContentBytes *float64 `json:"maxContentBytes,omitempty" tf:"max_content_bytes,omitempty"`
 }
 
 type WorkspacesInitParameters struct {

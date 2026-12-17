@@ -13,6 +13,30 @@ import (
 	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
+type AttachedInitParameters struct {
+}
+
+type AttachedObservation struct {
+}
+
+type AttachedParameters struct {
+}
+
+type AttachmentInitParameters struct {
+}
+
+type AttachmentObservation struct {
+
+	// (Attributes) (see below for nested schema)
+	Attached *AttachedObservation `json:"attached,omitempty" tf:"attached,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	Unattached *UnattachedObservation `json:"unattached,omitempty" tf:"unattached,omitempty"`
+}
+
+type AttachmentParameters struct {
+}
+
 type AwsInitParameters struct {
 
 	// Region key.
@@ -135,11 +159,8 @@ type ExternalKeyInitParameters struct {
 
 type ExternalKeyObservation struct {
 
-	// (String) Whether any workspace uses this config to encrypt its data — counting live and archived workspaces (an archived workspace's data remains encrypted under the config), excluding deleted ones. Only an attached config is used by the encryption path; an unattached config is inert and can be deleted.
-	// Available values: "attached", "unattached".
-	// Whether any workspace uses this config to encrypt its data — counting live and archived workspaces (an archived workspace's data remains encrypted under the config), excluding deleted ones. Only an attached config is used by the encryption path; an `unattached` config is inert and can be deleted.
-	// Available values: "attached", "unattached".
-	Attachment *string `json:"attachment,omitempty" tf:"attachment,omitempty"`
+	// (Attributes) Whether any workspace uses this config to encrypt its data — counting live and archived workspaces (an archived workspace's data remains encrypted under the config), excluding deleted ones. Only an attached config is used by the encryption path; an unattached config is inert and can be deleted. (see below for nested schema)
+	Attachment *AttachmentObservation `json:"attachment,omitempty" tf:"attachment,omitempty"`
 
 	// (String)
 	CreatedAt *string `json:"createdAt,omitempty" tf:"created_at,omitempty"`
@@ -259,6 +280,15 @@ type ProviderConfigParameters struct {
 	// (Attributes) (see below for nested schema)
 	// +kubebuilder:validation:Optional
 	GCP *GCPParameters `json:"gcp,omitempty" tf:"gcp,omitempty"`
+}
+
+type UnattachedInitParameters struct {
+}
+
+type UnattachedObservation struct {
+}
+
+type UnattachedParameters struct {
 }
 
 // ExternalKeySpec defines the desired state of ExternalKey

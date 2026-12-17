@@ -196,12 +196,20 @@ spec:
                             type: object
                         type: object
                       guestPolicy:
-                        description: |-
-                          (String) What Claude does in a channel while a Slack guest is in it. Null clears it.
-                          Available values: "allow", "restrict", "channel_only".
-                          What Claude does in a channel while a Slack guest is in it. Null clears it.
-                          Available values: "allow", "restrict", "channel_only".
-                        type: string
+                        description: (Attributes) What Claude does in a channel while
+                          a Slack guest is in it. Null clears it. (see below for nested
+                          schema)
+                        properties:
+                          allow:
+                            description: (Attributes) (see below for nested schema)
+                            type: object
+                          channelOnly:
+                            description: (Attributes) (see below for nested schema)
+                            type: object
+                          restrict:
+                            description: (Attributes) (see below for nested schema)
+                            type: object
+                        type: object
                       instructions:
                         description: |-
                           (String) Instructions for Claude, up to 8,192 characters after leading and trailing white space is trimmed. Null or blank text clears them.
@@ -213,12 +221,29 @@ spec:
                           The model Claude uses: the identifier of a model, or the name of a model line, that the organization is entitled to for Claude Tag. Null clears it.
                         type: string
                       replyMode:
-                        description: |-
-                          (String) How Claude takes part in the channel: automatic, mention_only, always_awake or thread. Only a channel takes one: an update of a workspace that sends a value is refused, and one that sends null changes nothing. Null never clears it: sent to a channel that stores none it changes nothing, and sent to a channel that stores one it is refused, because a stored reply mode can be changed but never cleared; a caller that wants Claude's default behavior sends automatic.
-                          Available values: "automatic", "mention_only", "always_awake", "thread".
-                          How Claude takes part in the channel: `automatic`, `mention_only`, `always_awake` or `thread`. Only a channel takes one: an update of a workspace that sends a value is refused, and one that sends null changes nothing. Null never clears it: sent to a channel that stores none it changes nothing, and sent to a channel that stores one it is refused, because a stored reply mode can be changed but never cleared; a caller that wants Claude's default behavior sends `automatic`.
-                          Available values: "automatic", "mention_only", "always_awake", "thread".
-                        type: string
+                        description: '(Attributes) How Claude takes part in the channel:
+                          automatic, mention_only, always_awake or thread. Only a
+                          channel takes one: an update of a workspace that sends a
+                          value is refused, and one that sends null changes nothing.
+                          Null never clears it: sent to a channel that stores none
+                          it changes nothing, and sent to a channel that stores one
+                          it is refused, because a stored reply mode can be changed
+                          but never cleared; a caller that wants Claude''s default
+                          behavior sends automatic. (see below for nested schema)'
+                        properties:
+                          alwaysAwake:
+                            description: (Attributes) (see below for nested schema)
+                            type: object
+                          automatic:
+                            description: (Attributes) (see below for nested schema)
+                            type: object
+                          mentionOnly:
+                            description: (Attributes) (see below for nested schema)
+                            type: object
+                          thread:
+                            description: (Attributes) (see below for nested schema)
+                            type: object
+                        type: object
                     type: object
                   slack:
                     description: creates) the resource. (see below for nested schema)
@@ -431,12 +456,20 @@ spec:
                             type: object
                         type: object
                       guestPolicy:
-                        description: |-
-                          (String) What Claude does in a channel while a Slack guest is in it. Null clears it.
-                          Available values: "allow", "restrict", "channel_only".
-                          What Claude does in a channel while a Slack guest is in it. Null clears it.
-                          Available values: "allow", "restrict", "channel_only".
-                        type: string
+                        description: (Attributes) What Claude does in a channel while
+                          a Slack guest is in it. Null clears it. (see below for nested
+                          schema)
+                        properties:
+                          allow:
+                            description: (Attributes) (see below for nested schema)
+                            type: object
+                          channelOnly:
+                            description: (Attributes) (see below for nested schema)
+                            type: object
+                          restrict:
+                            description: (Attributes) (see below for nested schema)
+                            type: object
+                        type: object
                       instructions:
                         description: |-
                           (String) Instructions for Claude, up to 8,192 characters after leading and trailing white space is trimmed. Null or blank text clears them.
@@ -448,12 +481,29 @@ spec:
                           The model Claude uses: the identifier of a model, or the name of a model line, that the organization is entitled to for Claude Tag. Null clears it.
                         type: string
                       replyMode:
-                        description: |-
-                          (String) How Claude takes part in the channel: automatic, mention_only, always_awake or thread. Only a channel takes one: an update of a workspace that sends a value is refused, and one that sends null changes nothing. Null never clears it: sent to a channel that stores none it changes nothing, and sent to a channel that stores one it is refused, because a stored reply mode can be changed but never cleared; a caller that wants Claude's default behavior sends automatic.
-                          Available values: "automatic", "mention_only", "always_awake", "thread".
-                          How Claude takes part in the channel: `automatic`, `mention_only`, `always_awake` or `thread`. Only a channel takes one: an update of a workspace that sends a value is refused, and one that sends null changes nothing. Null never clears it: sent to a channel that stores none it changes nothing, and sent to a channel that stores one it is refused, because a stored reply mode can be changed but never cleared; a caller that wants Claude's default behavior sends `automatic`.
-                          Available values: "automatic", "mention_only", "always_awake", "thread".
-                        type: string
+                        description: '(Attributes) How Claude takes part in the channel:
+                          automatic, mention_only, always_awake or thread. Only a
+                          channel takes one: an update of a workspace that sends a
+                          value is refused, and one that sends null changes nothing.
+                          Null never clears it: sent to a channel that stores none
+                          it changes nothing, and sent to a channel that stores one
+                          it is refused, because a stored reply mode can be changed
+                          but never cleared; a caller that wants Claude''s default
+                          behavior sends automatic. (see below for nested schema)'
+                        properties:
+                          alwaysAwake:
+                            description: (Attributes) (see below for nested schema)
+                            type: object
+                          automatic:
+                            description: (Attributes) (see below for nested schema)
+                            type: object
+                          mentionOnly:
+                            description: (Attributes) (see below for nested schema)
+                            type: object
+                          thread:
+                            description: (Attributes) (see below for nested schema)
+                            type: object
+                        type: object
                     type: object
                   slack:
                     description: creates) the resource. (see below for nested schema)
@@ -690,12 +740,20 @@ spec:
                           The environment Claude's sessions run in: the identifier of an active environment of the organization, starting with `env_`, or of a self-hosted runner pool of the organization that every member may use, starting with `ccpool_`. Null clears it.
                         type: string
                       guestPolicy:
-                        description: |-
-                          (String) What Claude does in a channel while a Slack guest is in it. Null clears it.
-                          Available values: "allow", "restrict", "channel_only".
-                          What Claude does in a channel while a Slack guest is in it. Null clears it.
-                          Available values: "allow", "restrict", "channel_only".
-                        type: string
+                        description: (Attributes) What Claude does in a channel while
+                          a Slack guest is in it. Null clears it. (see below for nested
+                          schema)
+                        properties:
+                          allow:
+                            description: (Attributes) (see below for nested schema)
+                            type: object
+                          channelOnly:
+                            description: (Attributes) (see below for nested schema)
+                            type: object
+                          restrict:
+                            description: (Attributes) (see below for nested schema)
+                            type: object
+                        type: object
                       instructions:
                         description: |-
                           (String) Instructions for Claude, up to 8,192 characters after leading and trailing white space is trimmed. Null or blank text clears them.
@@ -707,12 +765,29 @@ spec:
                           The model Claude uses: the identifier of a model, or the name of a model line, that the organization is entitled to for Claude Tag. Null clears it.
                         type: string
                       replyMode:
-                        description: |-
-                          (String) How Claude takes part in the channel: automatic, mention_only, always_awake or thread. Only a channel takes one: an update of a workspace that sends a value is refused, and one that sends null changes nothing. Null never clears it: sent to a channel that stores none it changes nothing, and sent to a channel that stores one it is refused, because a stored reply mode can be changed but never cleared; a caller that wants Claude's default behavior sends automatic.
-                          Available values: "automatic", "mention_only", "always_awake", "thread".
-                          How Claude takes part in the channel: `automatic`, `mention_only`, `always_awake` or `thread`. Only a channel takes one: an update of a workspace that sends a value is refused, and one that sends null changes nothing. Null never clears it: sent to a channel that stores none it changes nothing, and sent to a channel that stores one it is refused, because a stored reply mode can be changed but never cleared; a caller that wants Claude's default behavior sends `automatic`.
-                          Available values: "automatic", "mention_only", "always_awake", "thread".
-                        type: string
+                        description: '(Attributes) How Claude takes part in the channel:
+                          automatic, mention_only, always_awake or thread. Only a
+                          channel takes one: an update of a workspace that sends a
+                          value is refused, and one that sends null changes nothing.
+                          Null never clears it: sent to a channel that stores none
+                          it changes nothing, and sent to a channel that stores one
+                          it is refused, because a stored reply mode can be changed
+                          but never cleared; a caller that wants Claude''s default
+                          behavior sends automatic. (see below for nested schema)'
+                        properties:
+                          alwaysAwake:
+                            description: (Attributes) (see below for nested schema)
+                            type: object
+                          automatic:
+                            description: (Attributes) (see below for nested schema)
+                            type: object
+                          mentionOnly:
+                            description: (Attributes) (see below for nested schema)
+                            type: object
+                          thread:
+                            description: (Attributes) (see below for nested schema)
+                            type: object
+                        type: object
                     type: object
                   slack:
                     description: creates) the resource. (see below for nested schema)
@@ -848,9 +923,9 @@ spec:
                             type: object
                         type: object
                       guestPolicy:
-                        description: |-
-                          (String) What Claude does in a channel while a Slack guest is in it. Null clears it.
-                          Available values: "allow", "restrict", "channel_only".
+                        description: (Attributes) What Claude does in a channel while
+                          a Slack guest is in it. Null clears it. (see below for nested
+                          schema)
                         properties:
                           default:
                             description: (Attributes) (see below for nested schema)
@@ -1024,9 +1099,15 @@ spec:
                             type: object
                         type: object
                       replyMode:
-                        description: |-
-                          (String) How Claude takes part in the channel: automatic, mention_only, always_awake or thread. Only a channel takes one: an update of a workspace that sends a value is refused, and one that sends null changes nothing. Null never clears it: sent to a channel that stores none it changes nothing, and sent to a channel that stores one it is refused, because a stored reply mode can be changed but never cleared; a caller that wants Claude's default behavior sends automatic.
-                          Available values: "automatic", "mention_only", "always_awake", "thread".
+                        description: '(Attributes) How Claude takes part in the channel:
+                          automatic, mention_only, always_awake or thread. Only a
+                          channel takes one: an update of a workspace that sends a
+                          value is refused, and one that sends null changes nothing.
+                          Null never clears it: sent to a channel that stores none
+                          it changes nothing, and sent to a channel that stores one
+                          it is refused, because a stored reply mode can be changed
+                          but never cleared; a caller that wants Claude''s default
+                          behavior sends automatic. (see below for nested schema)'
                         properties:
                           default:
                             description: (Attributes) (see below for nested schema)

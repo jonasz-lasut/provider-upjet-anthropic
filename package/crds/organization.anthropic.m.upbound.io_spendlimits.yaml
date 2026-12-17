@@ -421,6 +421,51 @@ spec:
                       negative integer decimal string in the minor unit of the organization's billing currency (cents for USD): "50000" is $500.00.
                       Limit amount as a non-negative integer decimal string in the minor unit of the organization's billing currency (cents for USD): "50000" is $500.00.
                     type: string
+                  autoRaise:
+                    description: 'only. The automatic raise on this limit, or null
+                      if it has none. Only a Claude Enterprise member''s per-user
+                      limit can have one. The raise is set when the member''s spend-limit
+                      increase request is approved automatically, and Anthropic reverts
+                      the limit some time after the raise''s expires_at. Setting the
+                      limit to a different amount before the revert, through this
+                      API or in claude.ai, ends the raise for good: this field becomes
+                      null and the limit is not reverted, even if a later write sets
+                      the raised amount again. Setting the same amount leaves the
+                      raise in place, and the limit still reverts. A later period''s
+                      automatic approval can start a new raise on the same limit.
+                      (see below for nested schema)'
+                    properties:
+                      expiresAt:
+                        description: |-
+                          (String) RFC 3339 datetime at which the raise expires: the start of the limit's next period. The limit keeps the raised amount until Anthropic reverts it some time later, so this can be in the past.
+                          RFC 3339 datetime at which the raise expires: the start of the limit's next period. The limit keeps the raised amount until Anthropic reverts it some time later, so this can be in the past.
+                        type: string
+                      revertsTo:
+                        description: user amount, or remove this limit so an inherited
+                          one applies again. (see below for nested schema)
+                        properties:
+                          amount:
+                            description: 'negative integer decimal string in the minor
+                              unit of the organization''s billing currency (cents
+                              for USD): "50000" is $500.00.'
+                            properties:
+                              amount:
+                                description: |-
+                                  negative integer decimal string in the minor unit of the organization's billing currency (cents for USD): "50000" is $500.00.
+                                  The per-user limit the member had before the raise, as a non-negative integer decimal string in the minor unit of the limit's `currency`.
+                                type: string
+                            type: object
+                          inherited:
+                            description: (Attributes) Always inherited for this variant.
+                              (see below for nested schema)
+                            type: object
+                        type: object
+                      spendLimitIncreaseRequestId:
+                        description: |-
+                          limit increase request whose automatic approval set this limit.
+                          Tagged ID (`slir_...`) of the spend-limit increase request whose automatic approval set this limit.
+                        type: string
+                    type: object
                   betas:
                     description: |-
                       beta header, in addition to the provider's betas. Changing only this list updates the resource in place.

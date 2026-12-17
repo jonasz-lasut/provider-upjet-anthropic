@@ -331,6 +331,24 @@ type AllObservation struct {
 type AllParameters struct {
 }
 
+type AlwaysAllowInitParameters struct {
+}
+
+type AlwaysAllowObservation struct {
+}
+
+type AlwaysAllowParameters struct {
+}
+
+type AlwaysAskInitParameters struct {
+}
+
+type AlwaysAskObservation struct {
+}
+
+type AlwaysAskParameters struct {
+}
+
 type AnthropicInitParameters struct {
 
 	// (String) Identifier of the Anthropic skill (e.g., "xlsx").
@@ -366,6 +384,15 @@ type AnthropicParameters struct {
 	Version *string `json:"version,omitempty" tf:"version,omitempty"`
 }
 
+type AutoInitParameters struct {
+}
+
+type AutoObservation struct {
+}
+
+type AutoParameters struct {
+}
+
 type AwsRoleInitParameters struct {
 
 	// agent-runner". Maximum 2048 characters.
@@ -394,11 +421,8 @@ type BashInitParameters struct {
 	// Whether this tool is enabled and available to Claude. Overrides the default_config setting.
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 
-	// approved or require confirmation.
-	// Available values: "always_allow", "always_ask", "auto".
-	// Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-	// Available values: "always_allow", "always_ask", "auto".
-	PermissionPolicy *string `json:"permissionPolicy,omitempty" tf:"permission_policy,omitempty"`
+	// approved or require confirmation. (see below for nested schema)
+	PermissionPolicy *PermissionPolicyInitParameters `json:"permissionPolicy,omitempty" tf:"permission_policy,omitempty"`
 }
 
 type BashObservation struct {
@@ -407,11 +431,8 @@ type BashObservation struct {
 	// Whether this tool is enabled and available to Claude. Overrides the default_config setting.
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 
-	// approved or require confirmation.
-	// Available values: "always_allow", "always_ask", "auto".
-	// Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-	// Available values: "always_allow", "always_ask", "auto".
-	PermissionPolicy *string `json:"permissionPolicy,omitempty" tf:"permission_policy,omitempty"`
+	// approved or require confirmation. (see below for nested schema)
+	PermissionPolicy *PermissionPolicyObservation `json:"permissionPolicy,omitempty" tf:"permission_policy,omitempty"`
 }
 
 type BashParameters struct {
@@ -421,12 +442,9 @@ type BashParameters struct {
 	// +kubebuilder:validation:Optional
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 
-	// approved or require confirmation.
-	// Available values: "always_allow", "always_ask", "auto".
-	// Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-	// Available values: "always_allow", "always_ask", "auto".
+	// approved or require confirmation. (see below for nested schema)
 	// +kubebuilder:validation:Optional
-	PermissionPolicy *string `json:"permissionPolicy,omitempty" tf:"permission_policy,omitempty"`
+	PermissionPolicy *PermissionPolicyParameters `json:"permissionPolicy,omitempty" tf:"permission_policy,omitempty"`
 }
 
 type ClientToolResultsInitParameters struct {
@@ -567,6 +585,72 @@ type ConfigsParameters struct {
 	Write *WriteParameters `json:"write,omitempty" tf:"write,omitempty"`
 }
 
+type ConfigsPermissionPolicyAlwaysAllowInitParameters struct {
+}
+
+type ConfigsPermissionPolicyAlwaysAllowObservation struct {
+}
+
+type ConfigsPermissionPolicyAlwaysAllowParameters struct {
+}
+
+type ConfigsPermissionPolicyAlwaysAskInitParameters struct {
+}
+
+type ConfigsPermissionPolicyAlwaysAskObservation struct {
+}
+
+type ConfigsPermissionPolicyAlwaysAskParameters struct {
+}
+
+type ConfigsPermissionPolicyAutoInitParameters struct {
+}
+
+type ConfigsPermissionPolicyAutoObservation struct {
+}
+
+type ConfigsPermissionPolicyAutoParameters struct {
+}
+
+type ConfigsPermissionPolicyInitParameters struct {
+
+	// (Attributes) (see below for nested schema)
+	AlwaysAllow *ConfigsPermissionPolicyAlwaysAllowInitParameters `json:"alwaysAllow,omitempty" tf:"always_allow,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	AlwaysAsk *ConfigsPermissionPolicyAlwaysAskInitParameters `json:"alwaysAsk,omitempty" tf:"always_ask,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	Auto *ConfigsPermissionPolicyAutoInitParameters `json:"auto,omitempty" tf:"auto,omitempty"`
+}
+
+type ConfigsPermissionPolicyObservation struct {
+
+	// (Attributes) (see below for nested schema)
+	AlwaysAllow *ConfigsPermissionPolicyAlwaysAllowParameters `json:"alwaysAllow,omitempty" tf:"always_allow,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	AlwaysAsk *ConfigsPermissionPolicyAlwaysAskParameters `json:"alwaysAsk,omitempty" tf:"always_ask,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	Auto *ConfigsPermissionPolicyAutoParameters `json:"auto,omitempty" tf:"auto,omitempty"`
+}
+
+type ConfigsPermissionPolicyParameters struct {
+
+	// (Attributes) (see below for nested schema)
+	// +kubebuilder:validation:Optional
+	AlwaysAllow *ConfigsPermissionPolicyAlwaysAllowParameters `json:"alwaysAllow,omitempty" tf:"always_allow,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	// +kubebuilder:validation:Optional
+	AlwaysAsk *ConfigsPermissionPolicyAlwaysAskParameters `json:"alwaysAsk,omitempty" tf:"always_ask,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	// +kubebuilder:validation:Optional
+	Auto *ConfigsPermissionPolicyAutoParameters `json:"auto,omitempty" tf:"auto,omitempty"`
+}
+
 type CoordinatorInitParameters struct {
 
 	// invocation. Entries must reference distinct agents (after resolving self and string forms); at most one self. Referenced agents must exist, must not be archived, and must not themselves have multiagent set (depth limit 1). (see below for nested schema)
@@ -639,17 +723,80 @@ type CustomParameters struct {
 	Version *string `json:"version,omitempty" tf:"version,omitempty"`
 }
 
+type CustomPermissionPolicyAlwaysAllowInitParameters struct {
+}
+
+type CustomPermissionPolicyAlwaysAllowObservation struct {
+}
+
+type CustomPermissionPolicyAlwaysAllowParameters struct {
+}
+
+type CustomPermissionPolicyAlwaysAskInitParameters struct {
+}
+
+type CustomPermissionPolicyAlwaysAskObservation struct {
+}
+
+type CustomPermissionPolicyAlwaysAskParameters struct {
+}
+
+type CustomPermissionPolicyAutoInitParameters struct {
+}
+
+type CustomPermissionPolicyAutoObservation struct {
+}
+
+type CustomPermissionPolicyAutoParameters struct {
+}
+
+type CustomPermissionPolicyInitParameters struct {
+
+	// (Attributes) (see below for nested schema)
+	AlwaysAllow *CustomPermissionPolicyAlwaysAllowInitParameters `json:"alwaysAllow,omitempty" tf:"always_allow,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	AlwaysAsk *CustomPermissionPolicyAlwaysAskInitParameters `json:"alwaysAsk,omitempty" tf:"always_ask,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	Auto *CustomPermissionPolicyAutoInitParameters `json:"auto,omitempty" tf:"auto,omitempty"`
+}
+
+type CustomPermissionPolicyObservation struct {
+
+	// (Attributes) (see below for nested schema)
+	AlwaysAllow *CustomPermissionPolicyAlwaysAllowParameters `json:"alwaysAllow,omitempty" tf:"always_allow,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	AlwaysAsk *CustomPermissionPolicyAlwaysAskParameters `json:"alwaysAsk,omitempty" tf:"always_ask,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	Auto *CustomPermissionPolicyAutoParameters `json:"auto,omitempty" tf:"auto,omitempty"`
+}
+
+type CustomPermissionPolicyParameters struct {
+
+	// (Attributes) (see below for nested schema)
+	// +kubebuilder:validation:Optional
+	AlwaysAllow *CustomPermissionPolicyAlwaysAllowParameters `json:"alwaysAllow,omitempty" tf:"always_allow,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	// +kubebuilder:validation:Optional
+	AlwaysAsk *CustomPermissionPolicyAlwaysAskParameters `json:"alwaysAsk,omitempty" tf:"always_ask,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	// +kubebuilder:validation:Optional
+	Auto *CustomPermissionPolicyAutoParameters `json:"auto,omitempty" tf:"auto,omitempty"`
+}
+
 type DefaultConfigInitParameters struct {
 
 	// (Attributes) (see below for nested schema)
 	// Whether tools are enabled and available to Claude by default. Defaults to true if not specified.
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 
-	// approved or require confirmation.
-	// Available values: "always_allow", "always_ask", "auto".
-	// Default permission policy for tools. Controls whether tool calls are auto-approved or require confirmation.
-	// Available values: "always_allow", "always_ask", "auto".
-	PermissionPolicy *string `json:"permissionPolicy,omitempty" tf:"permission_policy,omitempty"`
+	// approved or require confirmation. (see below for nested schema)
+	PermissionPolicy *DefaultConfigPermissionPolicyInitParameters `json:"permissionPolicy,omitempty" tf:"permission_policy,omitempty"`
 }
 
 type DefaultConfigObservation struct {
@@ -658,11 +805,8 @@ type DefaultConfigObservation struct {
 	// Whether tools are enabled and available to Claude by default. Defaults to true if not specified.
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 
-	// approved or require confirmation.
-	// Available values: "always_allow", "always_ask", "auto".
-	// Default permission policy for tools. Controls whether tool calls are auto-approved or require confirmation.
-	// Available values: "always_allow", "always_ask", "auto".
-	PermissionPolicy *string `json:"permissionPolicy,omitempty" tf:"permission_policy,omitempty"`
+	// approved or require confirmation. (see below for nested schema)
+	PermissionPolicy *DefaultConfigPermissionPolicyObservation `json:"permissionPolicy,omitempty" tf:"permission_policy,omitempty"`
 }
 
 type DefaultConfigParameters struct {
@@ -672,12 +816,75 @@ type DefaultConfigParameters struct {
 	// +kubebuilder:validation:Optional
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 
-	// approved or require confirmation.
-	// Available values: "always_allow", "always_ask", "auto".
-	// Default permission policy for tools. Controls whether tool calls are auto-approved or require confirmation.
-	// Available values: "always_allow", "always_ask", "auto".
+	// approved or require confirmation. (see below for nested schema)
 	// +kubebuilder:validation:Optional
-	PermissionPolicy *string `json:"permissionPolicy,omitempty" tf:"permission_policy,omitempty"`
+	PermissionPolicy *DefaultConfigPermissionPolicyParameters `json:"permissionPolicy,omitempty" tf:"permission_policy,omitempty"`
+}
+
+type DefaultConfigPermissionPolicyAlwaysAllowInitParameters struct {
+}
+
+type DefaultConfigPermissionPolicyAlwaysAllowObservation struct {
+}
+
+type DefaultConfigPermissionPolicyAlwaysAllowParameters struct {
+}
+
+type DefaultConfigPermissionPolicyAlwaysAskInitParameters struct {
+}
+
+type DefaultConfigPermissionPolicyAlwaysAskObservation struct {
+}
+
+type DefaultConfigPermissionPolicyAlwaysAskParameters struct {
+}
+
+type DefaultConfigPermissionPolicyAutoInitParameters struct {
+}
+
+type DefaultConfigPermissionPolicyAutoObservation struct {
+}
+
+type DefaultConfigPermissionPolicyAutoParameters struct {
+}
+
+type DefaultConfigPermissionPolicyInitParameters struct {
+
+	// (Attributes) (see below for nested schema)
+	AlwaysAllow *DefaultConfigPermissionPolicyAlwaysAllowInitParameters `json:"alwaysAllow,omitempty" tf:"always_allow,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	AlwaysAsk *DefaultConfigPermissionPolicyAlwaysAskInitParameters `json:"alwaysAsk,omitempty" tf:"always_ask,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	Auto *DefaultConfigPermissionPolicyAutoInitParameters `json:"auto,omitempty" tf:"auto,omitempty"`
+}
+
+type DefaultConfigPermissionPolicyObservation struct {
+
+	// (Attributes) (see below for nested schema)
+	AlwaysAllow *DefaultConfigPermissionPolicyAlwaysAllowParameters `json:"alwaysAllow,omitempty" tf:"always_allow,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	AlwaysAsk *DefaultConfigPermissionPolicyAlwaysAskParameters `json:"alwaysAsk,omitempty" tf:"always_ask,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	Auto *DefaultConfigPermissionPolicyAutoParameters `json:"auto,omitempty" tf:"auto,omitempty"`
+}
+
+type DefaultConfigPermissionPolicyParameters struct {
+
+	// (Attributes) (see below for nested schema)
+	// +kubebuilder:validation:Optional
+	AlwaysAllow *DefaultConfigPermissionPolicyAlwaysAllowParameters `json:"alwaysAllow,omitempty" tf:"always_allow,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	// +kubebuilder:validation:Optional
+	AlwaysAsk *DefaultConfigPermissionPolicyAlwaysAskParameters `json:"alwaysAsk,omitempty" tf:"always_ask,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	// +kubebuilder:validation:Optional
+	Auto *DefaultConfigPermissionPolicyAutoParameters `json:"auto,omitempty" tf:"auto,omitempty"`
 }
 
 type DisabledInitParameters struct {
@@ -695,11 +902,8 @@ type EditInitParameters struct {
 	// Whether this tool is enabled and available to Claude. Overrides the default_config setting.
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 
-	// approved or require confirmation.
-	// Available values: "always_allow", "always_ask", "auto".
-	// Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-	// Available values: "always_allow", "always_ask", "auto".
-	PermissionPolicy *string `json:"permissionPolicy,omitempty" tf:"permission_policy,omitempty"`
+	// approved or require confirmation. (see below for nested schema)
+	PermissionPolicy *EditPermissionPolicyInitParameters `json:"permissionPolicy,omitempty" tf:"permission_policy,omitempty"`
 }
 
 type EditObservation struct {
@@ -708,11 +912,8 @@ type EditObservation struct {
 	// Whether this tool is enabled and available to Claude. Overrides the default_config setting.
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 
-	// approved or require confirmation.
-	// Available values: "always_allow", "always_ask", "auto".
-	// Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-	// Available values: "always_allow", "always_ask", "auto".
-	PermissionPolicy *string `json:"permissionPolicy,omitempty" tf:"permission_policy,omitempty"`
+	// approved or require confirmation. (see below for nested schema)
+	PermissionPolicy *EditPermissionPolicyObservation `json:"permissionPolicy,omitempty" tf:"permission_policy,omitempty"`
 }
 
 type EditParameters struct {
@@ -722,12 +923,107 @@ type EditParameters struct {
 	// +kubebuilder:validation:Optional
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 
-	// approved or require confirmation.
-	// Available values: "always_allow", "always_ask", "auto".
-	// Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-	// Available values: "always_allow", "always_ask", "auto".
+	// approved or require confirmation. (see below for nested schema)
 	// +kubebuilder:validation:Optional
-	PermissionPolicy *string `json:"permissionPolicy,omitempty" tf:"permission_policy,omitempty"`
+	PermissionPolicy *EditPermissionPolicyParameters `json:"permissionPolicy,omitempty" tf:"permission_policy,omitempty"`
+}
+
+type EditPermissionPolicyInitParameters struct {
+
+	// (Attributes) (see below for nested schema)
+	AlwaysAllow *PermissionPolicyAlwaysAllowInitParameters `json:"alwaysAllow,omitempty" tf:"always_allow,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	AlwaysAsk *PermissionPolicyAlwaysAskInitParameters `json:"alwaysAsk,omitempty" tf:"always_ask,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	Auto *PermissionPolicyAutoInitParameters `json:"auto,omitempty" tf:"auto,omitempty"`
+}
+
+type EditPermissionPolicyObservation struct {
+
+	// (Attributes) (see below for nested schema)
+	AlwaysAllow *PermissionPolicyAlwaysAllowParameters `json:"alwaysAllow,omitempty" tf:"always_allow,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	AlwaysAsk *PermissionPolicyAlwaysAskParameters `json:"alwaysAsk,omitempty" tf:"always_ask,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	Auto *PermissionPolicyAutoParameters `json:"auto,omitempty" tf:"auto,omitempty"`
+}
+
+type EditPermissionPolicyParameters struct {
+
+	// (Attributes) (see below for nested schema)
+	// +kubebuilder:validation:Optional
+	AlwaysAllow *PermissionPolicyAlwaysAllowParameters `json:"alwaysAllow,omitempty" tf:"always_allow,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	// +kubebuilder:validation:Optional
+	AlwaysAsk *PermissionPolicyAlwaysAskParameters `json:"alwaysAsk,omitempty" tf:"always_ask,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	// +kubebuilder:validation:Optional
+	Auto *PermissionPolicyAutoParameters `json:"auto,omitempty" tf:"auto,omitempty"`
+}
+
+type EffortInitParameters struct {
+
+	// (Attributes) (see below for nested schema)
+	High *HighInitParameters `json:"high,omitempty" tf:"high,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	Low *LowInitParameters `json:"low,omitempty" tf:"low,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	Max *MaxInitParameters `json:"max,omitempty" tf:"max,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	Medium *MediumInitParameters `json:"medium,omitempty" tf:"medium,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	Xhigh *XhighInitParameters `json:"xhigh,omitempty" tf:"xhigh,omitempty"`
+}
+
+type EffortObservation struct {
+
+	// (Attributes) (see below for nested schema)
+	High *HighParameters `json:"high,omitempty" tf:"high,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	Low *LowParameters `json:"low,omitempty" tf:"low,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	Max *MaxParameters `json:"max,omitempty" tf:"max,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	Medium *MediumParameters `json:"medium,omitempty" tf:"medium,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	Xhigh *XhighParameters `json:"xhigh,omitempty" tf:"xhigh,omitempty"`
+}
+
+type EffortParameters struct {
+
+	// (Attributes) (see below for nested schema)
+	// +kubebuilder:validation:Optional
+	High *HighParameters `json:"high,omitempty" tf:"high,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	// +kubebuilder:validation:Optional
+	Low *LowParameters `json:"low,omitempty" tf:"low,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	// +kubebuilder:validation:Optional
+	Max *MaxParameters `json:"max,omitempty" tf:"max,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	// +kubebuilder:validation:Optional
+	Medium *MediumParameters `json:"medium,omitempty" tf:"medium,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	// +kubebuilder:validation:Optional
+	Xhigh *XhighParameters `json:"xhigh,omitempty" tf:"xhigh,omitempty"`
 }
 
 type EnabledInitParameters struct {
@@ -735,6 +1031,53 @@ type EnabledInitParameters struct {
 	// opus-5-5, or a model_config object for additional configuration control (see below for nested schema)
 	// A Claude model id. The model must be permitted as an advisor for this agent's model.
 	Model *string `json:"model,omitempty" tf:"model,omitempty"`
+}
+
+type EnabledInlineAgentsDisabledInitParameters struct {
+}
+
+type EnabledInlineAgentsDisabledObservation struct {
+}
+
+type EnabledInlineAgentsDisabledParameters struct {
+}
+
+type EnabledInlineAgentsEnabledInitParameters struct {
+}
+
+type EnabledInlineAgentsEnabledObservation struct {
+}
+
+type EnabledInlineAgentsEnabledParameters struct {
+}
+
+type EnabledInlineAgentsInitParameters struct {
+
+	// (Attributes) (see below for nested schema)
+	Disabled *EnabledInlineAgentsDisabledInitParameters `json:"disabled,omitempty" tf:"disabled,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	Enabled *EnabledInlineAgentsEnabledInitParameters `json:"enabled,omitempty" tf:"enabled,omitempty"`
+}
+
+type EnabledInlineAgentsObservation struct {
+
+	// (Attributes) (see below for nested schema)
+	Disabled *EnabledInlineAgentsDisabledParameters `json:"disabled,omitempty" tf:"disabled,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	Enabled *EnabledInlineAgentsEnabledParameters `json:"enabled,omitempty" tf:"enabled,omitempty"`
+}
+
+type EnabledInlineAgentsParameters struct {
+
+	// (Attributes) (see below for nested schema)
+	// +kubebuilder:validation:Optional
+	Disabled *EnabledInlineAgentsDisabledParameters `json:"disabled,omitempty" tf:"disabled,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	// +kubebuilder:validation:Optional
+	Enabled *EnabledInlineAgentsEnabledParameters `json:"enabled,omitempty" tf:"enabled,omitempty"`
 }
 
 type EnabledObservation struct {
@@ -919,11 +1262,8 @@ type GlobInitParameters struct {
 	// Whether this tool is enabled and available to Claude. Overrides the default_config setting.
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 
-	// approved or require confirmation.
-	// Available values: "always_allow", "always_ask", "auto".
-	// Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-	// Available values: "always_allow", "always_ask", "auto".
-	PermissionPolicy *string `json:"permissionPolicy,omitempty" tf:"permission_policy,omitempty"`
+	// approved or require confirmation. (see below for nested schema)
+	PermissionPolicy *GlobPermissionPolicyInitParameters `json:"permissionPolicy,omitempty" tf:"permission_policy,omitempty"`
 }
 
 type GlobObservation struct {
@@ -932,11 +1272,8 @@ type GlobObservation struct {
 	// Whether this tool is enabled and available to Claude. Overrides the default_config setting.
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 
-	// approved or require confirmation.
-	// Available values: "always_allow", "always_ask", "auto".
-	// Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-	// Available values: "always_allow", "always_ask", "auto".
-	PermissionPolicy *string `json:"permissionPolicy,omitempty" tf:"permission_policy,omitempty"`
+	// approved or require confirmation. (see below for nested schema)
+	PermissionPolicy *GlobPermissionPolicyObservation `json:"permissionPolicy,omitempty" tf:"permission_policy,omitempty"`
 }
 
 type GlobParameters struct {
@@ -946,12 +1283,75 @@ type GlobParameters struct {
 	// +kubebuilder:validation:Optional
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 
-	// approved or require confirmation.
-	// Available values: "always_allow", "always_ask", "auto".
-	// Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-	// Available values: "always_allow", "always_ask", "auto".
+	// approved or require confirmation. (see below for nested schema)
 	// +kubebuilder:validation:Optional
-	PermissionPolicy *string `json:"permissionPolicy,omitempty" tf:"permission_policy,omitempty"`
+	PermissionPolicy *GlobPermissionPolicyParameters `json:"permissionPolicy,omitempty" tf:"permission_policy,omitempty"`
+}
+
+type GlobPermissionPolicyAlwaysAllowInitParameters struct {
+}
+
+type GlobPermissionPolicyAlwaysAllowObservation struct {
+}
+
+type GlobPermissionPolicyAlwaysAllowParameters struct {
+}
+
+type GlobPermissionPolicyAlwaysAskInitParameters struct {
+}
+
+type GlobPermissionPolicyAlwaysAskObservation struct {
+}
+
+type GlobPermissionPolicyAlwaysAskParameters struct {
+}
+
+type GlobPermissionPolicyAutoInitParameters struct {
+}
+
+type GlobPermissionPolicyAutoObservation struct {
+}
+
+type GlobPermissionPolicyAutoParameters struct {
+}
+
+type GlobPermissionPolicyInitParameters struct {
+
+	// (Attributes) (see below for nested schema)
+	AlwaysAllow *GlobPermissionPolicyAlwaysAllowInitParameters `json:"alwaysAllow,omitempty" tf:"always_allow,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	AlwaysAsk *GlobPermissionPolicyAlwaysAskInitParameters `json:"alwaysAsk,omitempty" tf:"always_ask,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	Auto *GlobPermissionPolicyAutoInitParameters `json:"auto,omitempty" tf:"auto,omitempty"`
+}
+
+type GlobPermissionPolicyObservation struct {
+
+	// (Attributes) (see below for nested schema)
+	AlwaysAllow *GlobPermissionPolicyAlwaysAllowParameters `json:"alwaysAllow,omitempty" tf:"always_allow,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	AlwaysAsk *GlobPermissionPolicyAlwaysAskParameters `json:"alwaysAsk,omitempty" tf:"always_ask,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	Auto *GlobPermissionPolicyAutoParameters `json:"auto,omitempty" tf:"auto,omitempty"`
+}
+
+type GlobPermissionPolicyParameters struct {
+
+	// (Attributes) (see below for nested schema)
+	// +kubebuilder:validation:Optional
+	AlwaysAllow *GlobPermissionPolicyAlwaysAllowParameters `json:"alwaysAllow,omitempty" tf:"always_allow,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	// +kubebuilder:validation:Optional
+	AlwaysAsk *GlobPermissionPolicyAlwaysAskParameters `json:"alwaysAsk,omitempty" tf:"always_ask,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	// +kubebuilder:validation:Optional
+	Auto *GlobPermissionPolicyAutoParameters `json:"auto,omitempty" tf:"auto,omitempty"`
 }
 
 type GrepInitParameters struct {
@@ -960,11 +1360,8 @@ type GrepInitParameters struct {
 	// Whether this tool is enabled and available to Claude. Overrides the default_config setting.
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 
-	// approved or require confirmation.
-	// Available values: "always_allow", "always_ask", "auto".
-	// Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-	// Available values: "always_allow", "always_ask", "auto".
-	PermissionPolicy *string `json:"permissionPolicy,omitempty" tf:"permission_policy,omitempty"`
+	// approved or require confirmation. (see below for nested schema)
+	PermissionPolicy *GrepPermissionPolicyInitParameters `json:"permissionPolicy,omitempty" tf:"permission_policy,omitempty"`
 }
 
 type GrepObservation struct {
@@ -973,11 +1370,8 @@ type GrepObservation struct {
 	// Whether this tool is enabled and available to Claude. Overrides the default_config setting.
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 
-	// approved or require confirmation.
-	// Available values: "always_allow", "always_ask", "auto".
-	// Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-	// Available values: "always_allow", "always_ask", "auto".
-	PermissionPolicy *string `json:"permissionPolicy,omitempty" tf:"permission_policy,omitempty"`
+	// approved or require confirmation. (see below for nested schema)
+	PermissionPolicy *GrepPermissionPolicyObservation `json:"permissionPolicy,omitempty" tf:"permission_policy,omitempty"`
 }
 
 type GrepParameters struct {
@@ -987,12 +1381,149 @@ type GrepParameters struct {
 	// +kubebuilder:validation:Optional
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 
-	// approved or require confirmation.
-	// Available values: "always_allow", "always_ask", "auto".
-	// Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-	// Available values: "always_allow", "always_ask", "auto".
+	// approved or require confirmation. (see below for nested schema)
 	// +kubebuilder:validation:Optional
-	PermissionPolicy *string `json:"permissionPolicy,omitempty" tf:"permission_policy,omitempty"`
+	PermissionPolicy *GrepPermissionPolicyParameters `json:"permissionPolicy,omitempty" tf:"permission_policy,omitempty"`
+}
+
+type GrepPermissionPolicyAlwaysAllowInitParameters struct {
+}
+
+type GrepPermissionPolicyAlwaysAllowObservation struct {
+}
+
+type GrepPermissionPolicyAlwaysAllowParameters struct {
+}
+
+type GrepPermissionPolicyAlwaysAskInitParameters struct {
+}
+
+type GrepPermissionPolicyAlwaysAskObservation struct {
+}
+
+type GrepPermissionPolicyAlwaysAskParameters struct {
+}
+
+type GrepPermissionPolicyAutoInitParameters struct {
+}
+
+type GrepPermissionPolicyAutoObservation struct {
+}
+
+type GrepPermissionPolicyAutoParameters struct {
+}
+
+type GrepPermissionPolicyInitParameters struct {
+
+	// (Attributes) (see below for nested schema)
+	AlwaysAllow *GrepPermissionPolicyAlwaysAllowInitParameters `json:"alwaysAllow,omitempty" tf:"always_allow,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	AlwaysAsk *GrepPermissionPolicyAlwaysAskInitParameters `json:"alwaysAsk,omitempty" tf:"always_ask,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	Auto *GrepPermissionPolicyAutoInitParameters `json:"auto,omitempty" tf:"auto,omitempty"`
+}
+
+type GrepPermissionPolicyObservation struct {
+
+	// (Attributes) (see below for nested schema)
+	AlwaysAllow *GrepPermissionPolicyAlwaysAllowParameters `json:"alwaysAllow,omitempty" tf:"always_allow,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	AlwaysAsk *GrepPermissionPolicyAlwaysAskParameters `json:"alwaysAsk,omitempty" tf:"always_ask,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	Auto *GrepPermissionPolicyAutoParameters `json:"auto,omitempty" tf:"auto,omitempty"`
+}
+
+type GrepPermissionPolicyParameters struct {
+
+	// (Attributes) (see below for nested schema)
+	// +kubebuilder:validation:Optional
+	AlwaysAllow *GrepPermissionPolicyAlwaysAllowParameters `json:"alwaysAllow,omitempty" tf:"always_allow,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	// +kubebuilder:validation:Optional
+	AlwaysAsk *GrepPermissionPolicyAlwaysAskParameters `json:"alwaysAsk,omitempty" tf:"always_ask,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	// +kubebuilder:validation:Optional
+	Auto *GrepPermissionPolicyAutoParameters `json:"auto,omitempty" tf:"auto,omitempty"`
+}
+
+type HighInitParameters struct {
+}
+
+type HighObservation struct {
+}
+
+type HighParameters struct {
+}
+
+type InlineAgentsDisabledInitParameters struct {
+}
+
+type InlineAgentsDisabledObservation struct {
+}
+
+type InlineAgentsDisabledParameters struct {
+}
+
+type InlineAgentsEnabledInitParameters struct {
+}
+
+type InlineAgentsEnabledObservation struct {
+}
+
+type InlineAgentsEnabledParameters struct {
+}
+
+type InlineAgentsInitParameters struct {
+
+	// (Attributes) (see below for nested schema)
+	Disabled *InlineAgentsDisabledInitParameters `json:"disabled,omitempty" tf:"disabled,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	Enabled *InlineAgentsEnabledInitParameters `json:"enabled,omitempty" tf:"enabled,omitempty"`
+}
+
+type InlineAgentsObservation struct {
+
+	// (Attributes) (see below for nested schema)
+	Disabled *InlineAgentsDisabledParameters `json:"disabled,omitempty" tf:"disabled,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	Enabled *InlineAgentsEnabledParameters `json:"enabled,omitempty" tf:"enabled,omitempty"`
+}
+
+type InlineAgentsParameters struct {
+
+	// (Attributes) (see below for nested schema)
+	// +kubebuilder:validation:Optional
+	Disabled *InlineAgentsDisabledParameters `json:"disabled,omitempty" tf:"disabled,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	// +kubebuilder:validation:Optional
+	Enabled *InlineAgentsEnabledParameters `json:"enabled,omitempty" tf:"enabled,omitempty"`
+}
+
+type LowInitParameters struct {
+}
+
+type LowObservation struct {
+}
+
+type LowParameters struct {
+}
+
+type MaxInitParameters struct {
+}
+
+type MaxObservation struct {
+}
+
+type MaxParameters struct {
 }
 
 type McpServersInitParameters struct {
@@ -1024,11 +1555,8 @@ type McpToolsetConfigsInitParameters struct {
 	// Name of the MCP tool to configure. 1-128 characters.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// approved or require confirmation.
-	// Available values: "always_allow", "always_ask", "auto".
-	// Permission policy for this tool. Overrides the `default_config` setting.
-	// Available values: "always_allow", "always_ask", "auto".
-	PermissionPolicy *string `json:"permissionPolicy,omitempty" tf:"permission_policy,omitempty"`
+	// approved or require confirmation. (see below for nested schema)
+	PermissionPolicy *ConfigsPermissionPolicyInitParameters `json:"permissionPolicy,omitempty" tf:"permission_policy,omitempty"`
 }
 
 type McpToolsetConfigsObservation struct {
@@ -1041,11 +1569,8 @@ type McpToolsetConfigsObservation struct {
 	// Name of the MCP tool to configure. 1-128 characters.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// approved or require confirmation.
-	// Available values: "always_allow", "always_ask", "auto".
-	// Permission policy for this tool. Overrides the `default_config` setting.
-	// Available values: "always_allow", "always_ask", "auto".
-	PermissionPolicy *string `json:"permissionPolicy,omitempty" tf:"permission_policy,omitempty"`
+	// approved or require confirmation. (see below for nested schema)
+	PermissionPolicy *ConfigsPermissionPolicyObservation `json:"permissionPolicy,omitempty" tf:"permission_policy,omitempty"`
 }
 
 type McpToolsetConfigsParameters struct {
@@ -1060,12 +1585,9 @@ type McpToolsetConfigsParameters struct {
 	// +kubebuilder:validation:Optional
 	Name *string `json:"name" tf:"name,omitempty"`
 
-	// approved or require confirmation.
-	// Available values: "always_allow", "always_ask", "auto".
-	// Permission policy for this tool. Overrides the `default_config` setting.
-	// Available values: "always_allow", "always_ask", "auto".
+	// approved or require confirmation. (see below for nested schema)
 	// +kubebuilder:validation:Optional
-	PermissionPolicy *string `json:"permissionPolicy,omitempty" tf:"permission_policy,omitempty"`
+	PermissionPolicy *ConfigsPermissionPolicyParameters `json:"permissionPolicy,omitempty" tf:"permission_policy,omitempty"`
 }
 
 type McpToolsetDefaultConfigInitParameters struct {
@@ -1074,11 +1596,8 @@ type McpToolsetDefaultConfigInitParameters struct {
 	// Whether tools are enabled by default. Defaults to true if not specified.
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 
-	// approved or require confirmation.
-	// Available values: "always_allow", "always_ask", "auto".
-	// Default permission policy for tools from this server.
-	// Available values: "always_allow", "always_ask", "auto".
-	PermissionPolicy *string `json:"permissionPolicy,omitempty" tf:"permission_policy,omitempty"`
+	// approved or require confirmation. (see below for nested schema)
+	PermissionPolicy *McpToolsetDefaultConfigPermissionPolicyInitParameters `json:"permissionPolicy,omitempty" tf:"permission_policy,omitempty"`
 }
 
 type McpToolsetDefaultConfigObservation struct {
@@ -1087,11 +1606,8 @@ type McpToolsetDefaultConfigObservation struct {
 	// Whether tools are enabled by default. Defaults to true if not specified.
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 
-	// approved or require confirmation.
-	// Available values: "always_allow", "always_ask", "auto".
-	// Default permission policy for tools from this server.
-	// Available values: "always_allow", "always_ask", "auto".
-	PermissionPolicy *string `json:"permissionPolicy,omitempty" tf:"permission_policy,omitempty"`
+	// approved or require confirmation. (see below for nested schema)
+	PermissionPolicy *McpToolsetDefaultConfigPermissionPolicyObservation `json:"permissionPolicy,omitempty" tf:"permission_policy,omitempty"`
 }
 
 type McpToolsetDefaultConfigParameters struct {
@@ -1101,12 +1617,75 @@ type McpToolsetDefaultConfigParameters struct {
 	// +kubebuilder:validation:Optional
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 
-	// approved or require confirmation.
-	// Available values: "always_allow", "always_ask", "auto".
-	// Default permission policy for tools from this server.
-	// Available values: "always_allow", "always_ask", "auto".
+	// approved or require confirmation. (see below for nested schema)
 	// +kubebuilder:validation:Optional
-	PermissionPolicy *string `json:"permissionPolicy,omitempty" tf:"permission_policy,omitempty"`
+	PermissionPolicy *McpToolsetDefaultConfigPermissionPolicyParameters `json:"permissionPolicy,omitempty" tf:"permission_policy,omitempty"`
+}
+
+type McpToolsetDefaultConfigPermissionPolicyAlwaysAllowInitParameters struct {
+}
+
+type McpToolsetDefaultConfigPermissionPolicyAlwaysAllowObservation struct {
+}
+
+type McpToolsetDefaultConfigPermissionPolicyAlwaysAllowParameters struct {
+}
+
+type McpToolsetDefaultConfigPermissionPolicyAlwaysAskInitParameters struct {
+}
+
+type McpToolsetDefaultConfigPermissionPolicyAlwaysAskObservation struct {
+}
+
+type McpToolsetDefaultConfigPermissionPolicyAlwaysAskParameters struct {
+}
+
+type McpToolsetDefaultConfigPermissionPolicyAutoInitParameters struct {
+}
+
+type McpToolsetDefaultConfigPermissionPolicyAutoObservation struct {
+}
+
+type McpToolsetDefaultConfigPermissionPolicyAutoParameters struct {
+}
+
+type McpToolsetDefaultConfigPermissionPolicyInitParameters struct {
+
+	// (Attributes) (see below for nested schema)
+	AlwaysAllow *McpToolsetDefaultConfigPermissionPolicyAlwaysAllowInitParameters `json:"alwaysAllow,omitempty" tf:"always_allow,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	AlwaysAsk *McpToolsetDefaultConfigPermissionPolicyAlwaysAskInitParameters `json:"alwaysAsk,omitempty" tf:"always_ask,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	Auto *McpToolsetDefaultConfigPermissionPolicyAutoInitParameters `json:"auto,omitempty" tf:"auto,omitempty"`
+}
+
+type McpToolsetDefaultConfigPermissionPolicyObservation struct {
+
+	// (Attributes) (see below for nested schema)
+	AlwaysAllow *McpToolsetDefaultConfigPermissionPolicyAlwaysAllowParameters `json:"alwaysAllow,omitempty" tf:"always_allow,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	AlwaysAsk *McpToolsetDefaultConfigPermissionPolicyAlwaysAskParameters `json:"alwaysAsk,omitempty" tf:"always_ask,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	Auto *McpToolsetDefaultConfigPermissionPolicyAutoParameters `json:"auto,omitempty" tf:"auto,omitempty"`
+}
+
+type McpToolsetDefaultConfigPermissionPolicyParameters struct {
+
+	// (Attributes) (see below for nested schema)
+	// +kubebuilder:validation:Optional
+	AlwaysAllow *McpToolsetDefaultConfigPermissionPolicyAlwaysAllowParameters `json:"alwaysAllow,omitempty" tf:"always_allow,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	// +kubebuilder:validation:Optional
+	AlwaysAsk *McpToolsetDefaultConfigPermissionPolicyAlwaysAskParameters `json:"alwaysAsk,omitempty" tf:"always_ask,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	// +kubebuilder:validation:Optional
+	Auto *McpToolsetDefaultConfigPermissionPolicyAutoParameters `json:"auto,omitempty" tf:"auto,omitempty"`
 }
 
 type McpToolsetInitParameters struct {
@@ -1151,13 +1730,19 @@ type McpToolsetParameters struct {
 	McpServerName *string `json:"mcpServerName,omitempty" tf:"mcp_server_name,omitempty"`
 }
 
+type MediumInitParameters struct {
+}
+
+type MediumObservation struct {
+}
+
+type MediumParameters struct {
+}
+
 type ModelInitParameters struct {
 
-	// model default; on update, omitting it leaves the stored value unchanged.
-	// Available values: "low", "medium", "high", "xhigh", "max".
-	// How hard Claude works on each inference call. Accepts a bare level string (`"high"`) or `{"type": "high"}`. On create, omitting it resolves the per-model default; on update, omitting it leaves the stored value unchanged.
-	// Available values: "low", "medium", "high", "xhigh", "max".
-	Effort *string `json:"effort,omitempty" tf:"effort,omitempty"`
+	// model default; on update, omitting it leaves the stored value unchanged, unless the model id changes. (see below for nested schema)
+	Effort *EffortInitParameters `json:"effort,omitempty" tf:"effort,omitempty"`
 
 	// (String) The ID of this resource.
 	// The model that will power your agent.
@@ -1178,11 +1763,8 @@ type ModelInitParameters struct {
 
 type ModelObservation struct {
 
-	// model default; on update, omitting it leaves the stored value unchanged.
-	// Available values: "low", "medium", "high", "xhigh", "max".
-	// How hard Claude works on each inference call. Accepts a bare level string (`"high"`) or `{"type": "high"}`. On create, omitting it resolves the per-model default; on update, omitting it leaves the stored value unchanged.
-	// Available values: "low", "medium", "high", "xhigh", "max".
-	Effort *string `json:"effort,omitempty" tf:"effort,omitempty"`
+	// model default; on update, omitting it leaves the stored value unchanged, unless the model id changes. (see below for nested schema)
+	Effort *EffortObservation `json:"effort,omitempty" tf:"effort,omitempty"`
 
 	// (String) The ID of this resource.
 	// The model that will power your agent.
@@ -1203,12 +1785,9 @@ type ModelObservation struct {
 
 type ModelParameters struct {
 
-	// model default; on update, omitting it leaves the stored value unchanged.
-	// Available values: "low", "medium", "high", "xhigh", "max".
-	// How hard Claude works on each inference call. Accepts a bare level string (`"high"`) or `{"type": "high"}`. On create, omitting it resolves the per-model default; on update, omitting it leaves the stored value unchanged.
-	// Available values: "low", "medium", "high", "xhigh", "max".
+	// model default; on update, omitting it leaves the stored value unchanged, unless the model id changes. (see below for nested schema)
 	// +kubebuilder:validation:Optional
-	Effort *string `json:"effort,omitempty" tf:"effort,omitempty"`
+	Effort *EffortParameters `json:"effort,omitempty" tf:"effort,omitempty"`
 
 	// (String) The ID of this resource.
 	// The model that will power your agent.
@@ -1377,6 +1956,72 @@ type OnlyToolsParameters struct {
 	Name *string `json:"name" tf:"name,omitempty"`
 }
 
+type PermissionPolicyAlwaysAllowInitParameters struct {
+}
+
+type PermissionPolicyAlwaysAllowObservation struct {
+}
+
+type PermissionPolicyAlwaysAllowParameters struct {
+}
+
+type PermissionPolicyAlwaysAskInitParameters struct {
+}
+
+type PermissionPolicyAlwaysAskObservation struct {
+}
+
+type PermissionPolicyAlwaysAskParameters struct {
+}
+
+type PermissionPolicyAutoInitParameters struct {
+}
+
+type PermissionPolicyAutoObservation struct {
+}
+
+type PermissionPolicyAutoParameters struct {
+}
+
+type PermissionPolicyInitParameters struct {
+
+	// (Attributes) (see below for nested schema)
+	AlwaysAllow *AlwaysAllowInitParameters `json:"alwaysAllow,omitempty" tf:"always_allow,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	AlwaysAsk *AlwaysAskInitParameters `json:"alwaysAsk,omitempty" tf:"always_ask,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	Auto *AutoInitParameters `json:"auto,omitempty" tf:"auto,omitempty"`
+}
+
+type PermissionPolicyObservation struct {
+
+	// (Attributes) (see below for nested schema)
+	AlwaysAllow *AlwaysAllowParameters `json:"alwaysAllow,omitempty" tf:"always_allow,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	AlwaysAsk *AlwaysAskParameters `json:"alwaysAsk,omitempty" tf:"always_ask,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	Auto *AutoParameters `json:"auto,omitempty" tf:"auto,omitempty"`
+}
+
+type PermissionPolicyParameters struct {
+
+	// (Attributes) (see below for nested schema)
+	// +kubebuilder:validation:Optional
+	AlwaysAllow *AlwaysAllowParameters `json:"alwaysAllow,omitempty" tf:"always_allow,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	// +kubebuilder:validation:Optional
+	AlwaysAsk *AlwaysAskParameters `json:"alwaysAsk,omitempty" tf:"always_ask,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	// +kubebuilder:validation:Optional
+	Auto *AutoParameters `json:"auto,omitempty" tf:"auto,omitempty"`
+}
+
 type PredefinedAgentsAgentInitParameters struct {
 
 	// (String) The ID of this resource.
@@ -1474,11 +2119,8 @@ type ReadInitParameters struct {
 	// Whether this tool is enabled and available to Claude. Overrides the default_config setting.
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 
-	// approved or require confirmation.
-	// Available values: "always_allow", "always_ask", "auto".
-	// Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-	// Available values: "always_allow", "always_ask", "auto".
-	PermissionPolicy *string `json:"permissionPolicy,omitempty" tf:"permission_policy,omitempty"`
+	// approved or require confirmation. (see below for nested schema)
+	PermissionPolicy *ReadPermissionPolicyInitParameters `json:"permissionPolicy,omitempty" tf:"permission_policy,omitempty"`
 }
 
 type ReadObservation struct {
@@ -1487,11 +2129,8 @@ type ReadObservation struct {
 	// Whether this tool is enabled and available to Claude. Overrides the default_config setting.
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 
-	// approved or require confirmation.
-	// Available values: "always_allow", "always_ask", "auto".
-	// Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-	// Available values: "always_allow", "always_ask", "auto".
-	PermissionPolicy *string `json:"permissionPolicy,omitempty" tf:"permission_policy,omitempty"`
+	// approved or require confirmation. (see below for nested schema)
+	PermissionPolicy *ReadPermissionPolicyObservation `json:"permissionPolicy,omitempty" tf:"permission_policy,omitempty"`
 }
 
 type ReadParameters struct {
@@ -1501,12 +2140,75 @@ type ReadParameters struct {
 	// +kubebuilder:validation:Optional
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 
-	// approved or require confirmation.
-	// Available values: "always_allow", "always_ask", "auto".
-	// Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-	// Available values: "always_allow", "always_ask", "auto".
+	// approved or require confirmation. (see below for nested schema)
 	// +kubebuilder:validation:Optional
-	PermissionPolicy *string `json:"permissionPolicy,omitempty" tf:"permission_policy,omitempty"`
+	PermissionPolicy *ReadPermissionPolicyParameters `json:"permissionPolicy,omitempty" tf:"permission_policy,omitempty"`
+}
+
+type ReadPermissionPolicyAlwaysAllowInitParameters struct {
+}
+
+type ReadPermissionPolicyAlwaysAllowObservation struct {
+}
+
+type ReadPermissionPolicyAlwaysAllowParameters struct {
+}
+
+type ReadPermissionPolicyAlwaysAskInitParameters struct {
+}
+
+type ReadPermissionPolicyAlwaysAskObservation struct {
+}
+
+type ReadPermissionPolicyAlwaysAskParameters struct {
+}
+
+type ReadPermissionPolicyAutoInitParameters struct {
+}
+
+type ReadPermissionPolicyAutoObservation struct {
+}
+
+type ReadPermissionPolicyAutoParameters struct {
+}
+
+type ReadPermissionPolicyInitParameters struct {
+
+	// (Attributes) (see below for nested schema)
+	AlwaysAllow *ReadPermissionPolicyAlwaysAllowInitParameters `json:"alwaysAllow,omitempty" tf:"always_allow,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	AlwaysAsk *ReadPermissionPolicyAlwaysAskInitParameters `json:"alwaysAsk,omitempty" tf:"always_ask,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	Auto *ReadPermissionPolicyAutoInitParameters `json:"auto,omitempty" tf:"auto,omitempty"`
+}
+
+type ReadPermissionPolicyObservation struct {
+
+	// (Attributes) (see below for nested schema)
+	AlwaysAllow *ReadPermissionPolicyAlwaysAllowParameters `json:"alwaysAllow,omitempty" tf:"always_allow,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	AlwaysAsk *ReadPermissionPolicyAlwaysAskParameters `json:"alwaysAsk,omitempty" tf:"always_ask,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	Auto *ReadPermissionPolicyAutoParameters `json:"auto,omitempty" tf:"auto,omitempty"`
+}
+
+type ReadPermissionPolicyParameters struct {
+
+	// (Attributes) (see below for nested schema)
+	// +kubebuilder:validation:Optional
+	AlwaysAllow *ReadPermissionPolicyAlwaysAllowParameters `json:"alwaysAllow,omitempty" tf:"always_allow,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	// +kubebuilder:validation:Optional
+	AlwaysAsk *ReadPermissionPolicyAlwaysAskParameters `json:"alwaysAsk,omitempty" tf:"always_ask,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	// +kubebuilder:validation:Optional
+	Auto *ReadPermissionPolicyAutoParameters `json:"auto,omitempty" tf:"auto,omitempty"`
 }
 
 type SelfInitParameters struct {
@@ -1716,11 +2418,8 @@ type SubagentsDisabledParameters struct {
 
 type SubagentsEnabledInitParameters struct {
 
-	// (String) Whether the agent can define inline agents when it spawns session threads. Defaults to enabled.
-	// Available values: "enabled", "disabled".
-	// Whether the agent can define inline agents when it spawns session threads. Defaults to enabled.
-	// Available values: "enabled", "disabled".
-	InlineAgents *string `json:"inlineAgents,omitempty" tf:"inline_agents,omitempty"`
+	// (Attributes) Whether the agent can define inline agents when it spawns session threads. Defaults to enabled. (see below for nested schema)
+	InlineAgents *InlineAgentsInitParameters `json:"inlineAgents,omitempty" tf:"inline_agents,omitempty"`
 
 	// (Attributes List) Predefined agents that this agent can spawn as session threads. At most 20. Defaults to null. Null and an empty list both mean no predefined agents. This list is separate from workflows.predefined_agents, and an agent in one list is not added to the other. (see below for nested schema)
 	PredefinedAgents []PredefinedAgentsInitParameters `json:"predefinedAgents,omitempty" tf:"predefined_agents,omitempty"`
@@ -1728,11 +2427,8 @@ type SubagentsEnabledInitParameters struct {
 
 type SubagentsEnabledObservation struct {
 
-	// (String) Whether the agent can define inline agents when it spawns session threads. Defaults to enabled.
-	// Available values: "enabled", "disabled".
-	// Whether the agent can define inline agents when it spawns session threads. Defaults to enabled.
-	// Available values: "enabled", "disabled".
-	InlineAgents *string `json:"inlineAgents,omitempty" tf:"inline_agents,omitempty"`
+	// (Attributes) Whether the agent can define inline agents when it spawns session threads. Defaults to enabled. (see below for nested schema)
+	InlineAgents *InlineAgentsObservation `json:"inlineAgents,omitempty" tf:"inline_agents,omitempty"`
 
 	// (Attributes List) Predefined agents that this agent can spawn as session threads. At most 20. Defaults to null. Null and an empty list both mean no predefined agents. This list is separate from workflows.predefined_agents, and an agent in one list is not added to the other. (see below for nested schema)
 	PredefinedAgents []PredefinedAgentsObservation `json:"predefinedAgents,omitempty" tf:"predefined_agents,omitempty"`
@@ -1740,12 +2436,9 @@ type SubagentsEnabledObservation struct {
 
 type SubagentsEnabledParameters struct {
 
-	// (String) Whether the agent can define inline agents when it spawns session threads. Defaults to enabled.
-	// Available values: "enabled", "disabled".
-	// Whether the agent can define inline agents when it spawns session threads. Defaults to enabled.
-	// Available values: "enabled", "disabled".
+	// (Attributes) Whether the agent can define inline agents when it spawns session threads. Defaults to enabled. (see below for nested schema)
 	// +kubebuilder:validation:Optional
-	InlineAgents *string `json:"inlineAgents,omitempty" tf:"inline_agents,omitempty"`
+	InlineAgents *InlineAgentsParameters `json:"inlineAgents,omitempty" tf:"inline_agents,omitempty"`
 
 	// (Attributes List) Predefined agents that this agent can spawn as session threads. At most 20. Defaults to null. Null and an empty list both mean no predefined agents. This list is separate from workflows.predefined_agents, and an agent in one list is not added to the other. (see below for nested schema)
 	// +kubebuilder:validation:Optional
@@ -1794,6 +2487,9 @@ type ToolsCustomInitParameters struct {
 	// readable name for the agent.
 	// Unique name for the tool. 1-128 characters; letters, digits, underscores, and hyphens.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
+
+	// approved or require confirmation. (see below for nested schema)
+	PermissionPolicy *CustomPermissionPolicyInitParameters `json:"permissionPolicy,omitempty" tf:"permission_policy,omitempty"`
 }
 
 type ToolsCustomObservation struct {
@@ -1809,6 +2505,9 @@ type ToolsCustomObservation struct {
 	// readable name for the agent.
 	// Unique name for the tool. 1-128 characters; letters, digits, underscores, and hyphens.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
+
+	// approved or require confirmation. (see below for nested schema)
+	PermissionPolicy *CustomPermissionPolicyObservation `json:"permissionPolicy,omitempty" tf:"permission_policy,omitempty"`
 }
 
 type ToolsCustomParameters struct {
@@ -1827,6 +2526,10 @@ type ToolsCustomParameters struct {
 	// Unique name for the tool. 1-128 characters; letters, digits, underscores, and hyphens.
 	// +kubebuilder:validation:Optional
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
+
+	// approved or require confirmation. (see below for nested schema)
+	// +kubebuilder:validation:Optional
+	PermissionPolicy *CustomPermissionPolicyParameters `json:"permissionPolicy,omitempty" tf:"permission_policy,omitempty"`
 }
 
 type ToolsInitParameters struct {
@@ -1907,11 +2610,8 @@ type URLSourcesInitParameters struct {
 	// (Attributes) Which of the web_search and web_fetch tools' results contribute URLs that may be fetched: "all" (the default), "none", or an only or except list. Each name in a list must be "web_search" or "web_fetch". (see below for nested schema)
 	ServerToolResults *ServerToolResultsInitParameters `json:"serverToolResults,omitempty" tf:"server_tool_results,omitempty"`
 
-	// (String) Whether URLs in the text of user messages may be fetched: "all" (the default) or "none".
-	// Available values: "all", "none".
-	// Whether URLs in the text of user messages may be fetched: "all" (the default) or "none".
-	// Available values: "all", "none".
-	UserInput *string `json:"userInput,omitempty" tf:"user_input,omitempty"`
+	// (Attributes) Whether URLs in the text of user messages may be fetched: "all" (the default) or "none". (see below for nested schema)
+	UserInput *UserInputInitParameters `json:"userInput,omitempty" tf:"user_input,omitempty"`
 }
 
 type URLSourcesObservation struct {
@@ -1922,11 +2622,8 @@ type URLSourcesObservation struct {
 	// (Attributes) Which of the web_search and web_fetch tools' results contribute URLs that may be fetched: "all" (the default), "none", or an only or except list. Each name in a list must be "web_search" or "web_fetch". (see below for nested schema)
 	ServerToolResults *ServerToolResultsObservation `json:"serverToolResults,omitempty" tf:"server_tool_results,omitempty"`
 
-	// (String) Whether URLs in the text of user messages may be fetched: "all" (the default) or "none".
-	// Available values: "all", "none".
-	// Whether URLs in the text of user messages may be fetched: "all" (the default) or "none".
-	// Available values: "all", "none".
-	UserInput *string `json:"userInput,omitempty" tf:"user_input,omitempty"`
+	// (Attributes) Whether URLs in the text of user messages may be fetched: "all" (the default) or "none". (see below for nested schema)
+	UserInput *UserInputObservation `json:"userInput,omitempty" tf:"user_input,omitempty"`
 }
 
 type URLSourcesParameters struct {
@@ -1939,12 +2636,56 @@ type URLSourcesParameters struct {
 	// +kubebuilder:validation:Optional
 	ServerToolResults *ServerToolResultsParameters `json:"serverToolResults,omitempty" tf:"server_tool_results,omitempty"`
 
-	// (String) Whether URLs in the text of user messages may be fetched: "all" (the default) or "none".
-	// Available values: "all", "none".
-	// Whether URLs in the text of user messages may be fetched: "all" (the default) or "none".
-	// Available values: "all", "none".
+	// (Attributes) Whether URLs in the text of user messages may be fetched: "all" (the default) or "none". (see below for nested schema)
 	// +kubebuilder:validation:Optional
-	UserInput *string `json:"userInput,omitempty" tf:"user_input,omitempty"`
+	UserInput *UserInputParameters `json:"userInput,omitempty" tf:"user_input,omitempty"`
+}
+
+type UserInputAllInitParameters struct {
+}
+
+type UserInputAllObservation struct {
+}
+
+type UserInputAllParameters struct {
+}
+
+type UserInputInitParameters struct {
+
+	// (Attributes) (see below for nested schema)
+	All *UserInputAllInitParameters `json:"all,omitempty" tf:"all,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	None *UserInputNoneInitParameters `json:"none,omitempty" tf:"none,omitempty"`
+}
+
+type UserInputNoneInitParameters struct {
+}
+
+type UserInputNoneObservation struct {
+}
+
+type UserInputNoneParameters struct {
+}
+
+type UserInputObservation struct {
+
+	// (Attributes) (see below for nested schema)
+	All *UserInputAllParameters `json:"all,omitempty" tf:"all,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	None *UserInputNoneParameters `json:"none,omitempty" tf:"none,omitempty"`
+}
+
+type UserInputParameters struct {
+
+	// (Attributes) (see below for nested schema)
+	// +kubebuilder:validation:Optional
+	All *UserInputAllParameters `json:"all,omitempty" tf:"all,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	// +kubebuilder:validation:Optional
+	None *UserInputNoneParameters `json:"none,omitempty" tf:"none,omitempty"`
 }
 
 type UserLocationInitParameters struct {
@@ -2026,11 +2767,8 @@ type WebFetchInitParameters struct {
 	// Maximum number of tokens of fetched text content to include in context per call. Does not apply to binary content such as PDFs.
 	MaxContentTokens *float64 `json:"maxContentTokens,omitempty" tf:"max_content_tokens,omitempty"`
 
-	// approved or require confirmation.
-	// Available values: "always_allow", "always_ask", "auto".
-	// Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-	// Available values: "always_allow", "always_ask", "auto".
-	PermissionPolicy *string `json:"permissionPolicy,omitempty" tf:"permission_policy,omitempty"`
+	// approved or require confirmation. (see below for nested schema)
+	PermissionPolicy *WebFetchPermissionPolicyInitParameters `json:"permissionPolicy,omitempty" tf:"permission_policy,omitempty"`
 
 	// (Attributes) Which sources contribute URLs the tool may fetch. Omit to allow every source. (see below for nested schema)
 	URLSources *URLSourcesInitParameters `json:"urlSources,omitempty" tf:"url_sources,omitempty"`
@@ -2054,11 +2792,8 @@ type WebFetchObservation struct {
 	// Maximum number of tokens of fetched text content to include in context per call. Does not apply to binary content such as PDFs.
 	MaxContentTokens *float64 `json:"maxContentTokens,omitempty" tf:"max_content_tokens,omitempty"`
 
-	// approved or require confirmation.
-	// Available values: "always_allow", "always_ask", "auto".
-	// Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-	// Available values: "always_allow", "always_ask", "auto".
-	PermissionPolicy *string `json:"permissionPolicy,omitempty" tf:"permission_policy,omitempty"`
+	// approved or require confirmation. (see below for nested schema)
+	PermissionPolicy *WebFetchPermissionPolicyObservation `json:"permissionPolicy,omitempty" tf:"permission_policy,omitempty"`
 
 	// (Attributes) Which sources contribute URLs the tool may fetch. Omit to allow every source. (see below for nested schema)
 	URLSources *URLSourcesObservation `json:"urlSources,omitempty" tf:"url_sources,omitempty"`
@@ -2086,16 +2821,79 @@ type WebFetchParameters struct {
 	// +kubebuilder:validation:Optional
 	MaxContentTokens *float64 `json:"maxContentTokens,omitempty" tf:"max_content_tokens,omitempty"`
 
-	// approved or require confirmation.
-	// Available values: "always_allow", "always_ask", "auto".
-	// Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-	// Available values: "always_allow", "always_ask", "auto".
+	// approved or require confirmation. (see below for nested schema)
 	// +kubebuilder:validation:Optional
-	PermissionPolicy *string `json:"permissionPolicy,omitempty" tf:"permission_policy,omitempty"`
+	PermissionPolicy *WebFetchPermissionPolicyParameters `json:"permissionPolicy,omitempty" tf:"permission_policy,omitempty"`
 
 	// (Attributes) Which sources contribute URLs the tool may fetch. Omit to allow every source. (see below for nested schema)
 	// +kubebuilder:validation:Optional
 	URLSources *URLSourcesParameters `json:"urlSources,omitempty" tf:"url_sources,omitempty"`
+}
+
+type WebFetchPermissionPolicyAlwaysAllowInitParameters struct {
+}
+
+type WebFetchPermissionPolicyAlwaysAllowObservation struct {
+}
+
+type WebFetchPermissionPolicyAlwaysAllowParameters struct {
+}
+
+type WebFetchPermissionPolicyAlwaysAskInitParameters struct {
+}
+
+type WebFetchPermissionPolicyAlwaysAskObservation struct {
+}
+
+type WebFetchPermissionPolicyAlwaysAskParameters struct {
+}
+
+type WebFetchPermissionPolicyAutoInitParameters struct {
+}
+
+type WebFetchPermissionPolicyAutoObservation struct {
+}
+
+type WebFetchPermissionPolicyAutoParameters struct {
+}
+
+type WebFetchPermissionPolicyInitParameters struct {
+
+	// (Attributes) (see below for nested schema)
+	AlwaysAllow *WebFetchPermissionPolicyAlwaysAllowInitParameters `json:"alwaysAllow,omitempty" tf:"always_allow,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	AlwaysAsk *WebFetchPermissionPolicyAlwaysAskInitParameters `json:"alwaysAsk,omitempty" tf:"always_ask,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	Auto *WebFetchPermissionPolicyAutoInitParameters `json:"auto,omitempty" tf:"auto,omitempty"`
+}
+
+type WebFetchPermissionPolicyObservation struct {
+
+	// (Attributes) (see below for nested schema)
+	AlwaysAllow *WebFetchPermissionPolicyAlwaysAllowParameters `json:"alwaysAllow,omitempty" tf:"always_allow,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	AlwaysAsk *WebFetchPermissionPolicyAlwaysAskParameters `json:"alwaysAsk,omitempty" tf:"always_ask,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	Auto *WebFetchPermissionPolicyAutoParameters `json:"auto,omitempty" tf:"auto,omitempty"`
+}
+
+type WebFetchPermissionPolicyParameters struct {
+
+	// (Attributes) (see below for nested schema)
+	// +kubebuilder:validation:Optional
+	AlwaysAllow *WebFetchPermissionPolicyAlwaysAllowParameters `json:"alwaysAllow,omitempty" tf:"always_allow,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	// +kubebuilder:validation:Optional
+	AlwaysAsk *WebFetchPermissionPolicyAlwaysAskParameters `json:"alwaysAsk,omitempty" tf:"always_ask,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	// +kubebuilder:validation:Optional
+	Auto *WebFetchPermissionPolicyAutoParameters `json:"auto,omitempty" tf:"auto,omitempty"`
 }
 
 type WebSearchInitParameters struct {
@@ -2112,11 +2910,8 @@ type WebSearchInitParameters struct {
 	// Whether this tool is enabled and available to Claude. Overrides the default_config setting.
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 
-	// approved or require confirmation.
-	// Available values: "always_allow", "always_ask", "auto".
-	// Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-	// Available values: "always_allow", "always_ask", "auto".
-	PermissionPolicy *string `json:"permissionPolicy,omitempty" tf:"permission_policy,omitempty"`
+	// approved or require confirmation. (see below for nested schema)
+	PermissionPolicy *WebSearchPermissionPolicyInitParameters `json:"permissionPolicy,omitempty" tf:"permission_policy,omitempty"`
 
 	// (Attributes) Approximate user location for search result localization. (see below for nested schema)
 	UserLocation *UserLocationInitParameters `json:"userLocation,omitempty" tf:"user_location,omitempty"`
@@ -2136,11 +2931,8 @@ type WebSearchObservation struct {
 	// Whether this tool is enabled and available to Claude. Overrides the default_config setting.
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 
-	// approved or require confirmation.
-	// Available values: "always_allow", "always_ask", "auto".
-	// Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-	// Available values: "always_allow", "always_ask", "auto".
-	PermissionPolicy *string `json:"permissionPolicy,omitempty" tf:"permission_policy,omitempty"`
+	// approved or require confirmation. (see below for nested schema)
+	PermissionPolicy *WebSearchPermissionPolicyObservation `json:"permissionPolicy,omitempty" tf:"permission_policy,omitempty"`
 
 	// (Attributes) Approximate user location for search result localization. (see below for nested schema)
 	UserLocation *UserLocationObservation `json:"userLocation,omitempty" tf:"user_location,omitempty"`
@@ -2163,16 +2955,79 @@ type WebSearchParameters struct {
 	// +kubebuilder:validation:Optional
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 
-	// approved or require confirmation.
-	// Available values: "always_allow", "always_ask", "auto".
-	// Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-	// Available values: "always_allow", "always_ask", "auto".
+	// approved or require confirmation. (see below for nested schema)
 	// +kubebuilder:validation:Optional
-	PermissionPolicy *string `json:"permissionPolicy,omitempty" tf:"permission_policy,omitempty"`
+	PermissionPolicy *WebSearchPermissionPolicyParameters `json:"permissionPolicy,omitempty" tf:"permission_policy,omitempty"`
 
 	// (Attributes) Approximate user location for search result localization. (see below for nested schema)
 	// +kubebuilder:validation:Optional
 	UserLocation *UserLocationParameters `json:"userLocation,omitempty" tf:"user_location,omitempty"`
+}
+
+type WebSearchPermissionPolicyAlwaysAllowInitParameters struct {
+}
+
+type WebSearchPermissionPolicyAlwaysAllowObservation struct {
+}
+
+type WebSearchPermissionPolicyAlwaysAllowParameters struct {
+}
+
+type WebSearchPermissionPolicyAlwaysAskInitParameters struct {
+}
+
+type WebSearchPermissionPolicyAlwaysAskObservation struct {
+}
+
+type WebSearchPermissionPolicyAlwaysAskParameters struct {
+}
+
+type WebSearchPermissionPolicyAutoInitParameters struct {
+}
+
+type WebSearchPermissionPolicyAutoObservation struct {
+}
+
+type WebSearchPermissionPolicyAutoParameters struct {
+}
+
+type WebSearchPermissionPolicyInitParameters struct {
+
+	// (Attributes) (see below for nested schema)
+	AlwaysAllow *WebSearchPermissionPolicyAlwaysAllowInitParameters `json:"alwaysAllow,omitempty" tf:"always_allow,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	AlwaysAsk *WebSearchPermissionPolicyAlwaysAskInitParameters `json:"alwaysAsk,omitempty" tf:"always_ask,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	Auto *WebSearchPermissionPolicyAutoInitParameters `json:"auto,omitempty" tf:"auto,omitempty"`
+}
+
+type WebSearchPermissionPolicyObservation struct {
+
+	// (Attributes) (see below for nested schema)
+	AlwaysAllow *WebSearchPermissionPolicyAlwaysAllowParameters `json:"alwaysAllow,omitempty" tf:"always_allow,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	AlwaysAsk *WebSearchPermissionPolicyAlwaysAskParameters `json:"alwaysAsk,omitempty" tf:"always_ask,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	Auto *WebSearchPermissionPolicyAutoParameters `json:"auto,omitempty" tf:"auto,omitempty"`
+}
+
+type WebSearchPermissionPolicyParameters struct {
+
+	// (Attributes) (see below for nested schema)
+	// +kubebuilder:validation:Optional
+	AlwaysAllow *WebSearchPermissionPolicyAlwaysAllowParameters `json:"alwaysAllow,omitempty" tf:"always_allow,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	// +kubebuilder:validation:Optional
+	AlwaysAsk *WebSearchPermissionPolicyAlwaysAskParameters `json:"alwaysAsk,omitempty" tf:"always_ask,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	// +kubebuilder:validation:Optional
+	Auto *WebSearchPermissionPolicyAutoParameters `json:"auto,omitempty" tf:"auto,omitempty"`
 }
 
 type WorkflowsDisabledInitParameters struct {
@@ -2186,11 +3041,8 @@ type WorkflowsDisabledParameters struct {
 
 type WorkflowsEnabledInitParameters struct {
 
-	// (String) Whether the agent can define inline agents when it spawns session threads. Defaults to enabled.
-	// Available values: "enabled", "disabled".
-	// Whether a run's plan can define inline agents. Defaults to enabled.
-	// Available values: "enabled", "disabled".
-	InlineAgents *string `json:"inlineAgents,omitempty" tf:"inline_agents,omitempty"`
+	// (Attributes) Whether the agent can define inline agents when it spawns session threads. Defaults to enabled. (see below for nested schema)
+	InlineAgents *EnabledInlineAgentsInitParameters `json:"inlineAgents,omitempty" tf:"inline_agents,omitempty"`
 
 	// (Attributes List) Predefined agents that this agent can spawn as session threads. At most 20. Defaults to null. Null and an empty list both mean no predefined agents. This list is separate from workflows.predefined_agents, and an agent in one list is not added to the other. (see below for nested schema)
 	PredefinedAgents []EnabledPredefinedAgentsInitParameters `json:"predefinedAgents,omitempty" tf:"predefined_agents,omitempty"`
@@ -2198,11 +3050,8 @@ type WorkflowsEnabledInitParameters struct {
 
 type WorkflowsEnabledObservation struct {
 
-	// (String) Whether the agent can define inline agents when it spawns session threads. Defaults to enabled.
-	// Available values: "enabled", "disabled".
-	// Whether a run's plan can define inline agents. Defaults to enabled.
-	// Available values: "enabled", "disabled".
-	InlineAgents *string `json:"inlineAgents,omitempty" tf:"inline_agents,omitempty"`
+	// (Attributes) Whether the agent can define inline agents when it spawns session threads. Defaults to enabled. (see below for nested schema)
+	InlineAgents *EnabledInlineAgentsObservation `json:"inlineAgents,omitempty" tf:"inline_agents,omitempty"`
 
 	// (Attributes List) Predefined agents that this agent can spawn as session threads. At most 20. Defaults to null. Null and an empty list both mean no predefined agents. This list is separate from workflows.predefined_agents, and an agent in one list is not added to the other. (see below for nested schema)
 	PredefinedAgents []EnabledPredefinedAgentsObservation `json:"predefinedAgents,omitempty" tf:"predefined_agents,omitempty"`
@@ -2210,12 +3059,9 @@ type WorkflowsEnabledObservation struct {
 
 type WorkflowsEnabledParameters struct {
 
-	// (String) Whether the agent can define inline agents when it spawns session threads. Defaults to enabled.
-	// Available values: "enabled", "disabled".
-	// Whether a run's plan can define inline agents. Defaults to enabled.
-	// Available values: "enabled", "disabled".
+	// (Attributes) Whether the agent can define inline agents when it spawns session threads. Defaults to enabled. (see below for nested schema)
 	// +kubebuilder:validation:Optional
-	InlineAgents *string `json:"inlineAgents,omitempty" tf:"inline_agents,omitempty"`
+	InlineAgents *EnabledInlineAgentsParameters `json:"inlineAgents,omitempty" tf:"inline_agents,omitempty"`
 
 	// (Attributes List) Predefined agents that this agent can spawn as session threads. At most 20. Defaults to null. Null and an empty list both mean no predefined agents. This list is separate from workflows.predefined_agents, and an agent in one list is not added to the other. (see below for nested schema)
 	// +kubebuilder:validation:Optional
@@ -2257,11 +3103,8 @@ type WriteInitParameters struct {
 	// Whether this tool is enabled and available to Claude. Overrides the default_config setting.
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 
-	// approved or require confirmation.
-	// Available values: "always_allow", "always_ask", "auto".
-	// Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-	// Available values: "always_allow", "always_ask", "auto".
-	PermissionPolicy *string `json:"permissionPolicy,omitempty" tf:"permission_policy,omitempty"`
+	// approved or require confirmation. (see below for nested schema)
+	PermissionPolicy *WritePermissionPolicyInitParameters `json:"permissionPolicy,omitempty" tf:"permission_policy,omitempty"`
 }
 
 type WriteObservation struct {
@@ -2270,11 +3113,8 @@ type WriteObservation struct {
 	// Whether this tool is enabled and available to Claude. Overrides the default_config setting.
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 
-	// approved or require confirmation.
-	// Available values: "always_allow", "always_ask", "auto".
-	// Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-	// Available values: "always_allow", "always_ask", "auto".
-	PermissionPolicy *string `json:"permissionPolicy,omitempty" tf:"permission_policy,omitempty"`
+	// approved or require confirmation. (see below for nested schema)
+	PermissionPolicy *WritePermissionPolicyObservation `json:"permissionPolicy,omitempty" tf:"permission_policy,omitempty"`
 }
 
 type WriteParameters struct {
@@ -2284,12 +3124,84 @@ type WriteParameters struct {
 	// +kubebuilder:validation:Optional
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 
-	// approved or require confirmation.
-	// Available values: "always_allow", "always_ask", "auto".
-	// Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-	// Available values: "always_allow", "always_ask", "auto".
+	// approved or require confirmation. (see below for nested schema)
 	// +kubebuilder:validation:Optional
-	PermissionPolicy *string `json:"permissionPolicy,omitempty" tf:"permission_policy,omitempty"`
+	PermissionPolicy *WritePermissionPolicyParameters `json:"permissionPolicy,omitempty" tf:"permission_policy,omitempty"`
+}
+
+type WritePermissionPolicyAlwaysAllowInitParameters struct {
+}
+
+type WritePermissionPolicyAlwaysAllowObservation struct {
+}
+
+type WritePermissionPolicyAlwaysAllowParameters struct {
+}
+
+type WritePermissionPolicyAlwaysAskInitParameters struct {
+}
+
+type WritePermissionPolicyAlwaysAskObservation struct {
+}
+
+type WritePermissionPolicyAlwaysAskParameters struct {
+}
+
+type WritePermissionPolicyAutoInitParameters struct {
+}
+
+type WritePermissionPolicyAutoObservation struct {
+}
+
+type WritePermissionPolicyAutoParameters struct {
+}
+
+type WritePermissionPolicyInitParameters struct {
+
+	// (Attributes) (see below for nested schema)
+	AlwaysAllow *WritePermissionPolicyAlwaysAllowInitParameters `json:"alwaysAllow,omitempty" tf:"always_allow,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	AlwaysAsk *WritePermissionPolicyAlwaysAskInitParameters `json:"alwaysAsk,omitempty" tf:"always_ask,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	Auto *WritePermissionPolicyAutoInitParameters `json:"auto,omitempty" tf:"auto,omitempty"`
+}
+
+type WritePermissionPolicyObservation struct {
+
+	// (Attributes) (see below for nested schema)
+	AlwaysAllow *WritePermissionPolicyAlwaysAllowParameters `json:"alwaysAllow,omitempty" tf:"always_allow,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	AlwaysAsk *WritePermissionPolicyAlwaysAskParameters `json:"alwaysAsk,omitempty" tf:"always_ask,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	Auto *WritePermissionPolicyAutoParameters `json:"auto,omitempty" tf:"auto,omitempty"`
+}
+
+type WritePermissionPolicyParameters struct {
+
+	// (Attributes) (see below for nested schema)
+	// +kubebuilder:validation:Optional
+	AlwaysAllow *WritePermissionPolicyAlwaysAllowParameters `json:"alwaysAllow,omitempty" tf:"always_allow,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	// +kubebuilder:validation:Optional
+	AlwaysAsk *WritePermissionPolicyAlwaysAskParameters `json:"alwaysAsk,omitempty" tf:"always_ask,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	// +kubebuilder:validation:Optional
+	Auto *WritePermissionPolicyAutoParameters `json:"auto,omitempty" tf:"auto,omitempty"`
+}
+
+type XhighInitParameters struct {
+}
+
+type XhighObservation struct {
+}
+
+type XhighParameters struct {
 }
 
 // AgentSpec defines the desired state of Agent

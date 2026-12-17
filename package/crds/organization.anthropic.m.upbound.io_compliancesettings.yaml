@@ -36,7 +36,8 @@ spec:
       openAPIV3Schema:
         description: ComplianceSettings is the Schema for the ComplianceSettingss
           API. Whether the Compliance API is turned on for the organization. To turn
-          the Compliance API off, apply state = "disabled" before you remove the resource.
+          the Compliance API off, apply state = { disabled = {} } before you remove
+          the resource.
         properties:
           apiVersion:
             description: |-
@@ -61,12 +62,16 @@ spec:
               forProvider:
                 properties:
                   state:
-                    description: |-
-                      (String) Desired state. Accepts the string shorthand "enabled" or "disabled" in place of the object form; the response always returns the canonical object form.
-                      Available values: "enabled", "disabled".
-                      Desired state. Accepts the string shorthand "enabled" or "disabled" in place of the object form; the response always returns the canonical object form.
-                      Available values: "enabled", "disabled".
-                    type: string
+                    description: (Attributes) Desired state. (see below for nested
+                      schema)
+                    properties:
+                      disabled:
+                        description: (Attributes) (see below for nested schema)
+                        type: object
+                      enabled:
+                        description: (Attributes) (see below for nested schema)
+                        type: object
+                    type: object
                 type: object
               initProvider:
                 description: |-
@@ -82,12 +87,16 @@ spec:
                   autoscaler.
                 properties:
                   state:
-                    description: |-
-                      (String) Desired state. Accepts the string shorthand "enabled" or "disabled" in place of the object form; the response always returns the canonical object form.
-                      Available values: "enabled", "disabled".
-                      Desired state. Accepts the string shorthand "enabled" or "disabled" in place of the object form; the response always returns the canonical object form.
-                      Available values: "enabled", "disabled".
-                    type: string
+                    description: (Attributes) Desired state. (see below for nested
+                      schema)
+                    properties:
+                      disabled:
+                        description: (Attributes) (see below for nested schema)
+                        type: object
+                      enabled:
+                        description: (Attributes) (see below for nested schema)
+                        type: object
+                    type: object
                 type: object
               managementPolicies:
                 default:
@@ -160,12 +169,16 @@ spec:
                   id:
                     type: string
                   state:
-                    description: |-
-                      (String) Desired state. Accepts the string shorthand "enabled" or "disabled" in place of the object form; the response always returns the canonical object form.
-                      Available values: "enabled", "disabled".
-                      Desired state. Accepts the string shorthand "enabled" or "disabled" in place of the object form; the response always returns the canonical object form.
-                      Available values: "enabled", "disabled".
-                    type: string
+                    description: (Attributes) Desired state. (see below for nested
+                      schema)
+                    properties:
+                      disabled:
+                        description: (Attributes) (see below for nested schema)
+                        type: object
+                      enabled:
+                        description: (Attributes) (see below for nested schema)
+                        type: object
+                    type: object
                 type: object
               conditions:
                 description: Conditions of the resource.

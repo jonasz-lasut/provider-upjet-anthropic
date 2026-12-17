@@ -15,31 +15,69 @@ import (
 
 type ComplianceSettingsInitParameters struct {
 
-	// (String) Desired state. Accepts the string shorthand "enabled" or "disabled" in place of the object form; the response always returns the canonical object form.
-	// Available values: "enabled", "disabled".
-	// Desired state. Accepts the string shorthand "enabled" or "disabled" in place of the object form; the response always returns the canonical object form.
-	// Available values: "enabled", "disabled".
-	State *string `json:"state,omitempty" tf:"state,omitempty"`
+	// (Attributes) Desired state. (see below for nested schema)
+	State *ComplianceSettingsStateInitParameters `json:"state,omitempty" tf:"state,omitempty"`
 }
 
 type ComplianceSettingsObservation struct {
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
-	// (String) Desired state. Accepts the string shorthand "enabled" or "disabled" in place of the object form; the response always returns the canonical object form.
-	// Available values: "enabled", "disabled".
-	// Desired state. Accepts the string shorthand "enabled" or "disabled" in place of the object form; the response always returns the canonical object form.
-	// Available values: "enabled", "disabled".
-	State *string `json:"state,omitempty" tf:"state,omitempty"`
+	// (Attributes) Desired state. (see below for nested schema)
+	State *ComplianceSettingsStateObservation `json:"state,omitempty" tf:"state,omitempty"`
 }
 
 type ComplianceSettingsParameters struct {
 
-	// (String) Desired state. Accepts the string shorthand "enabled" or "disabled" in place of the object form; the response always returns the canonical object form.
-	// Available values: "enabled", "disabled".
-	// Desired state. Accepts the string shorthand "enabled" or "disabled" in place of the object form; the response always returns the canonical object form.
-	// Available values: "enabled", "disabled".
+	// (Attributes) Desired state. (see below for nested schema)
 	// +kubebuilder:validation:Optional
-	State *string `json:"state,omitempty" tf:"state,omitempty"`
+	State *ComplianceSettingsStateParameters `json:"state,omitempty" tf:"state,omitempty"`
+}
+
+type ComplianceSettingsStateInitParameters struct {
+
+	// (Attributes) (see below for nested schema)
+	Disabled *StateDisabledInitParameters `json:"disabled,omitempty" tf:"disabled,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	Enabled *StateEnabledInitParameters `json:"enabled,omitempty" tf:"enabled,omitempty"`
+}
+
+type ComplianceSettingsStateObservation struct {
+
+	// (Attributes) (see below for nested schema)
+	Disabled *StateDisabledParameters `json:"disabled,omitempty" tf:"disabled,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	Enabled *StateEnabledParameters `json:"enabled,omitempty" tf:"enabled,omitempty"`
+}
+
+type ComplianceSettingsStateParameters struct {
+
+	// (Attributes) (see below for nested schema)
+	// +kubebuilder:validation:Optional
+	Disabled *StateDisabledParameters `json:"disabled,omitempty" tf:"disabled,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	// +kubebuilder:validation:Optional
+	Enabled *StateEnabledParameters `json:"enabled,omitempty" tf:"enabled,omitempty"`
+}
+
+type StateDisabledInitParameters struct {
+}
+
+type StateDisabledObservation struct {
+}
+
+type StateDisabledParameters struct {
+}
+
+type StateEnabledInitParameters struct {
+}
+
+type StateEnabledObservation struct {
+}
+
+type StateEnabledParameters struct {
 }
 
 // ComplianceSettingsSpec defines the desired state of ComplianceSettings
@@ -69,7 +107,7 @@ type ComplianceSettingsStatus struct {
 // +kubebuilder:subresource:status
 // +kubebuilder:storageversion
 
-// ComplianceSettings is the Schema for the ComplianceSettingss API. Whether the Compliance API is turned on for the organization. To turn the Compliance API off, apply state = "disabled" before you remove the resource.
+// ComplianceSettings is the Schema for the ComplianceSettingss API. Whether the Compliance API is turned on for the organization. To turn the Compliance API off, apply state = { disabled = {} } before you remove the resource.
 // +kubebuilder:printcolumn:name="SYNCED",type="string",JSONPath=".status.conditions[?(@.type=='Synced')].status"
 // +kubebuilder:printcolumn:name="READY",type="string",JSONPath=".status.conditions[?(@.type=='Ready')].status"
 // +kubebuilder:printcolumn:name="EXTERNAL-NAME",type="string",JSONPath=".metadata.annotations.crossplane\\.io/external-name"

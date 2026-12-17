@@ -39,14 +39,17 @@ spec:
       - agentToolset20260401:
           configs:
             - read:
-                permissionPolicy: always_allow
+                permissionPolicy:
+                  alwaysAllow: {}
             - bash:
-                permissionPolicy: auto
+                permissionPolicy:
+                  auto: {}
             - webFetch:
                 allowedDomains:
                   - docs.anthropic.com
           defaultConfig:
-            permissionPolicy: always_ask
+            permissionPolicy:
+              alwaysAsk: {}
       - custom:
           description: Returns the current weather for a given city.
           # A JSON Schema document, as a string.

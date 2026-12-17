@@ -78,8 +78,8 @@ spec:
                 properties:
                   betas:
                     description: |-
-                      beta header, in addition to telemetry-destinations-2026-08-11 (always sent) and the provider's betas. Changing only this list updates the resource in place.
-                      Values to send in the `anthropic-beta` header, in addition to `telemetry-destinations-2026-08-11` (always sent) and the provider's `betas`. Changing only this list updates the resource in place.
+                      beta header, in addition to the provider's betas. Changing only this list updates the resource in place.
+                      Values to send in the `anthropic-beta` header, in addition to the provider's `betas`. Changing only this list updates the resource in place.
                     items:
                       type: string
                     type: array
@@ -142,9 +142,9 @@ spec:
                           (String) The base URL of your collector's OTLP/HTTP endpoint, for example https://gateway.example.com.
                           The full URL of your collector's traces endpoint, for a collector that takes traces on a path other than `/v1/traces`. The API posts traces to it exactly as given and appends nothing.
 
-                          The same rules as for `endpoint_url` apply, except that any path is allowed. It must have the same scheme, host, and port as `endpoint_url`. At most 2,048 characters.
+                          The same rules as for the destination's `endpoint_url` apply, except that any path is allowed. It must have the same scheme, host, and port as the destination's `endpoint_url`. At most 2,048 characters.
 
-                          On create, `null` is the same as leaving it out. On update, `null` removes it. The API then posts traces to `endpoint_url` with `/v1/traces` appended. A change of this URL alone keeps the registered headers.
+                          On create, `null` is the same as leaving it out. On update, `null` removes it. The API then posts traces to the destination's `endpoint_url` with `/v1/traces` appended. A change of this URL alone keeps the registered headers.
                         type: string
                       maxContentBytes:
                         description: |-
@@ -360,8 +360,8 @@ spec:
                 properties:
                   betas:
                     description: |-
-                      beta header, in addition to telemetry-destinations-2026-08-11 (always sent) and the provider's betas. Changing only this list updates the resource in place.
-                      Values to send in the `anthropic-beta` header, in addition to `telemetry-destinations-2026-08-11` (always sent) and the provider's `betas`. Changing only this list updates the resource in place.
+                      beta header, in addition to the provider's betas. Changing only this list updates the resource in place.
+                      Values to send in the `anthropic-beta` header, in addition to the provider's `betas`. Changing only this list updates the resource in place.
                     items:
                       type: string
                     type: array
@@ -406,9 +406,9 @@ spec:
                           (String) The base URL of your collector's OTLP/HTTP endpoint, for example https://gateway.example.com.
                           The full URL of your collector's traces endpoint, for a collector that takes traces on a path other than `/v1/traces`. The API posts traces to it exactly as given and appends nothing.
 
-                          The same rules as for `endpoint_url` apply, except that any path is allowed. It must have the same scheme, host, and port as `endpoint_url`. At most 2,048 characters.
+                          The same rules as for the destination's `endpoint_url` apply, except that any path is allowed. It must have the same scheme, host, and port as the destination's `endpoint_url`. At most 2,048 characters.
 
-                          On create, `null` is the same as leaving it out. On update, `null` removes it. The API then posts traces to `endpoint_url` with `/v1/traces` appended. A change of this URL alone keeps the registered headers.
+                          On create, `null` is the same as leaving it out. On update, `null` removes it. The API then posts traces to the destination's `endpoint_url` with `/v1/traces` appended. A change of this URL alone keeps the registered headers.
                         type: string
                       maxContentBytes:
                         description: |-
@@ -712,8 +712,8 @@ spec:
                 properties:
                   betas:
                     description: |-
-                      beta header, in addition to telemetry-destinations-2026-08-11 (always sent) and the provider's betas. Changing only this list updates the resource in place.
-                      Values to send in the `anthropic-beta` header, in addition to `telemetry-destinations-2026-08-11` (always sent) and the provider's `betas`. Changing only this list updates the resource in place.
+                      beta header, in addition to the provider's betas. Changing only this list updates the resource in place.
+                      Values to send in the `anthropic-beta` header, in addition to the provider's `betas`. Changing only this list updates the resource in place.
                     items:
                       type: string
                     type: array
@@ -726,27 +726,33 @@ spec:
                     description: (Attributes) The most recent delivery results for
                       this destination. (see below for nested schema)
                     properties:
-                      lastError:
-                        description: |-
-                          (String) A message that describes the most recent failed delivery to the destination, or null if no delivery has failed yet.
-                          A message that describes the most recent failed delivery to the destination, or `null` if no delivery has failed yet.
+                      traces:
+                        description: (Attributes) The settings for the traces that
+                          the destination receives. If you leave it out, every setting
+                          takes its default. (see below for nested schema)
+                        properties:
+                          lastError:
+                            description: |-
+                              (String) A message that describes the most recent failed delivery to the destination, or null if no delivery has failed yet.
+                              A message that describes the most recent failed delivery to the destination, or `null` if no delivery has failed yet.
 
-                          Examples are `temporary DNS failure`, `TLS failure`, `timeout`, `connection failure`, `invalid address`, `HTTP error (status 503)`, and `redirect (status 301)`. The message is `invalid address` both for a hostname that doesn't exist and for an address that isn't publicly routable. It never contains the endpoint's response body, a header value, a network address, or TLS details.
+                              Examples are `temporary DNS failure`, `TLS failure`, `timeout`, `connection failure`, `invalid address`, `HTTP error (status 503)`, and `redirect (status 301)`. The message is `invalid address` both for a hostname that doesn't exist and for an address that isn't publicly routable. It never contains the endpoint's response body, a header value, a network address, or TLS details.
 
-                          `last_error` and `last_error_at` always change together. A later successful delivery doesn't clear them. If `last_success_at` is later than `last_error_at`, a delivery has succeeded since this failure.
+                              `last_error` and `last_error_at` always change together. A later successful delivery doesn't clear them. If `last_success_at` is later than `last_error_at`, a delivery has succeeded since this failure.
 
-                          See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry#delivery-errors) to learn the likely cause of each error.
-                        type: string
-                      lastErrorAt:
-                        description: |-
-                          (String) Time of the failure that last_error describes. Changes together with last_error. Null until a delivery first fails.
-                          Time of the failure that `last_error` describes. Changes together with `last_error`. Null until a delivery first fails.
-                        type: string
-                      lastSuccessAt:
-                        description: |-
-                          (String) Time of the most recent successful delivery to the destination, or null if no delivery has succeeded yet.
-                          Time of the most recent successful delivery to the destination, or `null` if no delivery has succeeded yet.
-                        type: string
+                              See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#delivery-errors) to learn the likely cause of each error.
+                            type: string
+                          lastErrorAt:
+                            description: |-
+                              (String) Time of the failure that last_error describes. Changes together with last_error. Null until a delivery first fails.
+                              Time of the failure that `last_error` describes. Changes together with `last_error`. Null until a delivery first fails.
+                            type: string
+                          lastSuccessAt:
+                            description: |-
+                              (String) Time of the most recent successful delivery to the destination, or null if no delivery has succeeded yet.
+                              Time of the most recent successful delivery to the destination, or `null` if no delivery has succeeded yet.
+                            type: string
+                        type: object
                     type: object
                   displayName:
                     description: |-
@@ -783,12 +789,21 @@ spec:
                         description: (Attributes) (see below for nested schema)
                         properties:
                           reason:
-                            description: |-
-                              only.
-                              Available values: "caller", "sustained_failure", "invalid_address", "redirect".
-                              Whether a caller or the API disabled the destination and, when the API did, why. Read-only.
-                              Available values: "caller", "sustained_failure", "invalid_address", "redirect".
-                            type: string
+                            description: only. (see below for nested schema)
+                            properties:
+                              caller:
+                                description: (Attributes) (see below for nested schema)
+                                type: object
+                              invalidAddress:
+                                description: (Attributes) (see below for nested schema)
+                                type: object
+                              redirect:
+                                description: (Attributes) (see below for nested schema)
+                                type: object
+                              sustainedFailure:
+                                description: (Attributes) (see below for nested schema)
+                                type: object
+                            type: object
                         type: object
                       enabled:
                         description: (Boolean) Whether the destination receives traces.
@@ -818,9 +833,9 @@ spec:
                           (String) The base URL of your collector's OTLP/HTTP endpoint, for example https://gateway.example.com.
                           The full URL of your collector's traces endpoint, for a collector that takes traces on a path other than `/v1/traces`. The API posts traces to it exactly as given and appends nothing.
 
-                          The same rules as for `endpoint_url` apply, except that any path is allowed. It must have the same scheme, host, and port as `endpoint_url`. At most 2,048 characters.
+                          The same rules as for the destination's `endpoint_url` apply, except that any path is allowed. It must have the same scheme, host, and port as the destination's `endpoint_url`. At most 2,048 characters.
 
-                          On create, `null` is the same as leaving it out. On update, `null` removes it. The API then posts traces to `endpoint_url` with `/v1/traces` appended. A change of this URL alone keeps the registered headers.
+                          On create, `null` is the same as leaving it out. On update, `null` removes it. The API then posts traces to the destination's `endpoint_url` with `/v1/traces` appended. A change of this URL alone keeps the registered headers.
                         type: string
                       maxContentBytes:
                         description: |-

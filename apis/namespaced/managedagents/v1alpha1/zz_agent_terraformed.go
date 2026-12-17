@@ -119,6 +119,7 @@ func (tr *Agent) LateInitialize(attrs []byte) (bool, error) {
 	}
 	opts := []resource.GenericLateInitializerOption{resource.WithZeroValueJSONOmitEmptyFilter(resource.CNameWildcard)}
 	opts = append(opts, resource.WithNameFilter("ExecutionIdentity"))
+	opts = append(opts, resource.WithNameFilter("Model"))
 	opts = append(opts, resource.WithNameFilter("Multiagent"))
 	opts = append(opts, resource.WithNameFilter("Tools"))
 
@@ -128,5 +129,5 @@ func (tr *Agent) LateInitialize(attrs []byte) (bool, error) {
 
 // GetTerraformSchemaVersion returns the associated Terraform schema version
 func (tr *Agent) GetTerraformSchemaVersion() int {
-	return 0
+	return 1
 }

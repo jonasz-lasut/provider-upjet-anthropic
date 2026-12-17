@@ -66,6 +66,62 @@ type AgentAgentParameters struct {
 	Version *float64 `json:"version,omitempty" tf:"version,omitempty"`
 }
 
+type AgentArchivedErrorInitParameters struct {
+}
+
+type AgentArchivedErrorObservation struct {
+}
+
+type AgentArchivedErrorParameters struct {
+}
+
+type AsyncToolsDisabledInitParameters struct {
+}
+
+type AsyncToolsDisabledObservation struct {
+}
+
+type AsyncToolsDisabledParameters struct {
+}
+
+type AsyncToolsEnabledInitParameters struct {
+}
+
+type AsyncToolsEnabledObservation struct {
+}
+
+type AsyncToolsEnabledParameters struct {
+}
+
+type AsyncToolsInitParameters struct {
+
+	// (Attributes) (see below for nested schema)
+	Disabled *AsyncToolsDisabledInitParameters `json:"disabled,omitempty" tf:"disabled,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	Enabled *AsyncToolsEnabledInitParameters `json:"enabled,omitempty" tf:"enabled,omitempty"`
+}
+
+type AsyncToolsObservation struct {
+
+	// (Attributes) (see below for nested schema)
+	Disabled *AsyncToolsDisabledParameters `json:"disabled,omitempty" tf:"disabled,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	Enabled *AsyncToolsEnabledParameters `json:"enabled,omitempty" tf:"enabled,omitempty"`
+}
+
+type AsyncToolsParameters struct {
+
+	// (Attributes) (see below for nested schema)
+	// +kubebuilder:validation:Optional
+	Disabled *AsyncToolsDisabledParameters `json:"disabled,omitempty" tf:"disabled,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	// +kubebuilder:validation:Optional
+	Enabled *AsyncToolsEnabledParameters `json:"enabled,omitempty" tf:"enabled,omitempty"`
+}
+
 type Base64InitParameters struct {
 
 	// encoded document data.
@@ -301,6 +357,9 @@ type DeploymentInitParameters struct {
 	// (Attributes) Agent to deploy, given as an agent object with the agent's id and an optional version. The agent must exist and not be archived. (see below for nested schema)
 	Agent *DeploymentAgentInitParameters `json:"agent,omitempty" tf:"agent,omitempty"`
 
+	// (Attributes) Whether the agent can keep working and respond to messages while its tool calls run. Applies to each session created from this deployment. With enabled, the request gets a 400 if a model that the agent can use does not support async tools. A new deployment defaults to disabled. Removing this attribute keeps the current value, so set it to disabled to turn async tools off. (see below for nested schema)
+	AsyncTools *AsyncToolsInitParameters `json:"asyncTools,omitempty" tf:"async_tools,omitempty"`
+
 	// beta header, in addition to managed-agents-2026-04-01 (always sent) and the provider's betas. Changing only this list updates the resource in place.
 	// Values to send in the `anthropic-beta` header, in addition to `managed-agents-2026-04-01` (always sent) and the provider's `betas`. Changing only this list updates the resource in place.
 	Betas []*string `json:"betas,omitempty" tf:"betas,omitempty"`
@@ -366,6 +425,9 @@ type DeploymentObservation struct {
 	// Time the deployment was archived. Null if not archived.
 	ArchivedAt *string `json:"archivedAt,omitempty" tf:"archived_at,omitempty"`
 
+	// (Attributes) Whether the agent can keep working and respond to messages while its tool calls run. Applies to each session created from this deployment. With enabled, the request gets a 400 if a model that the agent can use does not support async tools. A new deployment defaults to disabled. Removing this attribute keeps the current value, so set it to disabled to turn async tools off. (see below for nested schema)
+	AsyncTools *AsyncToolsObservation `json:"asyncTools,omitempty" tf:"async_tools,omitempty"`
+
 	// beta header, in addition to managed-agents-2026-04-01 (always sent) and the provider's betas. Changing only this list updates the resource in place.
 	// Values to send in the `anthropic-beta` header, in addition to `managed-agents-2026-04-01` (always sent) and the provider's `betas`. Changing only this list updates the resource in place.
 	Betas []*string `json:"betas,omitempty" tf:"betas,omitempty"`
@@ -429,6 +491,10 @@ type DeploymentParameters struct {
 	// (Attributes) Agent to deploy, given as an agent object with the agent's id and an optional version. The agent must exist and not be archived. (see below for nested schema)
 	// +kubebuilder:validation:Optional
 	Agent *DeploymentAgentParameters `json:"agent,omitempty" tf:"agent,omitempty"`
+
+	// (Attributes) Whether the agent can keep working and respond to messages while its tool calls run. Applies to each session created from this deployment. With enabled, the request gets a 400 if a model that the agent can use does not support async tools. A new deployment defaults to disabled. Removing this attribute keeps the current value, so set it to disabled to turn async tools off. (see below for nested schema)
+	// +kubebuilder:validation:Optional
+	AsyncTools *AsyncToolsParameters `json:"asyncTools,omitempty" tf:"async_tools,omitempty"`
 
 	// beta header, in addition to managed-agents-2026-04-01 (always sent) and the provider's betas. Changing only this list updates the resource in place.
 	// Values to send in the `anthropic-beta` header, in addition to `managed-agents-2026-04-01` (always sent) and the provider's `betas`. Changing only this list updates the resource in place.
@@ -541,15 +607,82 @@ type DocumentParameters struct {
 	Title *string `json:"title,omitempty" tf:"title,omitempty"`
 }
 
+type EnvironmentArchivedErrorInitParameters struct {
+}
+
+type EnvironmentArchivedErrorObservation struct {
+}
+
+type EnvironmentArchivedErrorParameters struct {
+}
+
+type EnvironmentNotFoundErrorInitParameters struct {
+}
+
+type EnvironmentNotFoundErrorObservation struct {
+}
+
+type EnvironmentNotFoundErrorParameters struct {
+}
+
+type ErrorErrorInitParameters struct {
+}
+
+type ErrorErrorObservation struct {
+
+	// (Attributes) (see below for nested schema)
+	AgentArchivedError *AgentArchivedErrorObservation `json:"agentArchivedError,omitempty" tf:"agent_archived_error,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	EnvironmentArchivedError *EnvironmentArchivedErrorObservation `json:"environmentArchivedError,omitempty" tf:"environment_archived_error,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	EnvironmentNotFoundError *EnvironmentNotFoundErrorObservation `json:"environmentNotFoundError,omitempty" tf:"environment_not_found_error,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	FileNotFoundError *FileNotFoundErrorObservation `json:"fileNotFoundError,omitempty" tf:"file_not_found_error,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	McpEgressBlockedError *McpEgressBlockedErrorObservation `json:"mcpEgressBlockedError,omitempty" tf:"mcp_egress_blocked_error,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	MemoryStoreArchivedError *MemoryStoreArchivedErrorObservation `json:"memoryStoreArchivedError,omitempty" tf:"memory_store_archived_error,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	OrganizationDisabledError *OrganizationDisabledErrorObservation `json:"organizationDisabledError,omitempty" tf:"organization_disabled_error,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	SelfHostedResourcesUnsupportedError *SelfHostedResourcesUnsupportedErrorObservation `json:"selfHostedResourcesUnsupportedError,omitempty" tf:"self_hosted_resources_unsupported_error,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	SessionResourceNotFoundError *SessionResourceNotFoundErrorObservation `json:"sessionResourceNotFoundError,omitempty" tf:"session_resource_not_found_error,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	SkillNotFoundError *SkillNotFoundErrorObservation `json:"skillNotFoundError,omitempty" tf:"skill_not_found_error,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	UnknownError *UnknownErrorObservation `json:"unknownError,omitempty" tf:"unknown_error,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	VaultArchivedError *VaultArchivedErrorObservation `json:"vaultArchivedError,omitempty" tf:"vault_archived_error,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	VaultNotFoundError *VaultNotFoundErrorObservation `json:"vaultNotFoundError,omitempty" tf:"vault_not_found_error,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	WorkspaceArchivedError *WorkspaceArchivedErrorObservation `json:"workspaceArchivedError,omitempty" tf:"workspace_archived_error,omitempty"`
+}
+
+type ErrorErrorParameters struct {
+}
+
 type ErrorInitParameters struct {
 }
 
 type ErrorObservation struct {
 
 	// (Attributes) (see below for nested schema)
-	// The failed run's error.
-	// Available values: "environment_archived_error", "agent_archived_error", "environment_not_found_error", "vault_not_found_error", "file_not_found_error", "session_resource_not_found_error", "workspace_archived_error", "organization_disabled_error", "memory_store_archived_error", "skill_not_found_error", "vault_archived_error", "unknown_error", "self_hosted_resources_unsupported_error", "mcp_egress_blocked_error".
-	Error *string `json:"error,omitempty" tf:"error,omitempty"`
+	Error *ErrorErrorObservation `json:"error,omitempty" tf:"error,omitempty"`
 }
 
 type ErrorParameters struct {
@@ -560,6 +693,15 @@ type FileInitParameters struct {
 	// (String) ID of the rubric file.
 	// ID of the rubric file.
 	FileID *string `json:"fileId,omitempty" tf:"file_id,omitempty"`
+}
+
+type FileNotFoundErrorInitParameters struct {
+}
+
+type FileNotFoundErrorObservation struct {
+}
+
+type FileNotFoundErrorParameters struct {
 }
 
 type FileObservation struct {
@@ -847,6 +989,24 @@ type MaxListCostParameters struct {
 	Currency *string `json:"currency" tf:"currency,omitempty"`
 }
 
+type McpEgressBlockedErrorInitParameters struct {
+}
+
+type McpEgressBlockedErrorObservation struct {
+}
+
+type McpEgressBlockedErrorParameters struct {
+}
+
+type MemoryStoreArchivedErrorInitParameters struct {
+}
+
+type MemoryStoreArchivedErrorObservation struct {
+}
+
+type MemoryStoreArchivedErrorParameters struct {
+}
+
 type MemoryStoreInitParameters struct {
 
 	// only filesystem.
@@ -917,6 +1077,15 @@ type MemoryStoreParameters struct {
 	// Selector for a MemoryStore in managedagents to populate memoryStoreId.
 	// +kubebuilder:validation:Optional
 	MemoryStoreIDSelector *v2.Selector `json:"memoryStoreIdSelector,omitempty" tf:"-"`
+}
+
+type OrganizationDisabledErrorInitParameters struct {
+}
+
+type OrganizationDisabledErrorObservation struct {
+}
+
+type OrganizationDisabledErrorParameters struct {
 }
 
 type PausedReasonInitParameters struct {
@@ -1076,6 +1245,33 @@ type ScheduleParameters struct {
 	// (Attributes) (see below for nested schema)
 	// +kubebuilder:validation:Optional
 	Cron *CronParameters `json:"cron" tf:"cron,omitempty"`
+}
+
+type SelfHostedResourcesUnsupportedErrorInitParameters struct {
+}
+
+type SelfHostedResourcesUnsupportedErrorObservation struct {
+}
+
+type SelfHostedResourcesUnsupportedErrorParameters struct {
+}
+
+type SessionResourceNotFoundErrorInitParameters struct {
+}
+
+type SessionResourceNotFoundErrorObservation struct {
+}
+
+type SessionResourceNotFoundErrorParameters struct {
+}
+
+type SkillNotFoundErrorInitParameters struct {
+}
+
+type SkillNotFoundErrorObservation struct {
+}
+
+type SkillNotFoundErrorParameters struct {
 }
 
 type SourceBase64InitParameters struct {
@@ -1269,6 +1465,15 @@ type TextParameters struct {
 	Text *string `json:"text,omitempty" tf:"text,omitempty"`
 }
 
+type UnknownErrorInitParameters struct {
+}
+
+type UnknownErrorObservation struct {
+}
+
+type UnknownErrorParameters struct {
+}
+
 type UserDefineOutcomeInitParameters struct {
 
 	// (String) Description of what the deployment does.
@@ -1370,6 +1575,33 @@ type UserMessageParameters struct {
 	// only. (see below for nested schema)
 	// +kubebuilder:validation:Optional
 	Content []UserMessageContentParameters `json:"content,omitempty" tf:"content,omitempty"`
+}
+
+type VaultArchivedErrorInitParameters struct {
+}
+
+type VaultArchivedErrorObservation struct {
+}
+
+type VaultArchivedErrorParameters struct {
+}
+
+type VaultNotFoundErrorInitParameters struct {
+}
+
+type VaultNotFoundErrorObservation struct {
+}
+
+type VaultNotFoundErrorParameters struct {
+}
+
+type WorkspaceArchivedErrorInitParameters struct {
+}
+
+type WorkspaceArchivedErrorObservation struct {
+}
+
+type WorkspaceArchivedErrorParameters struct {
 }
 
 // DeploymentSpec defines the desired state of Deployment
